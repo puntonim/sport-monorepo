@@ -491,7 +491,7 @@ class ActivityTypedSplitsResponse(BaseGarminResponse):
     data: dict[str, Any]
 
     @property
-    def splits(self) -> dict:
+    def splits(self) -> list[dict]:
         """
         Regular splits are defined automatically with the Auto Lap feature: eg. every
          1km in a run and 3km in a ride.
