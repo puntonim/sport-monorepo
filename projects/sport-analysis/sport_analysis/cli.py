@@ -20,6 +20,9 @@ from .plot.plot_ride_api.plot_simple_ride_api_cli import plot_simple_ride_api_cl
 from .plot.plot_run_api.plot_simple_run_api.plot_simple_run_api_cli import (
     plot_simple_run_api_cli_view,
 )
+from .print.print_typed_splits.print_typed_splits_api_cli import (
+    print_typed_splits_api_cli_view,
+)
 from .search.search_strava_api import search_strava_api_cli_view
 from .search.search_text_db import search_text_db_cli_view
 
@@ -48,3 +51,4 @@ cli.add_command(count_activities_db_cli_view)
 cli.add_command(count_activities_api_cli_view)
 cli.add_command(search_strava_api_cli_view)
 cli.add_command(get_activity_urls_api_cli_view)
+cli.add_command(print_typed_splits_api_cli_view)
