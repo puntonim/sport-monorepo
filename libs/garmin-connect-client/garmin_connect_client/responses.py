@@ -1,10 +1,14 @@
 import io
+import re
+import warnings
 import zipfile
 from collections.abc import Generator
+from datetime import timezone
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
+import datetime_utils
 from garmin_fit_sdk import Decoder, Profile, Stream
 
 __all__ = [
@@ -15,6 +19,8 @@ __all__ = [
     "ActivityTypedSplitsResponse",
     "SearchActivitiesResponse",
     "ActivitySplitsResponse",
+    "MetricsCountReminder",
+    "DateIsoFormatError",
 ]
 
 
@@ -493,38 +499,129 @@ class ActivityTypedSplitsResponse(BaseGarminResponse):
     @property
     def splits(self) -> list[dict]:
         """
-        Regular splits are defined automatically with the Auto Lap feature: eg. every
-         1km in a run and 3km in a ride.
-        ** TYPED ** splits are the more detailed version of regular splits.
-        They are useful when the activity is a Garmin ** workout ** with:
-         - automatic laps defined by time or distance: eg. run for 2 mins at
-            a certain pace;
-         - or laps started by the athlete the lap button is pressed: eg. during
-            a 6x300m run.
-        With such a workout activity, there would be ~10 regular splits
-         and ~50 typed splits.
-
-        I verified that the splits started with a lap button press have:
-         "type": "INTERVAL_ACTIVE".
-        And you can get them with: response.get_interval_active_splits()
-
-        However, some activities, when I never pressed the lap button, still have
-         1 single INTERVAL_ACTIVE split which is the whole activity.
+        See docstring in GarminConnectClient.get_activity_typed_splits().
         """
         return self.data["splits"]
 
     def get_interval_active_splits(self) -> Generator[dict]:
         """
-        Get the splits started with a lap button press.
+        See docstring in GarminConnectClient.get_activity_typed_splits().
 
-        They have:
-         "type": "INTERVAL_ACTIVE".
-        However, some activities, when I never pressed the lap button, still have
-         1 single INTERVAL_ACTIVE split which is the whole activity.
+        Get Typed Splits with "type": "INTERVAL_ACTIVE".
+
+        Note: it's obsolete, instead use .filter(split_type=...).
         """
+        warnings.warn("use filter(split_type=...)", DeprecationWarning)
+        return self.filter(split_type="INTERVAL_ACTIVE")
+
+    def filter(
+        self,
+        split_type: str | list[str] | None = None,
+    ) -> Generator[dict]:
+        """
+        See docstring in GarminConnectClient.get_activity_typed_splits().
+
+        Get Typed Splits with "type": "INTERVAL_ACTIVE".
+        """
+        # Note: if I want to extend this method to support different filters, then see
+        #  the architecture of ListActivitiesResponse.filter() in lib strava-client.
+
         for split in self.splits:
-            if split["type"] == "INTERVAL_ACTIVE":
+            matched = True
+
+            if split_type:
+                if isinstance(split_type, str):
+                    if split_type == "KNOWN_INTERVALS":
+                        split_type = [
+                            "INTERVAL_ACTIVE",
+                            "INTERVAL_REST",
+                            "INTERVAL_RECOVERY",
+                            "INTERVAL_COOLDOWN",
+                        ]
+                    else:
+                        # Just make it a list.
+                        split_type = [split_type]
+            if split["type"] not in split_type:
+                matched = False
+
+            if matched:
                 yield split
+
+    @staticmethod
+    def find_matching_stream_start_and_end_indexes_for_typed_split(
+        typed_split: dict,
+        # Note: make sure the details_resp has `max_metrics_data_count=100 * 1000`,
+        #  otherwise you get wrong indexes.
+        details_resp: ActivityDetailsResponse,
+        do_ignore_metrics_count=False,
+    ) -> tuple[int, int]:
+        """
+        Given a Typed Split (extracted from ActivityTypedSplitsResponse.splits or
+         ActivityTypedSplitsResponse.get_interval_active_splits()), get the matching
+         start and end indexes to be used in the streams returned by ActivityDetailsResponse.
+
+        Use case: suppose I want to compute the min HR (which is not included in the
+         Typed Splits data) or
+         suppose I want to plot the pace in the slow intervals between two fast intervals
+         that were tracked as Typed Split by pressing the lap button on the watch (so the
+         slow intervals are NOT Typed Splits).
+         Then I have to extract the start and end indexes of those fast Typed Splits, then
+         analyze the ActivityDetailsResponse.get_speed_stream() by slicing from the end
+         index of the first fast Typed Split and the start index of the second fast Typed
+         Split (because that is the slow interval I am looking for).
+
+        Args:
+            typed_split: the dict returned by ActivityTypedSplitsResponse.splits or
+             ActivityTypedSplitsResponse.get_interval_active_splits()
+            details_resp: the ActivityDetailsResponse for the same activity that the Typed
+             Split belongs to.
+
+        Returns: a tuple of 2 ints with the start and end indexes.
+        """
+
+        def _get_ts(attr_name: str) -> int:
+            date_str = typed_split[attr_name]
+            if m := re.match(r"^.*\.(\d*)$", date_str):
+                if m.group(1) == "0":
+                    date_str = date_str[:-2]
+                else:
+                    raise DateIsoFormatError(value=date_str)
+            date_dt = datetime_utils.parse_datetime_arg(
+                date_str, is_naive_allowed=True
+            ).replace(tzinfo=timezone.utc)
+            date_ts: int = datetime_utils.utc_date_to_timestamp(date_dt)
+            return date_ts
+
+        start_ts = _get_ts("startTimeGMT")
+        end_ts = _get_ts("endTimeGMT")
+
+        ts_stream = details_resp.get_ts_stream()
+        l = len(ts_stream)
+        for i in (l / 3, l / 2, l * 2 / 3):
+            i = round(i)
+            delta = ts_stream[i + 1] - ts_stream[i]
+            # The distance bewteen metrics seems to be bigger than 1 sec.
+            # Maybe the given ActivityDetailsResponse was requested with a too low
+            #  count of metrics, make sure to use `max_metrics_data_count=100 * 1000`.
+            if delta > 1100 and not do_ignore_metrics_count:
+                raise MetricsCountReminder(
+                    "It looks like the distance between some"
+                    " metrics is less than 1 sec. Please make sure to use"
+                    " `max_metrics_data_count=100_000` in get_activity_details()"
+                    " for the given ActivityDetailsResponse. This is not an error"
+                    " but just a reminder."
+                )
+
+        # Find what indexes, in the ts_stream, match the start and end timestamp.
+        start_ix = end_ix = None
+        for i, ts in enumerate(ts_stream):
+            if start_ix is None and ts >= start_ts * 1000:
+                start_ix = i
+            if end_ix is None and ts >= end_ts * 1000:
+                end_ix = i
+                break
+
+        return start_ix, end_ix
 
 
 class ActivitySplitsResponse(BaseGarminResponse):
@@ -642,9 +739,30 @@ class DownloadFitContentResponse(BaseGarminResponse):
         return data_stream
 
 
-class BaseGarminResponseException(Exception):
-    pass
+class BaseGarminResponseException(Exception): ...
 
 
-class DownloadFitContentResponseError(BaseGarminResponseException):
-    pass
+class DownloadFitContentResponseError(BaseGarminResponseException): ...
+
+
+class MetricsCountReminder(BaseGarminResponseException): ...
+
+
+class DateIsoFormatError(BaseGarminResponseException):
+    """
+    '2024-02-06T17:20:32' or '2024-02-06T17:20:32+00:00' or any other format known
+     by `datetime.fromisoformat()`.
+    But instead it ends with '.5' which is like a fraction of a second.
+    And that fraction is not '.0', otherwise we woud just ignore it.
+    """
+
+    def __init__(
+        self,
+        value: str,
+        message="Wrong ISO format. Supported formats like '2024-02-06T17:20:32' and"
+        " '2024-02-06T17:20:32+00:00' and any other format known by"
+        " `datetime.fromisoformat()`.  But instead it ends with '.5' which is like a"
+        " fraction of a second. And that fraction is not '.0', otherwise we woud just"
+        " ignore it.",
+    ):
+        super().__init__(message)

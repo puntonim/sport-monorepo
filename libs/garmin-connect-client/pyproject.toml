@@ -9,7 +9,7 @@ readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
     #"requests (>=2.32.3,<3.0.0)",
-    #"datetime-utils @ git+https://github.com/puntonim/utils-monorepo#subdirectory=datetime-utils",
+    "datetime-utils @ git+https://github.com/puntonim/utils-monorepo#subdirectory=datetime-utils",
     #"log-utils @ git+https://github.com/puntonim/utils-monorepo#subdirectory=log-utils",
     "garminconnect (>=0.2.26,<0.3.0)",
     # `garmin-fit-sdk` could actually be an extra dependency as it is only used in

@@ -595,24 +595,29 @@ class GarminConnectClient:
         self, activity_id: int
     ) -> ActivityTypedSplitsResponse:
         """
-        Get the ** TYPED ** splits for the given activity.
-        Regular splits are defined automatically with the Auto Lap feature: eg. every
-         1km in a run and 3km in a ride.
-        TYPED splits are the more detailed version of regular splits.
-        They are useful when the activity is a Garmin ** workout ** with:
-         - automatic laps defined by time or distance: eg. run for 2 mins at
-            a certain pace;
-         - or laps started by the athlete the lap button is pressed: eg. during
-            a 6x300m run.
-        With such a workout activity, there would be ~10 regular splits
-         and ~50 typed splits.
+        Get the ** TYPED ** Splits (dicts) for the given activity.
 
-        I verified that the splits started with a lap button press have:
-         "type": "INTERVAL_ACTIVE".
-        And you can get them with: response.get_interval_active_splits()
+        Garmin Typed Splits (in Garmin API) are the more detailed version of regular
+         splits and they are handy 'cause they let me identify and analyze intervals
+         data much easier than using autodetection.
+        There are 3 ways for a run to have Typed Splits:
+         - creating a Garmin Workout (this must be done on Garmin Connect website in
+            advance)
+         - creating Garmin Intervals (directly on the watch, before starting the
+            activity)
+         - pressing the lap button on the watch (bottom-right) at the start and end of
+            each fast interval (while the activity is ongoing)
+        See docs/Garmin Typed Splits.jpg.
 
-        However, some activities, when I never pressed the lap button, still have
-         1 single INTERVAL_ACTIVE split which is the whole activity.
+        Note: regular splits, instead, are defined automatically with the Auto Lap
+         feature: eg. every 1km in a run and 3km in a ride.
+
+        Typed Splits are dicts and they have a "type" attr which can have these
+         (and other) values:
+          - "INTERVAL_ACTIVE": it should mark a fast interval;
+          - "INTERVAL_REST": it should mark a standing still rest interval;
+          - "INTERVAL_RECOVERY": it should mark a slow interval;
+          - "INTERVAL_COOLDOWN": it should mark the last slow and long interval.
 
         Args:
             activity_id: eg. 18923007987  # 6x300m.
@@ -625,25 +630,25 @@ class GarminConnectClient:
             for active_split in response.get_interval_active_splits():
                 print(active_split["elapsedDuration"])
 
-        Each TYPED split is a dict with these attrs:
+        Each Typed Split is a dict with these attrs:
             {
                 "startTimeLocal": "2025-04-24T16:59:55.0",
-                "startTimeGMT": "2025-04-24T14:59:55.0",
+                "startTimeGMT": "2025-04-24T14:59:55.0", <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
                 "startLatitude": 45.62512510456145,
                 "startLongitude": 9.63120530359447,
-                "distance": 300.0,
+                "distance": 300.0, <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
                 "duration": 49.99,
                 "movingDuration": 46.0,
-                "elapsedDuration": 49.99,
+                "elapsedDuration": 49.99, <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
                 "elevationGain": 0.0,
                 "elevationLoss": 1.0,
-                "averageSpeed": 6.000999927520752,
+                "averageSpeed": 6.000999927520752, <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
                 "averageMovingSpeed": 6.521739130434782,
                 "maxSpeed": 6.625000000000001,
                 "calories": 12.0,
                 "bmrCalories": 1.0,
-                "averageHR": 134.0,
-                "maxHR": 160.0,
+                "averageHR": 134.0, <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+                "maxHR": 160.0, <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
                 "averageRunCadence": 182.046875,
                 "maxRunCadence": 220.0,
                 "averageTemperature": 25.0,
@@ -665,7 +670,7 @@ class GarminConnectClient:
                 "type": "INTERVAL_ACTIVE",
                 "messageIndex": 8,
                 "lapIndexes": [4],
-                "endTimeGMT": "2025-04-24T15:00:45.0",
+                "endTimeGMT": "2025-04-24T15:00:45.0", <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
                 "startElevation": 187.4,
             }
         """

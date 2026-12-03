@@ -3,7 +3,11 @@ from statistics import mean
 
 import pytest
 
-from garmin_connect_client import ActivityTypeUnknown, GarminConnectClient
+from garmin_connect_client import (
+    ActivityTypeUnknown,
+    GarminConnectClient,
+    MetricsCountReminder,
+)
 from garmin_connect_client.garmin_connect_token_managers import (
     FakeTestGarminConnectTokenManager,
     FileGarminConnectTokenManager,
@@ -497,19 +501,19 @@ class TestDownloadFitContent:
 
 class TestGetActivityTypedSplits:
     def setup_method(self):
-        self.token_mgr = (
+        token_mgr = (
             # Use the regular file token manager when recording vcr episodes.
             FileGarminConnectTokenManager()
             if is_vcr_record_mode()
             # And using a fake test token (expiration in 3999) when replaying episodes.
             else FakeTestGarminConnectTokenManager()
         )
+        self.client = GarminConnectClient(token_mgr)
 
     def test_happy_flow(self):
-        client = GarminConnectClient(self.token_mgr)
         activity_id = 18923007987  # 6x300m run.
 
-        response = client.get_activity_typed_splits(activity_id)
+        response = self.client.get_activity_typed_splits(activity_id)
 
         active_splits = list(response.get_interval_active_splits())
 
@@ -531,11 +535,11 @@ class TestGetActivityTypedSplits:
          pressed the lap button, still have 1 single INTERVAL_ACTIVE split which is
           the whole activity.
         """
-        client = GarminConnectClient(self.token_mgr)
-
         lengths = []
         for activity in TEST_ACTIVITIES[:7]:
-            response = client.get_activity_typed_splits(activity["garmin_activity_id"])
+            response = self.client.get_activity_typed_splits(
+                activity["garmin_activity_id"]
+            )
 
             active_splits = list(response.get_interval_active_splits())
             lengths.append(len(active_splits))
@@ -549,6 +553,60 @@ class TestGetActivityTypedSplits:
         #  lap button by mistake, so I pressed it again.
         assert lengths[5] == 4
         assert lengths[6] == 1
+
+    def test_find_matching_stream_start_and_end_indexes_for_typed_split(self):
+        activity_id = 24473738940
+
+        types_split_resp = self.client.get_activity_typed_splits(activity_id)
+        details_resp = self.client.get_activity_details(
+            activity_id,
+            max_metrics_data_count=100_000,
+        )
+        indexes = list()
+
+        for split in types_split_resp.filter(split_type="KNOWN_INTERVALS"):
+            start_ix, end_ix = (
+                types_split_resp.find_matching_stream_start_and_end_indexes_for_typed_split(
+                    split, details_resp
+                )
+            )
+            indexes.append((start_ix, end_ix))
+
+        assert indexes == [
+            (0, 231),
+            (232, 384),
+            (385, 612),
+            (613, 805),
+            (806, 1029),
+            (1030, 1201),
+            (1202, 1432),
+            (1433, 1635),
+            (1636, 1865),
+            (1866, 2063),
+            (2064, 2300),
+            (2301, 2518),
+            (2519, 2740),
+            (2741, 2961),
+            (2962, 3177),
+            (3178, 3546),
+        ]
+
+    def test_find_matching_stream_start_and_end_indexes_for_typed_split_low_metrics_count(
+        self,
+    ):
+        activity_id = 24473738940
+
+        types_split_resp = self.client.get_activity_typed_splits(activity_id)
+        details_resp = self.client.get_activity_details(
+            activity_id,
+            max_metrics_data_count=100,
+        )
+
+        for split in types_split_resp.filter(split_type="KNOWN_INTERVALS"):
+            with pytest.raises(MetricsCountReminder):
+                types_split_resp.find_matching_stream_start_and_end_indexes_for_typed_split(
+                    split, details_resp
+                )
 
 
 class TestGetActivitySplits:
