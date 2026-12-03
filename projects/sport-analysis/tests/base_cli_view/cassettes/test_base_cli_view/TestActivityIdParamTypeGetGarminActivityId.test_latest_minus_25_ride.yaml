@@ -1,0 +1,1518 @@
+interactions:
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+    method: GET
+    uri: https://connectapi.garmin.com/userprofile-service/socialProfile
+  response:
+    body:
+      string: '{"id": 408106091, "profileId": 113739130, "garminGUID": "036d4457-1523-4d57-a237-43de978cd7cc",
+        "displayName": "3c9af3f5-eec2-4047-b9d8-bc98d3bb88c3", "fullName": "Paolo",
+        "userName": "puntonim@gmail.com", "profileImageType": "UPLOADED_PHOTO", "profileImageUrlLarge":
+        "https://s3.amazonaws.com/garmin-connect-prod/profile_images/54ac91f0-443c-4611-a585-eb18d69ae44e-prof.png",
+        "profileImageUrlMedium": "https://s3.amazonaws.com/garmin-connect-prod/profile_images/54ac91f0-443c-4611-a585-eb18d69ae44e-prfr.png",
+        "profileImageUrlSmall": "https://s3.amazonaws.com/garmin-connect-prod/profile_images/54ac91f0-443c-4611-a585-eb18d69ae44e-prth.png",
+        "hasPremiumSocialIcon": false, "location": "Verdellino, Italy", "facebookUrl":
+        null, "twitterUrl": null, "personalWebsite": null, "motivation": 2, "bio":
+        null, "primaryActivity": "other", "favoriteActivityTypes": ["running", "cycling",
+        "weight_training", "snow_sports"], "runningTrainingSpeed": 0.0, "cyclingTrainingSpeed":
+        0.0, "favoriteCyclingActivityTypes": ["road", "mountain"], "cyclingClassification":
+        null, "cyclingMaxAvgPower": 0.0, "swimmingTrainingSpeed": 0.0, "profileVisibility":
+        "following", "activityStartVisibility": "public", "activityMapVisibility":
+        "public", "courseVisibility": "public", "activityHeartRateVisibility": "public",
+        "activityPowerVisibility": "public", "badgeVisibility": "private", "showAge":
+        false, "showWeight": false, "showHeight": false, "showWeightClass": false,
+        "showAgeRange": false, "showGender": false, "showActivityClass": false, "showVO2Max":
+        false, "showPersonalRecords": true, "showLast12Months": true, "showLifetimeTotals":
+        true, "showUpcomingEvents": true, "showRecentFavorites": true, "showRecentDevice":
+        true, "showRecentGear": false, "showBadges": true, "otherActivity": null,
+        "otherPrimaryActivity": null, "otherMotivation": null, "userRoles": ["SCOPE_ATP_READ",
+        "SCOPE_ATP_WRITE", "SCOPE_CIQ_APPSTORE_SERVICES_CREATE", "SCOPE_CIQ_APPSTORE_SERVICES_DELETE",
+        "SCOPE_CIQ_APPSTORE_SERVICES_READ", "SCOPE_CIQ_APPSTORE_SERVICES_UPDATE",
+        "SCOPE_COMMUNITY_COURSE_READ", "SCOPE_COMMUNITY_COURSE_WRITE", "SCOPE_CONNECT_MCT_DAILY_LOG_READ",
+        "SCOPE_CONNECT_READ", "SCOPE_CONNECT_WRITE", "SCOPE_DIVE_API_READ", "SCOPE_DI_API_READ",
+        "SCOPE_DI_COACHING_READ", "SCOPE_DI_COACHING_WRITE", "SCOPE_DI_OAUTH_2_AUTHORIZATION_CODE_CREATE",
+        "SCOPE_DI_TOUM_NATIVE_REPORTED_DETAIL_WRITE", "SCOPE_DT_CLIENT_ANALYTICS_WRITE",
+        "SCOPE_GARMINPAY_READ", "SCOPE_GARMINPAY_WRITE", "SCOPE_GCOFFER_READ", "SCOPE_GCOFFER_WRITE",
+        "SCOPE_GCS_RACEINSIGHTS_READ", "SCOPE_GCS_RACEINSIGHTS_WRITE", "SCOPE_GCX_KID_READ",
+        "SCOPE_GCX_KID_WRITE", "SCOPE_GCX_PET_READ", "SCOPE_GCX_PET_WRITE", "SCOPE_GHS_SAMD",
+        "SCOPE_GHS_UPLOAD", "SCOPE_GOLF_API_READ", "SCOPE_GOLF_API_WRITE", "SCOPE_INSIGHTS_READ",
+        "SCOPE_INSIGHTS_WRITE", "SCOPE_OMT_CAMPAIGN_READ", "SCOPE_OMT_DISCOUNTS_CREATE",
+        "SCOPE_OMT_DISCOUNTS_READ", "SCOPE_OMT_SUBSCRIPTION_READ", "SCOPE_PRODUCT_SEARCH_READ",
+        "ROLE_CONNECTUSER", "ROLE_FITNESS_USER", "ROLE_WELLNESS_USER", "ROLE_OUTDOOR_USER",
+        "ROLE_GARMIN_USER", "ROLE_GCM_USER", "ROLE_GCW_USER"], "nameApproved": true,
+        "userProfileFullName": "Paolo", "makeGolfScorecardsPrivate": true, "allowGolfLiveScoring":
+        false, "allowGolfScoringByConnections": true, "userLevel": 4, "userPoint":
+        166, "levelUpdateDate": "2026-01-20T07:26:11.0", "levelIsViewed": false, "levelPointThreshold":
+        300, "userPointOffset": 0, "userPro": false}'
+    headers:
+      Cache-Control:
+      - no-cache, no-store, private
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      Date:
+      - Sat, 05 Dec 2026 21:38:17 GMT
+      Nel:
+      - '{"report_to":"cf-nel","success_fraction":0.01,"max_age":604800}'
+      Server:
+      - cloudflare
+      Transfer-Encoding:
+      - chunked
+      content-length:
+      - '3211'
+      pragma:
+      - no-cache
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+    method: GET
+    uri: https://connectapi.garmin.com/userprofile-service/userprofile/user-settings
+  response:
+    body:
+      string: '{"id": 113739130, "userData": {"gender": "MALE", "weight": 83800.0,
+        "height": 180.0, "timeFormat": "time_twenty_four_hr", "birthDate": "1980-01-18",
+        "measurementSystem": "metric", "activityLevel": 7, "handedness": "RIGHT",
+        "powerFormat": {"formatId": 30, "formatKey": "watt", "minFraction": 0, "maxFraction":
+        0, "groupingUsed": true, "displayFormat": null}, "heartRateFormat": {"formatId":
+        21, "formatKey": "bpm", "minFraction": 0, "maxFraction": 0, "groupingUsed":
+        false, "displayFormat": null}, "firstDayOfWeek": {"dayId": 3, "dayName": "monday",
+        "sortOrder": 3, "isPossibleFirstDay": true}, "vo2MaxRunning": 60.0, "vo2MaxCycling":
+        null, "lactateThresholdSpeed": 0.41388773, "lactateThresholdHeartRate": 156,
+        "diveNumber": null, "intensityMinutesCalcMethod": "AUTO", "moderateIntensityMinutesHrZone":
+        3, "vigorousIntensityMinutesHrZone": 4, "hydrationMeasurementUnit": "cup",
+        "hydrationContainers": [], "hydrationAutoGoalEnabled": true, "firstbeatMaxStressScore":
+        null, "firstbeatCyclingLtTimestamp": null, "firstbeatRunningLtTimestamp":
+        1164742867, "thresholdHeartRateAutoDetected": true, "ftpAutoDetected": true,
+        "trainingStatusPausedDate": null, "weatherLocation": {"useFixedLocation":
+        null, "latitude": null, "longitude": null, "locationName": null, "isoCountryCode":
+        null, "postalCode": null}, "golfDistanceUnit": "statute_us", "golfElevationUnit":
+        null, "golfSpeedUnit": null, "externalBottomTime": null, "availableTrainingDays":
+        ["WEDNESDAY", "FRIDAY", "MONDAY", "THURSDAY", "SUNDAY", "TUESDAY", "SATURDAY"],
+        "preferredLongTrainingDays": ["SUNDAY", "SATURDAY"], "virtualCaddieDataSource":
+        null, "numberDivesAutomatically": null, "firstbeatRowingLtTimestamp": null,
+        "lactateThresholdRowingPace": null, "lactateThresholdHeartRateRowing": null,
+        "lactateThresholdHeartRateCycling": null, "wtrPrimaryActivityType": null},
+        "userSleep": {"sleepTime": 0, "defaultSleepTime": false, "wakeTime": 28800,
+        "defaultWakeTime": false}, "connectDate": null, "sourceType": null, "userSleepWindows":
+        [{"sleepWindowFrequency": "SUNDAY", "startSleepTimeSecondsFromMidnight": 0,
+        "endSleepTimeSecondsFromMidnight": 28800}, {"sleepWindowFrequency": "MONDAY",
+        "startSleepTimeSecondsFromMidnight": 0, "endSleepTimeSecondsFromMidnight":
+        28800}, {"sleepWindowFrequency": "TUESDAY", "startSleepTimeSecondsFromMidnight":
+        0, "endSleepTimeSecondsFromMidnight": 28800}, {"sleepWindowFrequency": "WEDNESDAY",
+        "startSleepTimeSecondsFromMidnight": 0, "endSleepTimeSecondsFromMidnight":
+        28800}, {"sleepWindowFrequency": "THURSDAY", "startSleepTimeSecondsFromMidnight":
+        0, "endSleepTimeSecondsFromMidnight": 28800}, {"sleepWindowFrequency": "FRIDAY",
+        "startSleepTimeSecondsFromMidnight": 0, "endSleepTimeSecondsFromMidnight":
+        28800}, {"sleepWindowFrequency": "SATURDAY", "startSleepTimeSecondsFromMidnight":
+        0, "endSleepTimeSecondsFromMidnight": 28800}, {"sleepWindowFrequency": "DAILY",
+        "startSleepTimeSecondsFromMidnight": 0, "endSleepTimeSecondsFromMidnight":
+        28800}]}'
+    headers:
+      Cache-Control:
+      - no-cache, no-store, private
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      Date:
+      - Sat, 05 Dec 2026 21:38:18 GMT
+      Nel:
+      - '{"report_to":"cf-nel","success_fraction":0.01,"max_age":604800}'
+      Server:
+      - cloudflare
+      Transfer-Encoding:
+      - chunked
+      content-length:
+      - '2747'
+      pragma:
+      - no-cache
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+    method: GET
+    uri: https://connectapi.garmin.com/activitylist-service/activities/search/activities?start=0&limit=26&activityType=cycling
+  response:
+    body:
+      string: '[{"activityId": 24939443073, "activityName": "Ranica Mountain Biking",
+        "startTimeLocal": "2026-11-02 09:27:05", "startTimeGMT": "2026-11-02 08:27:05",
+        "activityType": {"typeId": 5, "typeKey": "mountain_biking", "parentTypeId":
+        2, "isHidden": false, "usesConnectedGps": true, "trimmable": true, "restricted":
+        false}, "eventType": {"typeId": 9, "typeKey": "uncategorized", "sortOrder":
+        10}, "isFavorite": false, "isPR": false, "isAutoCalcCalories": false, "isParent":
+        false, "distance": 32215.859375, "duration": 8708.2431640625, "elapsedDuration":
+        18883.734375, "movingDuration": 8638.0, "elevationGain": 756.0, "elevationLoss":
+        718.0, "averageSpeed": 3.6989998817443848, "maxSpeed": 12.045999526977539,
+        "startLatitude": 45.72275902144611, "startLongitude": 9.721292993053794, "hasPolyline":
+        true, "hasImages": false, "ownerId": 113739130, "ownerDisplayName": "3c9af3f5-eec2-4047-b9d8-bc98d3bb88c3",
+        "ownerFullName": "Paolo", "ownerProfileImageUrlSmall": "https://s3.amazonaws.com/garmin-connect-prod/profile_images/54ac91f0-443c-4611-a585-eb18d69ae44e-prth.png",
+        "ownerProfileImageUrlMedium": "https://s3.amazonaws.com/garmin-connect-prod/profile_images/54ac91f0-443c-4611-a585-eb18d69ae44e-prfr.png",
+        "ownerProfileImageUrlLarge": "https://s3.amazonaws.com/garmin-connect-prod/profile_images/54ac91f0-443c-4611-a585-eb18d69ae44e-prof.png",
+        "calories": 1211.0, "bmrCalories": 214.0, "averageHR": 92.0, "maxHR": 142.0,
+        "userRoles": ["SCOPE_ATP_READ", "SCOPE_COMMUNITY_COURSE_ADMIN_READ", "SCOPE_GCX_KID_WRITE",
+        "SCOPE_CIQ_APPSTORE_SERVICES_CREATE", "SCOPE_DT_ACTIVE_INTELLIGENCE_READ",
+        "SCOPE_COMMUNITY_COURSE_WRITE", "SCOPE_GCX_KID_ADMIN_READ", "SCOPE_CONNECT_WEB_TEMPLATE_RENDER",
+        "SCOPE_ACTIVITY_DETECTION_READ", "SCOPE_OMT_SUBSCRIPTION_ADMIN_READ", "SCOPE_DI_OAUTH_2_MANAGED_STATUS_ADMIN_WRITE",
+        "SCOPE_CONNECT_READ", "SCOPE_GCX_PET_READ", "SCOPE_GOLF_API_READ", "SCOPE_GCX_PET_WRITE",
+        "SCOPE_DI_OAUTH_2_CREATE_DI_USER", "SCOPE_DIVE_API_WRITE", "SCOPE_DI_OAUTH_2_DEVICE_WRITE",
+        "SCOPE_DIVE_API_READ", "SCOPE_DI_OAUTH_2_CLIENT_READ", "SCOPE_CONNECT_WRITE",
+        "SCOPE_CONNECT_MCT_DAILY_LOG_READ", "SCOPE_CONNECT_API_CREATE_UPDATE_USER",
+        "SCOPE_MESSAGE_GENERATION_READ", "SCOPE_DI_OAUTH_2_CLIENT_REVOCATION_ADMIN",
+        "SCOPE_GCS_RACEINSIGHTS_ADMIN_READ", "SCOPE_GCX_PET_ADMIN_READ", "SCOPE_CONNECT_NON_SOCIAL_SHARED_READ",
+        "SCOPE_DI_OAUTH_2_PRERELEASE_PERMISSIONS_ADMIN_WRITE", "SCOPE_DI_OAUTH_2_TOKEN_ADMIN",
+        "SCOPE_ATP_WRITE", "SCOPE_GCX_KID_READ", "ROLE_CONNECTUSER", "ROLE_FITNESS_USER",
+        "ROLE_WELLNESS_USER", "ROLE_OUTDOOR_USER", "ROLE_GARMIN_USER", "ROLE_GCM_USER",
+        "ROLE_GCW_USER"], "privacy": {"typeId": 3, "typeKey": "subscribers"}, "userPro":
+        false, "hasVideo": false, "isPurposeful": false, "timeZoneId": 124, "beginTimestamp":
+        1793608025000, "sportTypeId": 2, "aerobicTrainingEffect": 2.5999999046325684,
+        "anaerobicTrainingEffect": 2.0, "deviceId": 3444001964, "minTemperature":
+        22.0, "maxTemperature": 32.0, "minElevation": 255.1999969482422, "maxElevation":
+        484.20001220703125, "avgElevation": 356.3542208660069, "isElevationCorrected":
+        false, "isDecoDive": false, "summarizedDiveInfo": {"summarizedDiveGases":
+        []}, "maxVerticalSpeed": 0.600006103515625, "manufacturer": "GARMIN", "locationName":
+        "Ranica", "lapCount": 7, "endLatitude": 45.723238214850426, "endLongitude":
+        9.72002288326621, "isAtpActivity": false, "grit": 76.3382797241211, "waterEstimated":
+        1354.0, "trainingEffectLabel": "AEROBIC_BASE", "activityTrainingLoad": 78.224609375,
+        "avgFlow": 4.0332112312316895, "minActivityLapDuration": 411.20599365234375,
+        "aerobicTrainingEffectMessage": "MAINTAINING_AEROBIC_BASE_7", "anaerobicTrainingEffectMessage":
+        "MAINTAINING_ANAEROBIC_BASE_1", "splitSummaries": [], "hasSplits": false,
+        "hasIntensityIntervals": false, "isManualActivity": false, "moderateIntensityMinutes":
+        58, "vigorousIntensityMinutes": 69, "differenceBodyBattery": -30, "hasHeatMap":
+        false, "hrTimeInZone_1": 2643.968, "hrTimeInZone_2": 1737.952, "hrTimeInZone_3":
+        1524.986, "hrTimeInZone_4": 326.0, "hrTimeInZone_5": 9.0, "endTimeGMT": "2026-11-02
+        13:41:48", "qualifyingDive": false, "activityUUID": "7f941ece-2ad5-462e-8766-e1dd47b55564",
+        "favorite": false, "purposeful": false, "pr": false, "parent": false, "decoDive":
+        false, "manualActivity": false, "autoCalcCalories": false, "elevationCorrected":
+        false, "atpActivity": false}, {"activityId": 24613301320, "activityName":
+        "Carona Mountain Biking", "startTimeLocal": "2026-10-05 10:37:34", "startTimeGMT":
+        "2026-10-05 08:37:34", "activityType": {"typeId": 5, "typeKey": "mountain_biking",
+        "parentTypeId": 2, "isHidden": false, "usesConnectedGps": true, "trimmable":
+        true, "restricted": false}, "eventType": {"typeId": 9, "typeKey": "uncategorized",
+        "sortOrder": 10}, "isFavorite": false, "isPR": false, "isAutoCalcCalories":
+        false, "isParent": false, "distance": 16611.6796875, "duration": 6627.455078125,
+        "elapsedDuration": 13025.4326171875, "movingDuration": 6601.0, "elevationGain":
+        866.0, "elevationLoss": 868.0, "averageSpeed": 2.50600004196167, "maxSpeed":
+        12.14900016784668, "startLatitude": 46.02381871081889, "startLongitude": 9.787976397201419,
+        "hasPolyline": true, "hasImages": false, "ownerId": 113739130, "ownerDisplayName":
+        "3c9af3f5-eec2-4047-b9d8-bc98d3bb88c3", "ownerFullName": "Paolo", "ownerProfileImageUrlSmall":
+        "https://s3.amazonaws.com/garmin-connect-prod/profile_images/54ac91f0-443c-4611-a585-eb18d69ae44e-prth.png",
+        "ownerProfileImageUrlMedium": "https://s3.amazonaws.com/garmin-connect-prod/profile_images/54ac91f0-443c-4611-a585-eb18d69ae44e-prfr.png",
+        "ownerProfileImageUrlLarge": "https://s3.amazonaws.com/garmin-connect-prod/profile_images/54ac91f0-443c-4611-a585-eb18d69ae44e-prof.png",
+        "calories": 1191.0, "bmrCalories": 163.0, "averageHR": 102.0, "maxHR": 136.0,
+        "userRoles": ["SCOPE_ATP_READ", "SCOPE_COMMUNITY_COURSE_ADMIN_READ", "SCOPE_GCX_KID_WRITE",
+        "SCOPE_CIQ_APPSTORE_SERVICES_CREATE", "SCOPE_DT_ACTIVE_INTELLIGENCE_READ",
+        "SCOPE_COMMUNITY_COURSE_WRITE", "SCOPE_GCX_KID_ADMIN_READ", "SCOPE_CONNECT_WEB_TEMPLATE_RENDER",
+        "SCOPE_ACTIVITY_DETECTION_READ", "SCOPE_OMT_SUBSCRIPTION_ADMIN_READ", "SCOPE_DI_OAUTH_2_MANAGED_STATUS_ADMIN_WRITE",
+        "SCOPE_CONNECT_READ", "SCOPE_GCX_PET_READ", "SCOPE_GOLF_API_READ", "SCOPE_GCX_PET_WRITE",
+        "SCOPE_DI_OAUTH_2_CREATE_DI_USER", "SCOPE_DIVE_API_WRITE", "SCOPE_DI_OAUTH_2_DEVICE_WRITE",
+        "SCOPE_DIVE_API_READ", "SCOPE_DI_OAUTH_2_CLIENT_READ", "SCOPE_CONNECT_WRITE",
+        "SCOPE_CONNECT_MCT_DAILY_LOG_READ", "SCOPE_CONNECT_API_CREATE_UPDATE_USER",
+        "SCOPE_MESSAGE_GENERATION_READ", "SCOPE_DI_OAUTH_2_CLIENT_REVOCATION_ADMIN",
+        "SCOPE_GCS_RACEINSIGHTS_ADMIN_READ", "SCOPE_GCX_PET_ADMIN_READ", "SCOPE_CONNECT_NON_SOCIAL_SHARED_READ",
+        "SCOPE_DI_OAUTH_2_PRERELEASE_PERMISSIONS_ADMIN_WRITE", "SCOPE_DI_OAUTH_2_TOKEN_ADMIN",
+        "SCOPE_ATP_WRITE", "SCOPE_GCX_KID_READ", "ROLE_CONNECTUSER", "ROLE_FITNESS_USER",
+        "ROLE_WELLNESS_USER", "ROLE_OUTDOOR_USER", "ROLE_GARMIN_USER", "ROLE_GCM_USER",
+        "ROLE_GCW_USER"], "privacy": {"typeId": 3, "typeKey": "subscribers"}, "userPro":
+        false, "hasVideo": false, "isPurposeful": false, "timeZoneId": 124, "beginTimestamp":
+        1791189454000, "sportTypeId": 2, "aerobicTrainingEffect": 3.0999999046325684,
+        "anaerobicTrainingEffect": 0.5, "deviceId": 3444001964, "minTemperature":
+        20.0, "maxTemperature": 27.0, "minElevation": 1183.199951171875, "maxElevation":
+        2027.199951171875, "avgElevation": 1619.2524140748765, "isElevationCorrected":
+        false, "isDecoDive": false, "summarizedDiveInfo": {"summarizedDiveGases":
+        []}, "maxVerticalSpeed": 0.5999755859375, "manufacturer": "GARMIN", "locationName":
+        "Carona", "lapCount": 4, "endLatitude": 46.023739418014884, "endLongitude":
+        9.787904396653175, "isAtpActivity": false, "grit": 91.1812515258789, "waterEstimated":
+        1060.0, "minRespirationRate": 14.75, "maxRespirationRate": 40.150001525878906,
+        "avgRespirationRate": 28.850000381469727, "trainingEffectLabel": "AEROBIC_BASE",
+        "activityTrainingLoad": 87.84059143066406, "avgFlow": 3.8090248107910156,
+        "minActivityLapDuration": 210.75399780273438, "aerobicTrainingEffectMessage":
+        "IMPROVING_AEROBIC_BASE_8", "anaerobicTrainingEffectMessage": "NO_ANAEROBIC_BENEFIT_0",
+        "splitSummaries": [], "hasSplits": false, "hasIntensityIntervals": false,
+        "isManualActivity": false, "moderateIntensityMinutes": 28, "vigorousIntensityMinutes":
+        73, "differenceBodyBattery": -24, "hasHeatMap": false, "hrTimeInZone_1": 1342.987,
+        "hrTimeInZone_2": 1725.994, "hrTimeInZone_3": 1658.003, "hrTimeInZone_4":
+        989.993, "hrTimeInZone_5": 0.0, "endTimeGMT": "2026-10-05 12:14:39", "qualifyingDive":
+        false, "activityUUID": "b339b09c-5be9-46d6-bd34-1466c3dc68ef", "favorite":
+        false, "purposeful": false, "pr": false, "parent": false, "decoDive": false,
+        "manualActivity": false, "autoCalcCalories": false, "elevationCorrected":
+        false, "atpActivity": false}, {"activityId": 23569511098, "activityName":
+        "Bormio Road Cycling", "startTimeLocal": "2026-07-12 09:33:52", "startTimeGMT":
+        "2026-07-12 07:33:52", "activityType": {"typeId": 10, "typeKey": "road_biking",
+        "parentTypeId": 2, "isHidden": false, "usesConnectedGps": true, "trimmable":
+        true, "restricted": false}, "eventType": {"typeId": 9, "typeKey": "uncategorized",
+        "sortOrder": 10}, "isFavorite": false, "isPR": false, "isAutoCalcCalories":
+        false, "isParent": false, "distance": 43049.05859375, "duration": 10869.4521484375,
+        "elapsedDuration": 12379.751953125, "movingDuration": 10143.802001953125,
+        "elevationGain": 1546.0, "elevationLoss": 1542.0, "averageSpeed": 3.9609999656677246,
+        "maxSpeed": 13.9399995803833, "startLatitude": 46.46861026994884, "startLongitude":
+        10.372213404625654, "hasPolyline": true, "hasImages": false, "ownerId": 113739130,
+        "ownerDisplayName": "3c9af3f5-eec2-4047-b9d8-bc98d3bb88c3", "ownerFullName":
+        "Paolo", "ownerProfileImageUrlSmall": "https://s3.amazonaws.com/garmin-connect-prod/profile_images/54ac91f0-443c-4611-a585-eb18d69ae44e-prth.png",
+        "ownerProfileImageUrlMedium": "https://s3.amazonaws.com/garmin-connect-prod/profile_images/54ac91f0-443c-4611-a585-eb18d69ae44e-prfr.png",
+        "ownerProfileImageUrlLarge": "https://s3.amazonaws.com/garmin-connect-prod/profile_images/54ac91f0-443c-4611-a585-eb18d69ae44e-prof.png",
+        "calories": 2130.0, "bmrCalories": 267.0, "averageHR": 112.0, "maxHR": 148.0,
+        "userRoles": ["SCOPE_ATP_READ", "SCOPE_COMMUNITY_COURSE_ADMIN_READ", "SCOPE_GCX_KID_WRITE",
+        "SCOPE_CIQ_APPSTORE_SERVICES_CREATE", "SCOPE_DT_ACTIVE_INTELLIGENCE_READ",
+        "SCOPE_COMMUNITY_COURSE_WRITE", "SCOPE_GCX_KID_ADMIN_READ", "SCOPE_CONNECT_WEB_TEMPLATE_RENDER",
+        "SCOPE_ACTIVITY_DETECTION_READ", "SCOPE_OMT_SUBSCRIPTION_ADMIN_READ", "SCOPE_DI_OAUTH_2_MANAGED_STATUS_ADMIN_WRITE",
+        "SCOPE_CONNECT_READ", "SCOPE_GCX_PET_READ", "SCOPE_GOLF_API_READ", "SCOPE_GCX_PET_WRITE",
+        "SCOPE_DI_OAUTH_2_CREATE_DI_USER", "SCOPE_DIVE_API_WRITE", "SCOPE_DI_OAUTH_2_DEVICE_WRITE",
+        "SCOPE_DIVE_API_READ", "SCOPE_DI_OAUTH_2_CLIENT_READ", "SCOPE_CONNECT_WRITE",
+        "SCOPE_CONNECT_MCT_DAILY_LOG_READ", "SCOPE_CONNECT_API_CREATE_UPDATE_USER",
+        "SCOPE_MESSAGE_GENERATION_READ", "SCOPE_DI_OAUTH_2_CLIENT_REVOCATION_ADMIN",
+        "SCOPE_GCS_RACEINSIGHTS_ADMIN_READ", "SCOPE_GCX_PET_ADMIN_READ", "SCOPE_CONNECT_NON_SOCIAL_SHARED_READ",
+        "SCOPE_DI_OAUTH_2_PRERELEASE_PERMISSIONS_ADMIN_WRITE", "SCOPE_DI_OAUTH_2_TOKEN_ADMIN",
+        "SCOPE_ATP_WRITE", "SCOPE_GCX_KID_READ", "ROLE_CONNECTUSER", "ROLE_FITNESS_USER",
+        "ROLE_WELLNESS_USER", "ROLE_OUTDOOR_USER", "ROLE_GARMIN_USER", "ROLE_GCM_USER",
+        "ROLE_GCW_USER"], "privacy": {"typeId": 3, "typeKey": "subscribers"}, "userPro":
+        false, "hasVideo": false, "isPurposeful": false, "timeZoneId": 124, "beginTimestamp":
+        1783841632000, "sportTypeId": 2, "aerobicTrainingEffect": 5.0, "anaerobicTrainingEffect":
+        3.0999999046325684, "deviceId": 3444001964, "minElevation": 1213.4000244140625,
+        "maxElevation": 2759.800048828125, "avgElevation": 1999.349929718318, "isElevationCorrected":
+        false, "isDecoDive": false, "summarizedDiveInfo": {"summarizedDiveGases":
+        []}, "maxVerticalSpeed": 0.60009765625, "manufacturer": "GARMIN", "locationName":
+        "Bormio", "lapCount": 10, "endLatitude": 46.467859419062734, "endLongitude":
+        10.361034795641899, "isAtpActivity": false, "waterEstimated": 2427.0, "minRespirationRate":
+        15.9399995803833, "maxRespirationRate": 55.209999084472656, "avgRespirationRate":
+        32.529998779296875, "trainingEffectLabel": "TEMPO", "activityTrainingLoad":
+        295.316162109375, "minActivityLapDuration": 226.7830047607422, "aerobicTrainingEffectMessage":
+        "OVERREACHING_4", "anaerobicTrainingEffectMessage": "IMPROVING_ANAEROBIC_BASE_2",
+        "splitSummaries": [], "hasSplits": false, "hasIntensityIntervals": false,
+        "isManualActivity": false, "moderateIntensityMinutes": 4, "vigorousIntensityMinutes":
+        135, "differenceBodyBattery": -36, "hasHeatMap": false, "fastestSplit_40000":
+        11215.94140625, "hrTimeInZone_1": 929.655, "hrTimeInZone_2": 411.348, "hrTimeInZone_3":
+        3453.987, "hrTimeInZone_4": 3398.631, "hrTimeInZone_5": 540.002, "endTimeGMT":
+        "2026-07-12 11:00:11", "qualifyingDive": false, "activityUUID": "e6fa29c9-070b-4a84-b9dd-dd11fd5b862a",
+        "favorite": false, "purposeful": false, "pr": false, "parent": false, "decoDive":
+        false, "manualActivity": false, "autoCalcCalories": false, "elevationCorrected":
+        false, "atpActivity": false}, {"activityId": 23548101952, "activityName":
+        "Grosotto Mountain Biking", "startTimeLocal": "2026-07-10 14:06:24", "startTimeGMT":
+        "2026-07-10 12:06:24", "activityType": {"typeId": 5, "typeKey": "mountain_biking",
+        "parentTypeId": 2, "isHidden": false, "usesConnectedGps": true, "trimmable":
+        true, "restricted": false}, "eventType": {"typeId": 9, "typeKey": "uncategorized",
+        "sortOrder": 10}, "isFavorite": false, "isPR": false, "isAutoCalcCalories":
+        false, "isParent": false, "distance": 18448.439453125, "duration": 6170.2587890625,
+        "elapsedDuration": 8728.2392578125, "movingDuration": 6135.0, "elevationGain":
+        670.0, "elevationLoss": 674.0, "averageSpeed": 2.990000009536743, "maxSpeed":
+        11.354999542236328, "startLatitude": 46.2851982191205, "startLongitude": 10.259178578853607,
+        "hasPolyline": true, "hasImages": false, "ownerId": 113739130, "ownerDisplayName":
+        "3c9af3f5-eec2-4047-b9d8-bc98d3bb88c3", "ownerFullName": "Paolo", "ownerProfileImageUrlSmall":
+        "https://s3.amazonaws.com/garmin-connect-prod/profile_images/54ac91f0-443c-4611-a585-eb18d69ae44e-prth.png",
+        "ownerProfileImageUrlMedium": "https://s3.amazonaws.com/garmin-connect-prod/profile_images/54ac91f0-443c-4611-a585-eb18d69ae44e-prfr.png",
+        "ownerProfileImageUrlLarge": "https://s3.amazonaws.com/garmin-connect-prod/profile_images/54ac91f0-443c-4611-a585-eb18d69ae44e-prof.png",
+        "calories": 832.0, "bmrCalories": 152.0, "averageHR": 90.0, "maxHR": 125.0,
+        "userRoles": ["SCOPE_ATP_READ", "SCOPE_COMMUNITY_COURSE_ADMIN_READ", "SCOPE_GCX_KID_WRITE",
+        "SCOPE_CIQ_APPSTORE_SERVICES_CREATE", "SCOPE_DT_ACTIVE_INTELLIGENCE_READ",
+        "SCOPE_COMMUNITY_COURSE_WRITE", "SCOPE_GCX_KID_ADMIN_READ", "SCOPE_CONNECT_WEB_TEMPLATE_RENDER",
+        "SCOPE_ACTIVITY_DETECTION_READ", "SCOPE_OMT_SUBSCRIPTION_ADMIN_READ", "SCOPE_DI_OAUTH_2_MANAGED_STATUS_ADMIN_WRITE",
+        "SCOPE_CONNECT_READ", "SCOPE_GCX_PET_READ", "SCOPE_GOLF_API_READ", "SCOPE_GCX_PET_WRITE",
+        "SCOPE_DI_OAUTH_2_CREATE_DI_USER", "SCOPE_DIVE_API_WRITE", "SCOPE_DI_OAUTH_2_DEVICE_WRITE",
+        "SCOPE_DIVE_API_READ", "SCOPE_DI_OAUTH_2_CLIENT_READ", "SCOPE_CONNECT_WRITE",
+        "SCOPE_CONNECT_MCT_DAILY_LOG_READ", "SCOPE_CONNECT_API_CREATE_UPDATE_USER",
+        "SCOPE_MESSAGE_GENERATION_READ", "SCOPE_DI_OAUTH_2_CLIENT_REVOCATION_ADMIN",
+        "SCOPE_GCS_RACEINSIGHTS_ADMIN_READ", "SCOPE_GCX_PET_ADMIN_READ", "SCOPE_CONNECT_NON_SOCIAL_SHARED_READ",
+        "SCOPE_DI_OAUTH_2_PRERELEASE_PERMISSIONS_ADMIN_WRITE", "SCOPE_DI_OAUTH_2_TOKEN_ADMIN",
+        "SCOPE_ATP_WRITE", "SCOPE_GCX_KID_READ", "ROLE_CONNECTUSER", "ROLE_FITNESS_USER",
+        "ROLE_WELLNESS_USER", "ROLE_OUTDOOR_USER", "ROLE_GARMIN_USER", "ROLE_GCM_USER",
+        "ROLE_GCW_USER"], "privacy": {"typeId": 3, "typeKey": "subscribers"}, "userPro":
+        false, "hasVideo": false, "isPurposeful": false, "timeZoneId": 124, "beginTimestamp":
+        1783685184000, "sportTypeId": 2, "aerobicTrainingEffect": 2.299999952316284,
+        "anaerobicTrainingEffect": 0.0, "deviceId": 3444001964, "minTemperature":
+        31.0, "maxTemperature": 40.0, "minElevation": 610.2000122070312, "maxElevation":
+        1223.800048828125, "avgElevation": 958.8562629982827, "isElevationCorrected":
+        false, "isDecoDive": false, "summarizedDiveInfo": {"summarizedDiveGases":
+        []}, "maxVerticalSpeed": 0.60003662109375, "manufacturer": "GARMIN", "locationName":
+        "Grosotto", "lapCount": 4, "endLatitude": 46.28507676534355, "endLongitude":
+        10.259970501065254, "isAtpActivity": false, "grit": 67.5726547241211, "waterEstimated":
+        1438.0, "minRespirationRate": 11.800000190734863, "maxRespirationRate": 39.439998626708984,
+        "avgRespirationRate": 27.59000015258789, "trainingEffectLabel": "AEROBIC_BASE",
+        "activityTrainingLoad": 37.889556884765625, "avgFlow": 2.6369428634643555,
+        "minActivityLapDuration": 720.0989990234375, "aerobicTrainingEffectMessage":
+        "MAINTAINING_AEROBIC_BASE_7", "anaerobicTrainingEffectMessage": "NO_ANAEROBIC_BENEFIT_0",
+        "splitSummaries": [], "hasSplits": false, "hasIntensityIntervals": false,
+        "isManualActivity": false, "moderateIntensityMinutes": 29, "vigorousIntensityMinutes":
+        49, "differenceBodyBattery": -13, "hasHeatMap": false, "hrTimeInZone_1": 1224.007,
+        "hrTimeInZone_2": 2654.007, "hrTimeInZone_3": 577.987, "hrTimeInZone_4": 0.0,
+        "hrTimeInZone_5": 0.0, "endTimeGMT": "2026-07-10 14:31:52", "qualifyingDive":
+        false, "activityUUID": "ff508961-5e7b-43f5-8dc2-0e6cc31580e2", "favorite":
+        false, "purposeful": false, "pr": false, "parent": false, "decoDive": false,
+        "manualActivity": false, "autoCalcCalories": false, "elevationCorrected":
+        false, "atpActivity": false}, {"activityId": 23512339583, "activityName":
+        "Verdellino Mountain Biking", "startTimeLocal": "2026-07-07 17:00:46", "startTimeGMT":
+        "2026-07-07 15:00:46", "activityType": {"typeId": 5, "typeKey": "mountain_biking",
+        "parentTypeId": 2, "isHidden": false, "usesConnectedGps": true, "trimmable":
+        true, "restricted": false}, "eventType": {"typeId": 9, "typeKey": "uncategorized",
+        "sortOrder": 10}, "isFavorite": false, "isPR": false, "isAutoCalcCalories":
+        false, "isParent": false, "distance": 20803.330078125, "duration": 3001.537109375,
+        "elapsedDuration": 3010.535888671875, "movingDuration": 2997.116943359375,
+        "elevationGain": 107.0, "elevationLoss": 106.0, "averageSpeed": 6.931000232696533,
+        "maxSpeed": 9.769000053405762, "startLatitude": 45.60835392214358, "startLongitude":
+        9.612889252603054, "hasPolyline": true, "hasImages": false, "ownerId": 113739130,
+        "ownerDisplayName": "3c9af3f5-eec2-4047-b9d8-bc98d3bb88c3", "ownerFullName":
+        "Paolo", "ownerProfileImageUrlSmall": "https://s3.amazonaws.com/garmin-connect-prod/profile_images/54ac91f0-443c-4611-a585-eb18d69ae44e-prth.png",
+        "ownerProfileImageUrlMedium": "https://s3.amazonaws.com/garmin-connect-prod/profile_images/54ac91f0-443c-4611-a585-eb18d69ae44e-prfr.png",
+        "ownerProfileImageUrlLarge": "https://s3.amazonaws.com/garmin-connect-prod/profile_images/54ac91f0-443c-4611-a585-eb18d69ae44e-prof.png",
+        "calories": 728.0, "bmrCalories": 74.0, "averageHR": 117.0, "maxHR": 138.0,
+        "userRoles": ["SCOPE_ATP_READ", "SCOPE_COMMUNITY_COURSE_ADMIN_READ", "SCOPE_GCX_KID_WRITE",
+        "SCOPE_CIQ_APPSTORE_SERVICES_CREATE", "SCOPE_DT_ACTIVE_INTELLIGENCE_READ",
+        "SCOPE_COMMUNITY_COURSE_WRITE", "SCOPE_GCX_KID_ADMIN_READ", "SCOPE_CONNECT_WEB_TEMPLATE_RENDER",
+        "SCOPE_ACTIVITY_DETECTION_READ", "SCOPE_OMT_SUBSCRIPTION_ADMIN_READ", "SCOPE_DI_OAUTH_2_MANAGED_STATUS_ADMIN_WRITE",
+        "SCOPE_CONNECT_READ", "SCOPE_GCX_PET_READ", "SCOPE_GOLF_API_READ", "SCOPE_GCX_PET_WRITE",
+        "SCOPE_DI_OAUTH_2_CREATE_DI_USER", "SCOPE_DIVE_API_WRITE", "SCOPE_DI_OAUTH_2_DEVICE_WRITE",
+        "SCOPE_DIVE_API_READ", "SCOPE_DI_OAUTH_2_CLIENT_READ", "SCOPE_CONNECT_WRITE",
+        "SCOPE_CONNECT_MCT_DAILY_LOG_READ", "SCOPE_CONNECT_API_CREATE_UPDATE_USER",
+        "SCOPE_MESSAGE_GENERATION_READ", "SCOPE_DI_OAUTH_2_CLIENT_REVOCATION_ADMIN",
+        "SCOPE_GCS_RACEINSIGHTS_ADMIN_READ", "SCOPE_GCX_PET_ADMIN_READ", "SCOPE_CONNECT_NON_SOCIAL_SHARED_READ",
+        "SCOPE_DI_OAUTH_2_PRERELEASE_PERMISSIONS_ADMIN_WRITE", "SCOPE_DI_OAUTH_2_TOKEN_ADMIN",
+        "SCOPE_ATP_WRITE", "SCOPE_GCX_KID_READ", "ROLE_CONNECTUSER", "ROLE_FITNESS_USER",
+        "ROLE_WELLNESS_USER", "ROLE_OUTDOOR_USER", "ROLE_GARMIN_USER", "ROLE_GCM_USER",
+        "ROLE_GCW_USER"], "privacy": {"typeId": 3, "typeKey": "subscribers"}, "userPro":
+        false, "hasVideo": false, "isPurposeful": false, "timeZoneId": 124, "beginTimestamp":
+        1783436446000, "sportTypeId": 2, "aerobicTrainingEffect": 3.299999952316284,
+        "anaerobicTrainingEffect": 0.8999999761581421, "deviceId": 3444001964, "minTemperature":
+        33.0, "maxTemperature": 38.0, "minElevation": 136.8000030517578, "maxElevation":
+        182.0, "avgElevation": 161.67910682706187, "isElevationCorrected": false,
+        "isDecoDive": false, "summarizedDiveInfo": {"summarizedDiveGases": []}, "maxVerticalSpeed":
+        1.600006103515625, "manufacturer": "GARMIN", "locationName": "Verdellino",
+        "lapCount": 5, "endLatitude": 45.60827001929283, "endLongitude": 9.613174237310886,
+        "isAtpActivity": false, "grit": 9.637499809265137, "waterEstimated": 833.0,
+        "minRespirationRate": 24.40999984741211, "maxRespirationRate": 43.119998931884766,
+        "avgRespirationRate": 34.43000030517578, "trainingEffectLabel": "AEROBIC_BASE",
+        "activityTrainingLoad": 101.59291076660156, "avgFlow": 2.221001386642456,
+        "minActivityLapDuration": 117.2040023803711, "aerobicTrainingEffectMessage":
+        "IMPROVING_AEROBIC_BASE_8", "anaerobicTrainingEffectMessage": "NO_ANAEROBIC_BENEFIT_0",
+        "splitSummaries": [], "hasSplits": false, "hasIntensityIntervals": false,
+        "isManualActivity": false, "moderateIntensityMinutes": 3, "vigorousIntensityMinutes":
+        44, "differenceBodyBattery": -11, "hasHeatMap": false, "hrTimeInZone_1": 41.997,
+        "hrTimeInZone_2": 386.002, "hrTimeInZone_3": 2135.817, "hrTimeInZone_4": 435.997,
+        "hrTimeInZone_5": 0.0, "endTimeGMT": "2026-07-07 15:50:56", "qualifyingDive":
+        false, "activityUUID": "6b5c7f6e-e46f-4c12-bbee-85307effa73c", "favorite":
+        false, "purposeful": false, "pr": false, "parent": false, "decoDive": false,
+        "manualActivity": false, "autoCalcCalories": false, "elevationCorrected":
+        false, "atpActivity": false}, {"activityId": 23479895219, "activityName":
+        "Verdellino Mountain Biking", "startTimeLocal": "2026-07-04 19:11:03", "startTimeGMT":
+        "2026-07-04 17:11:03", "activityType": {"typeId": 5, "typeKey": "mountain_biking",
+        "parentTypeId": 2, "isHidden": false, "usesConnectedGps": true, "trimmable":
+        true, "restricted": false}, "eventType": {"typeId": 9, "typeKey": "uncategorized",
+        "sortOrder": 10}, "isFavorite": false, "isPR": false, "isAutoCalcCalories":
+        false, "isParent": false, "distance": 20740.890625, "duration": 2852.326904296875,
+        "elapsedDuration": 2852.326904296875, "movingDuration": 2850.3070068359375,
+        "elevationGain": 100.0, "elevationLoss": 101.0, "averageSpeed": 7.271999835968018,
+        "maxSpeed": 9.60099983215332, "startLatitude": 45.60834805481136, "startLongitude":
+        9.612659504637122, "hasPolyline": true, "hasImages": false, "ownerId": 113739130,
+        "ownerDisplayName": "3c9af3f5-eec2-4047-b9d8-bc98d3bb88c3", "ownerFullName":
+        "Paolo", "ownerProfileImageUrlSmall": "https://s3.amazonaws.com/garmin-connect-prod/profile_images/54ac91f0-443c-4611-a585-eb18d69ae44e-prth.png",
+        "ownerProfileImageUrlMedium": "https://s3.amazonaws.com/garmin-connect-prod/profile_images/54ac91f0-443c-4611-a585-eb18d69ae44e-prfr.png",
+        "ownerProfileImageUrlLarge": "https://s3.amazonaws.com/garmin-connect-prod/profile_images/54ac91f0-443c-4611-a585-eb18d69ae44e-prof.png",
+        "calories": 727.0, "bmrCalories": 70.0, "averageHR": 122.0, "maxHR": 143.0,
+        "userRoles": ["SCOPE_ATP_READ", "SCOPE_COMMUNITY_COURSE_ADMIN_READ", "SCOPE_GCX_KID_WRITE",
+        "SCOPE_CIQ_APPSTORE_SERVICES_CREATE", "SCOPE_DT_ACTIVE_INTELLIGENCE_READ",
+        "SCOPE_COMMUNITY_COURSE_WRITE", "SCOPE_GCX_KID_ADMIN_READ", "SCOPE_CONNECT_WEB_TEMPLATE_RENDER",
+        "SCOPE_ACTIVITY_DETECTION_READ", "SCOPE_OMT_SUBSCRIPTION_ADMIN_READ", "SCOPE_DI_OAUTH_2_MANAGED_STATUS_ADMIN_WRITE",
+        "SCOPE_CONNECT_READ", "SCOPE_GCX_PET_READ", "SCOPE_GOLF_API_READ", "SCOPE_GCX_PET_WRITE",
+        "SCOPE_DI_OAUTH_2_CREATE_DI_USER", "SCOPE_DIVE_API_WRITE", "SCOPE_DI_OAUTH_2_DEVICE_WRITE",
+        "SCOPE_DIVE_API_READ", "SCOPE_DI_OAUTH_2_CLIENT_READ", "SCOPE_CONNECT_WRITE",
+        "SCOPE_CONNECT_MCT_DAILY_LOG_READ", "SCOPE_CONNECT_API_CREATE_UPDATE_USER",
+        "SCOPE_MESSAGE_GENERATION_READ", "SCOPE_DI_OAUTH_2_CLIENT_REVOCATION_ADMIN",
+        "SCOPE_GCS_RACEINSIGHTS_ADMIN_READ", "SCOPE_GCX_PET_ADMIN_READ", "SCOPE_CONNECT_NON_SOCIAL_SHARED_READ",
+        "SCOPE_DI_OAUTH_2_PRERELEASE_PERMISSIONS_ADMIN_WRITE", "SCOPE_DI_OAUTH_2_TOKEN_ADMIN",
+        "SCOPE_ATP_WRITE", "SCOPE_GCX_KID_READ", "ROLE_CONNECTUSER", "ROLE_FITNESS_USER",
+        "ROLE_WELLNESS_USER", "ROLE_OUTDOOR_USER", "ROLE_GARMIN_USER", "ROLE_GCM_USER",
+        "ROLE_GCW_USER"], "privacy": {"typeId": 3, "typeKey": "subscribers"}, "userPro":
+        false, "hasVideo": false, "isPurposeful": false, "timeZoneId": 124, "beginTimestamp":
+        1783185063000, "sportTypeId": 2, "aerobicTrainingEffect": 3.5, "anaerobicTrainingEffect":
+        1.2000000476837158, "deviceId": 3444001964, "minTemperature": 30.0, "maxTemperature":
+        33.0, "minElevation": 134.8000030517578, "maxElevation": 180.8000030517578,
+        "avgElevation": 160.76586054585667, "isElevationCorrected": false, "isDecoDive":
+        false, "summarizedDiveInfo": {"summarizedDiveGases": []}, "maxVerticalSpeed":
+        0.9000015258789062, "manufacturer": "GARMIN", "locationName": "Verdellino",
+        "lapCount": 5, "endLatitude": 45.60825468041003, "endLongitude": 9.613195527344942,
+        "isAtpActivity": false, "grit": 9.309374809265137, "waterEstimated": 758.0,
+        "minRespirationRate": 23.6200008392334, "maxRespirationRate": 43.34000015258789,
+        "avgRespirationRate": 35.939998626708984, "trainingEffectLabel": "AEROBIC_BASE",
+        "activityTrainingLoad": 122.56259155273438, "avgFlow": 2.28625226020813, "minActivityLapDuration":
+        102.677001953125, "aerobicTrainingEffectMessage": "IMPROVING_AEROBIC_ENDURANCE_9",
+        "anaerobicTrainingEffectMessage": "MINOR_ANAEROBIC_BENEFIT_15", "splitSummaries":
+        [], "hasSplits": false, "hasIntensityIntervals": false, "isManualActivity":
+        false, "moderateIntensityMinutes": 2, "vigorousIntensityMinutes": 44, "differenceBodyBattery":
+        -9, "hasHeatMap": false, "hrTimeInZone_1": 6.219, "hrTimeInZone_2": 212.995,
+        "hrTimeInZone_3": 1562.072, "hrTimeInZone_4": 1035.995, "hrTimeInZone_5":
+        35.0, "endTimeGMT": "2026-07-04 17:58:35", "qualifyingDive": false, "activityUUID":
+        "7dfdcb0d-6343-4ac1-abfb-a9ef0d229c17", "favorite": false, "purposeful": false,
+        "pr": false, "parent": false, "decoDive": false, "manualActivity": false,
+        "autoCalcCalories": false, "elevationCorrected": false, "atpActivity": false},
+        {"activityId": 23467943433, "activityName": "Verdellino Mountain Biking",
+        "startTimeLocal": "2026-07-03 19:04:35", "startTimeGMT": "2026-07-03 17:04:35",
+        "activityType": {"typeId": 5, "typeKey": "mountain_biking", "parentTypeId":
+        2, "isHidden": false, "usesConnectedGps": true, "trimmable": true, "restricted":
+        false}, "eventType": {"typeId": 9, "typeKey": "uncategorized", "sortOrder":
+        10}, "isFavorite": false, "isPR": false, "isAutoCalcCalories": false, "isParent":
+        false, "distance": 20736.080078125, "duration": 2881.84912109375, "elapsedDuration":
+        2881.84912109375, "movingDuration": 2875.6710205078125, "elevationGain": 93.0,
+        "elevationLoss": 95.0, "averageSpeed": 7.195000171661377, "maxSpeed": 9.779000282287598,
+        "startLatitude": 45.60838485136628, "startLongitude": 9.612448867410421, "hasPolyline":
+        true, "hasImages": false, "ownerId": 113739130, "ownerDisplayName": "3c9af3f5-eec2-4047-b9d8-bc98d3bb88c3",
+        "ownerFullName": "Paolo", "ownerProfileImageUrlSmall": "https://s3.amazonaws.com/garmin-connect-prod/profile_images/54ac91f0-443c-4611-a585-eb18d69ae44e-prth.png",
+        "ownerProfileImageUrlMedium": "https://s3.amazonaws.com/garmin-connect-prod/profile_images/54ac91f0-443c-4611-a585-eb18d69ae44e-prfr.png",
+        "ownerProfileImageUrlLarge": "https://s3.amazonaws.com/garmin-connect-prod/profile_images/54ac91f0-443c-4611-a585-eb18d69ae44e-prof.png",
+        "calories": 704.0, "bmrCalories": 71.0, "averageHR": 117.0, "maxHR": 144.0,
+        "userRoles": ["SCOPE_ATP_READ", "SCOPE_COMMUNITY_COURSE_ADMIN_READ", "SCOPE_GCX_KID_WRITE",
+        "SCOPE_CIQ_APPSTORE_SERVICES_CREATE", "SCOPE_DT_ACTIVE_INTELLIGENCE_READ",
+        "SCOPE_COMMUNITY_COURSE_WRITE", "SCOPE_GCX_KID_ADMIN_READ", "SCOPE_CONNECT_WEB_TEMPLATE_RENDER",
+        "SCOPE_ACTIVITY_DETECTION_READ", "SCOPE_OMT_SUBSCRIPTION_ADMIN_READ", "SCOPE_DI_OAUTH_2_MANAGED_STATUS_ADMIN_WRITE",
+        "SCOPE_CONNECT_READ", "SCOPE_GCX_PET_READ", "SCOPE_GOLF_API_READ", "SCOPE_GCX_PET_WRITE",
+        "SCOPE_DI_OAUTH_2_CREATE_DI_USER", "SCOPE_DIVE_API_WRITE", "SCOPE_DI_OAUTH_2_DEVICE_WRITE",
+        "SCOPE_DIVE_API_READ", "SCOPE_DI_OAUTH_2_CLIENT_READ", "SCOPE_CONNECT_WRITE",
+        "SCOPE_CONNECT_MCT_DAILY_LOG_READ", "SCOPE_CONNECT_API_CREATE_UPDATE_USER",
+        "SCOPE_MESSAGE_GENERATION_READ", "SCOPE_DI_OAUTH_2_CLIENT_REVOCATION_ADMIN",
+        "SCOPE_GCS_RACEINSIGHTS_ADMIN_READ", "SCOPE_GCX_PET_ADMIN_READ", "SCOPE_CONNECT_NON_SOCIAL_SHARED_READ",
+        "SCOPE_DI_OAUTH_2_PRERELEASE_PERMISSIONS_ADMIN_WRITE", "SCOPE_DI_OAUTH_2_TOKEN_ADMIN",
+        "SCOPE_ATP_WRITE", "SCOPE_GCX_KID_READ", "ROLE_CONNECTUSER", "ROLE_FITNESS_USER",
+        "ROLE_WELLNESS_USER", "ROLE_OUTDOOR_USER", "ROLE_GARMIN_USER", "ROLE_GCM_USER",
+        "ROLE_GCW_USER"], "privacy": {"typeId": 3, "typeKey": "subscribers"}, "userPro":
+        false, "hasVideo": false, "isPurposeful": false, "timeZoneId": 124, "beginTimestamp":
+        1783098275000, "sportTypeId": 2, "aerobicTrainingEffect": 3.4000000953674316,
+        "anaerobicTrainingEffect": 2.0999999046325684, "deviceId": 3444001964, "minTemperature":
+        30.0, "maxTemperature": 33.0, "minElevation": 137.60000610351562, "maxElevation":
+        181.1999969482422, "avgElevation": 161.71547529550165, "isElevationCorrected":
+        false, "isDecoDive": false, "summarizedDiveInfo": {"summarizedDiveGases":
+        []}, "maxVerticalSpeed": 0.8000030517578125, "manufacturer": "GARMIN", "locationName":
+        "Verdellino", "lapCount": 5, "endLatitude": 45.60824420303106, "endLongitude":
+        9.613194018602371, "isAtpActivity": false, "grit": 9.426562309265137, "waterEstimated":
+        761.0, "minRespirationRate": 20.079999923706055, "maxRespirationRate": 46.58000183105469,
+        "avgRespirationRate": 35.27000045776367, "trainingEffectLabel": "TEMPO", "activityTrainingLoad":
+        124.48750305175781, "avgFlow": 2.268770694732666, "minActivityLapDuration":
+        98.0260009765625, "aerobicTrainingEffectMessage": "IMPROVING_AEROBIC_FITNESS_2",
+        "anaerobicTrainingEffectMessage": "MAINTAINING_ANAEROBIC_BASE_1", "splitSummaries":
+        [], "hasSplits": false, "hasIntensityIntervals": false, "isManualActivity":
+        false, "moderateIntensityMinutes": 4, "vigorousIntensityMinutes": 43, "differenceBodyBattery":
+        -12, "hasHeatMap": false, "hrTimeInZone_1": 80.001, "hrTimeInZone_2": 601.003,
+        "hrTimeInZone_3": 1616.965, "hrTimeInZone_4": 514.99, "hrTimeInZone_5": 45.196,
+        "endTimeGMT": "2026-07-03 17:52:36", "qualifyingDive": false, "activityUUID":
+        "0d15b13f-f8a2-46b5-8211-c0831fbdffe0", "favorite": false, "purposeful": false,
+        "pr": false, "parent": false, "decoDive": false, "manualActivity": false,
+        "autoCalcCalories": false, "elevationCorrected": false, "atpActivity": false},
+        {"activityId": 23421227784, "activityName": "Villa di Serio Mountain Biking",
+        "startTimeLocal": "2026-06-29 17:50:31", "startTimeGMT": "2026-06-29 15:50:31",
+        "activityType": {"typeId": 5, "typeKey": "mountain_biking", "parentTypeId":
+        2, "isHidden": false, "usesConnectedGps": true, "trimmable": true, "restricted":
+        false}, "eventType": {"typeId": 9, "typeKey": "uncategorized", "sortOrder":
+        10}, "isFavorite": false, "isPR": false, "isAutoCalcCalories": false, "isParent":
+        false, "distance": 42570.23046875, "duration": 7357.85791015625, "elapsedDuration":
+        8440.8515625, "movingDuration": 7339.39501953125, "elevationGain": 473.0,
+        "elevationLoss": 471.0, "averageSpeed": 5.785999774932861, "maxSpeed": 12.791999816894531,
+        "startLatitude": 45.72840666398406, "startLongitude": 9.730710396543145, "hasPolyline":
+        true, "hasImages": false, "ownerId": 113739130, "ownerDisplayName": "3c9af3f5-eec2-4047-b9d8-bc98d3bb88c3",
+        "ownerFullName": "Paolo", "ownerProfileImageUrlSmall": "https://s3.amazonaws.com/garmin-connect-prod/profile_images/54ac91f0-443c-4611-a585-eb18d69ae44e-prth.png",
+        "ownerProfileImageUrlMedium": "https://s3.amazonaws.com/garmin-connect-prod/profile_images/54ac91f0-443c-4611-a585-eb18d69ae44e-prfr.png",
+        "ownerProfileImageUrlLarge": "https://s3.amazonaws.com/garmin-connect-prod/profile_images/54ac91f0-443c-4611-a585-eb18d69ae44e-prof.png",
+        "calories": 1177.0, "bmrCalories": 181.0, "averageHR": 102.0, "maxHR": 157.0,
+        "userRoles": ["SCOPE_ATP_READ", "SCOPE_COMMUNITY_COURSE_ADMIN_READ", "SCOPE_GCX_KID_WRITE",
+        "SCOPE_CIQ_APPSTORE_SERVICES_CREATE", "SCOPE_DT_ACTIVE_INTELLIGENCE_READ",
+        "SCOPE_COMMUNITY_COURSE_WRITE", "SCOPE_GCX_KID_ADMIN_READ", "SCOPE_CONNECT_WEB_TEMPLATE_RENDER",
+        "SCOPE_ACTIVITY_DETECTION_READ", "SCOPE_OMT_SUBSCRIPTION_ADMIN_READ", "SCOPE_DI_OAUTH_2_MANAGED_STATUS_ADMIN_WRITE",
+        "SCOPE_CONNECT_READ", "SCOPE_GCX_PET_READ", "SCOPE_GOLF_API_READ", "SCOPE_GCX_PET_WRITE",
+        "SCOPE_DI_OAUTH_2_CREATE_DI_USER", "SCOPE_DIVE_API_WRITE", "SCOPE_DI_OAUTH_2_DEVICE_WRITE",
+        "SCOPE_DIVE_API_READ", "SCOPE_DI_OAUTH_2_CLIENT_READ", "SCOPE_CONNECT_WRITE",
+        "SCOPE_CONNECT_MCT_DAILY_LOG_READ", "SCOPE_CONNECT_API_CREATE_UPDATE_USER",
+        "SCOPE_MESSAGE_GENERATION_READ", "SCOPE_DI_OAUTH_2_CLIENT_REVOCATION_ADMIN",
+        "SCOPE_GCS_RACEINSIGHTS_ADMIN_READ", "SCOPE_GCX_PET_ADMIN_READ", "SCOPE_CONNECT_NON_SOCIAL_SHARED_READ",
+        "SCOPE_DI_OAUTH_2_PRERELEASE_PERMISSIONS_ADMIN_WRITE", "SCOPE_DI_OAUTH_2_TOKEN_ADMIN",
+        "SCOPE_ATP_WRITE", "SCOPE_GCX_KID_READ", "ROLE_CONNECTUSER", "ROLE_FITNESS_USER",
+        "ROLE_WELLNESS_USER", "ROLE_OUTDOOR_USER", "ROLE_GARMIN_USER", "ROLE_GCM_USER",
+        "ROLE_GCW_USER"], "privacy": {"typeId": 3, "typeKey": "subscribers"}, "userPro":
+        false, "hasVideo": false, "isPurposeful": false, "timeZoneId": 124, "beginTimestamp":
+        1782748231000, "sportTypeId": 2, "aerobicTrainingEffect": 3.700000047683716,
+        "anaerobicTrainingEffect": 2.799999952316284, "deviceId": 3444001964, "minTemperature":
+        23.0, "maxTemperature": 30.0, "minElevation": 279.79998779296875, "maxElevation":
+        659.5999755859375, "avgElevation": 395.0502650478831, "isElevationCorrected":
+        false, "isDecoDive": false, "summarizedDiveInfo": {"summarizedDiveGases":
+        []}, "maxVerticalSpeed": 0.800018310546875, "manufacturer": "GARMIN", "locationName":
+        "Villa di Serio", "lapCount": 9, "endLatitude": 45.727536706253886, "endLongitude":
+        9.72962778992951, "isAtpActivity": false, "grit": 43.720314025878906, "waterEstimated":
+        1411.0, "minRespirationRate": 17.649999618530273, "maxRespirationRate": 50.08000183105469,
+        "avgRespirationRate": 29.920000076293945, "trainingEffectLabel": "AEROBIC_BASE",
+        "activityTrainingLoad": 169.585205078125, "avgFlow": 2.9632153511047363, "minActivityLapDuration":
+        412.281005859375, "aerobicTrainingEffectMessage": "IMPROVING_AEROBIC_ENDURANCE_9",
+        "anaerobicTrainingEffectMessage": "MAINTAINING_ANAEROBIC_BASE_1", "splitSummaries":
+        [], "hasSplits": false, "hasIntensityIntervals": false, "isManualActivity":
+        false, "moderateIntensityMinutes": 19, "vigorousIntensityMinutes": 67, "differenceBodyBattery":
+        -19, "hasHeatMap": false, "fastestSplit_40000": 8010.34814453125, "hrTimeInZone_1":
+        2000.975, "hrTimeInZone_2": 2106.848, "hrTimeInZone_3": 1503.959, "hrTimeInZone_4":
+        687.991, "hrTimeInZone_5": 302.998, "endTimeGMT": "2026-06-29 18:11:11", "qualifyingDive":
+        false, "activityUUID": "671de1a1-15d0-4893-8b9e-b4bd2f50f008", "favorite":
+        false, "purposeful": false, "pr": false, "parent": false, "decoDive": false,
+        "manualActivity": false, "autoCalcCalories": false, "elevationCorrected":
+        false, "atpActivity": false}, {"activityId": 23390505782, "activityName":
+        "Prato allo Stelvio Mountain Biking", "startTimeLocal": "2026-06-26 17:59:35",
+        "startTimeGMT": "2026-06-26 15:59:35", "activityType": {"typeId": 5, "typeKey":
+        "mountain_biking", "parentTypeId": 2, "isHidden": false, "usesConnectedGps":
+        true, "trimmable": true, "restricted": false}, "eventType": {"typeId": 9,
+        "typeKey": "uncategorized", "sortOrder": 10}, "isFavorite": false, "isPR":
+        false, "isAutoCalcCalories": false, "isParent": false, "distance": 50441.3984375,
+        "duration": 14152.9443359375, "elapsedDuration": 27284.6328125, "movingDuration":
+        14108.0, "elevationGain": 1857.0, "elevationLoss": 1876.0, "averageSpeed":
+        3.563999891281128, "maxSpeed": 17.280000686645508, "startLatitude": 46.61726173013449,
+        "startLongitude": 10.590628366917372, "hasPolyline": true, "hasImages": false,
+        "ownerId": 113739130, "ownerDisplayName": "3c9af3f5-eec2-4047-b9d8-bc98d3bb88c3",
+        "ownerFullName": "Paolo", "ownerProfileImageUrlSmall": "https://s3.amazonaws.com/garmin-connect-prod/profile_images/54ac91f0-443c-4611-a585-eb18d69ae44e-prth.png",
+        "ownerProfileImageUrlMedium": "https://s3.amazonaws.com/garmin-connect-prod/profile_images/54ac91f0-443c-4611-a585-eb18d69ae44e-prfr.png",
+        "ownerProfileImageUrlLarge": "https://s3.amazonaws.com/garmin-connect-prod/profile_images/54ac91f0-443c-4611-a585-eb18d69ae44e-prof.png",
+        "calories": 2800.0, "bmrCalories": 348.0, "averageHR": 107.0, "maxHR": 140.0,
+        "userRoles": ["SCOPE_ATP_READ", "SCOPE_COMMUNITY_COURSE_ADMIN_READ", "SCOPE_GCX_KID_WRITE",
+        "SCOPE_CIQ_APPSTORE_SERVICES_CREATE", "SCOPE_DT_ACTIVE_INTELLIGENCE_READ",
+        "SCOPE_COMMUNITY_COURSE_WRITE", "SCOPE_GCX_KID_ADMIN_READ", "SCOPE_CONNECT_WEB_TEMPLATE_RENDER",
+        "SCOPE_ACTIVITY_DETECTION_READ", "SCOPE_OMT_SUBSCRIPTION_ADMIN_READ", "SCOPE_DI_OAUTH_2_MANAGED_STATUS_ADMIN_WRITE",
+        "SCOPE_CONNECT_READ", "SCOPE_GCX_PET_READ", "SCOPE_GOLF_API_READ", "SCOPE_GCX_PET_WRITE",
+        "SCOPE_DI_OAUTH_2_CREATE_DI_USER", "SCOPE_DIVE_API_WRITE", "SCOPE_DI_OAUTH_2_DEVICE_WRITE",
+        "SCOPE_DIVE_API_READ", "SCOPE_DI_OAUTH_2_CLIENT_READ", "SCOPE_CONNECT_WRITE",
+        "SCOPE_CONNECT_MCT_DAILY_LOG_READ", "SCOPE_CONNECT_API_CREATE_UPDATE_USER",
+        "SCOPE_MESSAGE_GENERATION_READ", "SCOPE_DI_OAUTH_2_CLIENT_REVOCATION_ADMIN",
+        "SCOPE_GCS_RACEINSIGHTS_ADMIN_READ", "SCOPE_GCX_PET_ADMIN_READ", "SCOPE_CONNECT_NON_SOCIAL_SHARED_READ",
+        "SCOPE_DI_OAUTH_2_PRERELEASE_PERMISSIONS_ADMIN_WRITE", "SCOPE_DI_OAUTH_2_TOKEN_ADMIN",
+        "SCOPE_ATP_WRITE", "SCOPE_GCX_KID_READ", "ROLE_CONNECTUSER", "ROLE_FITNESS_USER",
+        "ROLE_WELLNESS_USER", "ROLE_OUTDOOR_USER", "ROLE_GARMIN_USER", "ROLE_GCM_USER",
+        "ROLE_GCW_USER"], "privacy": {"typeId": 3, "typeKey": "subscribers"}, "userPro":
+        false, "hasVideo": false, "isPurposeful": false, "timeZoneId": 124, "beginTimestamp":
+        1782489575000, "sportTypeId": 2, "aerobicTrainingEffect": 4.199999809265137,
+        "anaerobicTrainingEffect": 1.5, "deviceId": 3444001964, "minTemperature":
+        19.0, "maxTemperature": 37.0, "minElevation": 904.0, "maxElevation": 2782.39990234375,
+        "avgElevation": 1867.7533812777933, "isElevationCorrected": false, "isDecoDive":
+        false, "summarizedDiveInfo": {"summarizedDiveGases": []}, "maxVerticalSpeed":
+        0.60003662109375, "manufacturer": "GARMIN", "locationName": "Prato allo Stelvio",
+        "lapCount": 11, "endLatitude": 46.61774519830942, "endLongitude": 10.590997589752078,
+        "isAtpActivity": false, "grit": 181.58203125, "waterEstimated": 2715.0, "minRespirationRate":
+        11.520000457763672, "maxRespirationRate": 44.63999938964844, "avgRespirationRate":
+        30.93000030517578, "trainingEffectLabel": "AEROBIC_BASE", "activityTrainingLoad":
+        183.9846649169922, "avgFlow": 2.319416046142578, "minActivityLapDuration":
+        84.34100341796875, "aerobicTrainingEffectMessage": "HIGHLY_IMPROVING_AEROBIC_ENDURANCE_10",
+        "anaerobicTrainingEffectMessage": "MINOR_ANAEROBIC_BENEFIT_15", "splitSummaries":
+        [], "hasSplits": false, "hasIntensityIntervals": false, "isManualActivity":
+        false, "moderateIntensityMinutes": 22, "vigorousIntensityMinutes": 190, "differenceBodyBattery":
+        -30, "hasHeatMap": false, "fastestSplit_40000": 23184.822265625, "hrTimeInZone_1":
+        1371.015, "hrTimeInZone_2": 2507.979, "hrTimeInZone_3": 6757.98, "hrTimeInZone_4":
+        1430.986, "hrTimeInZone_5": 0.0, "endTimeGMT": "2026-06-26 23:34:19", "qualifyingDive":
+        false, "activityUUID": "ac3f76cc-e0ab-4898-91f8-efa6b8ae69db", "favorite":
+        false, "purposeful": false, "pr": false, "parent": false, "decoDive": false,
+        "manualActivity": false, "autoCalcCalories": false, "elevationCorrected":
+        false, "atpActivity": false}, {"activityId": 23297637839, "activityName":
+        "Verdellino Mountain Biking", "startTimeLocal": "2026-06-18 19:08:24", "startTimeGMT":
+        "2026-06-18 17:08:24", "activityType": {"typeId": 5, "typeKey": "mountain_biking",
+        "parentTypeId": 2, "isHidden": false, "usesConnectedGps": true, "trimmable":
+        true, "restricted": false}, "eventType": {"typeId": 9, "typeKey": "uncategorized",
+        "sortOrder": 10}, "isFavorite": false, "isPR": false, "isAutoCalcCalories":
+        false, "isParent": false, "distance": 20768.349609375, "duration": 3114.155029296875,
+        "elapsedDuration": 3114.155029296875, "movingDuration": 3111.489990234375,
+        "elevationGain": 93.0, "elevationLoss": 94.0, "averageSpeed": 6.669000148773194,
+        "maxSpeed": 9.628999710083008, "startLatitude": 45.60820950195193, "startLongitude":
+        9.613209692761302, "hasPolyline": true, "hasImages": false, "ownerId": 113739130,
+        "ownerDisplayName": "3c9af3f5-eec2-4047-b9d8-bc98d3bb88c3", "ownerFullName":
+        "Paolo", "ownerProfileImageUrlSmall": "https://s3.amazonaws.com/garmin-connect-prod/profile_images/54ac91f0-443c-4611-a585-eb18d69ae44e-prth.png",
+        "ownerProfileImageUrlMedium": "https://s3.amazonaws.com/garmin-connect-prod/profile_images/54ac91f0-443c-4611-a585-eb18d69ae44e-prfr.png",
+        "ownerProfileImageUrlLarge": "https://s3.amazonaws.com/garmin-connect-prod/profile_images/54ac91f0-443c-4611-a585-eb18d69ae44e-prof.png",
+        "calories": 520.0, "bmrCalories": 77.0, "averageHR": 99.0, "maxHR": 118.0,
+        "userRoles": ["SCOPE_ATP_READ", "SCOPE_COMMUNITY_COURSE_ADMIN_READ", "SCOPE_GCX_KID_WRITE",
+        "SCOPE_CIQ_APPSTORE_SERVICES_CREATE", "SCOPE_DT_ACTIVE_INTELLIGENCE_READ",
+        "SCOPE_COMMUNITY_COURSE_WRITE", "SCOPE_GCX_KID_ADMIN_READ", "SCOPE_CONNECT_WEB_TEMPLATE_RENDER",
+        "SCOPE_ACTIVITY_DETECTION_READ", "SCOPE_OMT_SUBSCRIPTION_ADMIN_READ", "SCOPE_DI_OAUTH_2_MANAGED_STATUS_ADMIN_WRITE",
+        "SCOPE_CONNECT_READ", "SCOPE_GCX_PET_READ", "SCOPE_GOLF_API_READ", "SCOPE_GCX_PET_WRITE",
+        "SCOPE_DI_OAUTH_2_CREATE_DI_USER", "SCOPE_DIVE_API_WRITE", "SCOPE_DI_OAUTH_2_DEVICE_WRITE",
+        "SCOPE_DIVE_API_READ", "SCOPE_DI_OAUTH_2_CLIENT_READ", "SCOPE_CONNECT_WRITE",
+        "SCOPE_CONNECT_MCT_DAILY_LOG_READ", "SCOPE_CONNECT_API_CREATE_UPDATE_USER",
+        "SCOPE_MESSAGE_GENERATION_READ", "SCOPE_DI_OAUTH_2_CLIENT_REVOCATION_ADMIN",
+        "SCOPE_GCS_RACEINSIGHTS_ADMIN_READ", "SCOPE_GCX_PET_ADMIN_READ", "SCOPE_CONNECT_NON_SOCIAL_SHARED_READ",
+        "SCOPE_DI_OAUTH_2_PRERELEASE_PERMISSIONS_ADMIN_WRITE", "SCOPE_DI_OAUTH_2_TOKEN_ADMIN",
+        "SCOPE_ATP_WRITE", "SCOPE_GCX_KID_READ", "ROLE_CONNECTUSER", "ROLE_FITNESS_USER",
+        "ROLE_WELLNESS_USER", "ROLE_OUTDOOR_USER", "ROLE_GARMIN_USER", "ROLE_GCM_USER",
+        "ROLE_GCW_USER"], "privacy": {"typeId": 3, "typeKey": "subscribers"}, "userPro":
+        false, "hasVideo": false, "isPurposeful": false, "timeZoneId": 124, "beginTimestamp":
+        1781802504000, "sportTypeId": 2, "aerobicTrainingEffect": 2.200000047683716,
+        "anaerobicTrainingEffect": 0.0, "deviceId": 3444001964, "minTemperature":
+        31.0, "maxTemperature": 34.0, "minElevation": 135.1999969482422, "maxElevation":
+        181.0, "avgElevation": 161.40199103872976, "isElevationCorrected": false,
+        "isDecoDive": false, "summarizedDiveInfo": {"summarizedDiveGases": []}, "maxVerticalSpeed":
+        0.600006103515625, "manufacturer": "GARMIN", "locationName": "Verdellino",
+        "lapCount": 5, "endLatitude": 45.608370350673795, "endLongitude": 9.612850360572338,
+        "isAtpActivity": false, "grit": 9.52734375, "waterEstimated": 777.0, "minRespirationRate":
+        18.309999465942383, "maxRespirationRate": 39.810001373291016, "avgRespirationRate":
+        32.02000045776367, "trainingEffectLabel": "AEROBIC_BASE", "activityTrainingLoad":
+        31.693344116210938, "avgFlow": 2.225071430206299, "minActivityLapDuration":
+        128.78900146484375, "aerobicTrainingEffectMessage": "MAINTAINING_AEROBIC_BASE_7",
+        "anaerobicTrainingEffectMessage": "NO_ANAEROBIC_BENEFIT_0", "splitSummaries":
+        [], "hasSplits": false, "hasIntensityIntervals": false, "isManualActivity":
+        false, "moderateIntensityMinutes": 18, "vigorousIntensityMinutes": 32, "differenceBodyBattery":
+        -9, "hasHeatMap": false, "hrTimeInZone_1": 746.936, "hrTimeInZone_2": 2029.068,
+        "hrTimeInZone_3": 320.871, "hrTimeInZone_4": 0.0, "hrTimeInZone_5": 0.0, "endTimeGMT":
+        "2026-06-18 18:00:18", "qualifyingDive": false, "activityUUID": "32fa90a4-4fe0-42f1-b453-449f0e30514b",
+        "favorite": false, "purposeful": false, "pr": false, "parent": false, "decoDive":
+        false, "manualActivity": false, "autoCalcCalories": false, "elevationCorrected":
+        false, "atpActivity": false}, {"activityId": 23089736439, "activityName":
+        "Monguelfo-Tesido Mountain Biking", "startTimeLocal": "2026-06-01 10:57:53",
+        "startTimeGMT": "2026-06-01 08:57:53", "activityType": {"typeId": 5, "typeKey":
+        "mountain_biking", "parentTypeId": 2, "isHidden": false, "usesConnectedGps":
+        true, "trimmable": true, "restricted": false}, "eventType": {"typeId": 9,
+        "typeKey": "uncategorized", "sortOrder": 10}, "isFavorite": false, "isPR":
+        false, "isAutoCalcCalories": false, "isParent": false, "distance": 22666.6796875,
+        "duration": 6157.2822265625, "elapsedDuration": 8922.3984375, "movingDuration":
+        6120.0, "elevationGain": 486.0, "elevationLoss": 475.0, "averageSpeed": 3.680999994277954,
+        "maxSpeed": 14.229000091552734, "startLatitude": 46.75414332188666, "startLongitude":
+        12.104866867884994, "hasPolyline": true, "hasImages": false, "ownerId": 113739130,
+        "ownerDisplayName": "3c9af3f5-eec2-4047-b9d8-bc98d3bb88c3", "ownerFullName":
+        "Paolo", "ownerProfileImageUrlSmall": "https://s3.amazonaws.com/garmin-connect-prod/profile_images/54ac91f0-443c-4611-a585-eb18d69ae44e-prth.png",
+        "ownerProfileImageUrlMedium": "https://s3.amazonaws.com/garmin-connect-prod/profile_images/54ac91f0-443c-4611-a585-eb18d69ae44e-prfr.png",
+        "ownerProfileImageUrlLarge": "https://s3.amazonaws.com/garmin-connect-prod/profile_images/54ac91f0-443c-4611-a585-eb18d69ae44e-prof.png",
+        "calories": 615.0, "bmrCalories": 151.0, "averageHR": 79.0, "maxHR": 117.0,
+        "userRoles": ["SCOPE_ATP_READ", "SCOPE_COMMUNITY_COURSE_ADMIN_READ", "SCOPE_GCX_KID_WRITE",
+        "SCOPE_CIQ_APPSTORE_SERVICES_CREATE", "SCOPE_DT_ACTIVE_INTELLIGENCE_READ",
+        "SCOPE_COMMUNITY_COURSE_WRITE", "SCOPE_GCX_KID_ADMIN_READ", "SCOPE_CONNECT_WEB_TEMPLATE_RENDER",
+        "SCOPE_ACTIVITY_DETECTION_READ", "SCOPE_OMT_SUBSCRIPTION_ADMIN_READ", "SCOPE_DI_OAUTH_2_MANAGED_STATUS_ADMIN_WRITE",
+        "SCOPE_CONNECT_READ", "SCOPE_GCX_PET_READ", "SCOPE_GOLF_API_READ", "SCOPE_GCX_PET_WRITE",
+        "SCOPE_DI_OAUTH_2_CREATE_DI_USER", "SCOPE_DIVE_API_WRITE", "SCOPE_DI_OAUTH_2_DEVICE_WRITE",
+        "SCOPE_DIVE_API_READ", "SCOPE_DI_OAUTH_2_CLIENT_READ", "SCOPE_CONNECT_WRITE",
+        "SCOPE_CONNECT_MCT_DAILY_LOG_READ", "SCOPE_CONNECT_API_CREATE_UPDATE_USER",
+        "SCOPE_MESSAGE_GENERATION_READ", "SCOPE_DI_OAUTH_2_CLIENT_REVOCATION_ADMIN",
+        "SCOPE_GCS_RACEINSIGHTS_ADMIN_READ", "SCOPE_GCX_PET_ADMIN_READ", "SCOPE_CONNECT_NON_SOCIAL_SHARED_READ",
+        "SCOPE_DI_OAUTH_2_PRERELEASE_PERMISSIONS_ADMIN_WRITE", "SCOPE_DI_OAUTH_2_TOKEN_ADMIN",
+        "SCOPE_ATP_WRITE", "SCOPE_GCX_KID_READ", "ROLE_CONNECTUSER", "ROLE_FITNESS_USER",
+        "ROLE_WELLNESS_USER", "ROLE_OUTDOOR_USER", "ROLE_GARMIN_USER", "ROLE_GCM_USER",
+        "ROLE_GCW_USER"], "privacy": {"typeId": 3, "typeKey": "subscribers"}, "userPro":
+        false, "hasVideo": false, "isPurposeful": false, "timeZoneId": 124, "beginTimestamp":
+        1780304273000, "sportTypeId": 2, "aerobicTrainingEffect": 2.0, "anaerobicTrainingEffect":
+        0.10000000149011612, "deviceId": 3444001964, "minTemperature": 20.0, "maxTemperature":
+        33.0, "minElevation": 1084.0, "maxElevation": 1506.199951171875, "avgElevation":
+        1286.1769325697553, "isElevationCorrected": false, "isDecoDive": false, "summarizedDiveInfo":
+        {"summarizedDiveGases": []}, "maxVerticalSpeed": 2.0, "manufacturer": "GARMIN",
+        "locationName": "Monguelfo-Tesido", "lapCount": 5, "endLatitude": 46.754133431240916,
+        "endLongitude": 12.104837112128735, "isAtpActivity": false, "grit": 46.62187576293945,
+        "waterEstimated": 850.0, "minRespirationRate": 11.680000305175781, "maxRespirationRate":
+        36.7400016784668, "avgRespirationRate": 23.6200008392334, "trainingEffectLabel":
+        "AEROBIC_BASE", "activityTrainingLoad": 26.25537109375, "avgFlow": 3.584035873413086,
+        "minActivityLapDuration": 427.7539978027344, "aerobicTrainingEffectMessage":
+        "MAINTAINING_AEROBIC_BASE_7", "anaerobicTrainingEffectMessage": "NO_ANAEROBIC_BENEFIT_0",
+        "splitSummaries": [], "hasSplits": false, "hasIntensityIntervals": false,
+        "isManualActivity": false, "moderateIntensityMinutes": 45, "vigorousIntensityMinutes":
+        18, "differenceBodyBattery": -13, "hasHeatMap": false, "hrTimeInZone_1": 2205.996,
+        "hrTimeInZone_2": 1260.99, "hrTimeInZone_3": 39.001, "hrTimeInZone_4": 0.0,
+        "hrTimeInZone_5": 0.0, "endTimeGMT": "2026-06-01 11:26:35", "qualifyingDive":
+        false, "activityUUID": "47f7c047-a25a-45b2-8185-d0bed1948f9c", "favorite":
+        false, "purposeful": false, "pr": false, "parent": false, "decoDive": false,
+        "manualActivity": false, "autoCalcCalories": false, "elevationCorrected":
+        false, "atpActivity": false}, {"activityId": 23069517703, "activityName":
+        "Monguelfo-Tesido Mountain Biking", "startTimeLocal": "2026-05-30 15:37:42",
+        "startTimeGMT": "2026-05-30 13:37:42", "activityType": {"typeId": 5, "typeKey":
+        "mountain_biking", "parentTypeId": 2, "isHidden": false, "usesConnectedGps":
+        true, "trimmable": true, "restricted": false}, "eventType": {"typeId": 9,
+        "typeKey": "uncategorized", "sortOrder": 10}, "isFavorite": false, "isPR":
+        false, "isAutoCalcCalories": false, "isParent": false, "distance": 30623.94921875,
+        "duration": 5790.72119140625, "elapsedDuration": 6488.7099609375, "movingDuration":
+        5771.6729736328125, "elevationGain": 347.0, "elevationLoss": 339.0, "averageSpeed":
+        5.288000106811523, "maxSpeed": 12.045999526977539, "startLatitude": 46.75476928241551,
+        "startLongitude": 12.10520583204925, "hasPolyline": true, "hasImages": false,
+        "ownerId": 113739130, "ownerDisplayName": "3c9af3f5-eec2-4047-b9d8-bc98d3bb88c3",
+        "ownerFullName": "Paolo", "ownerProfileImageUrlSmall": "https://s3.amazonaws.com/garmin-connect-prod/profile_images/54ac91f0-443c-4611-a585-eb18d69ae44e-prth.png",
+        "ownerProfileImageUrlMedium": "https://s3.amazonaws.com/garmin-connect-prod/profile_images/54ac91f0-443c-4611-a585-eb18d69ae44e-prfr.png",
+        "ownerProfileImageUrlLarge": "https://s3.amazonaws.com/garmin-connect-prod/profile_images/54ac91f0-443c-4611-a585-eb18d69ae44e-prof.png",
+        "calories": 602.0, "bmrCalories": 142.0, "averageHR": 80.0, "maxHR": 108.0,
+        "userRoles": ["SCOPE_ATP_READ", "SCOPE_COMMUNITY_COURSE_ADMIN_READ", "SCOPE_GCX_KID_WRITE",
+        "SCOPE_CIQ_APPSTORE_SERVICES_CREATE", "SCOPE_DT_ACTIVE_INTELLIGENCE_READ",
+        "SCOPE_COMMUNITY_COURSE_WRITE", "SCOPE_GCX_KID_ADMIN_READ", "SCOPE_CONNECT_WEB_TEMPLATE_RENDER",
+        "SCOPE_ACTIVITY_DETECTION_READ", "SCOPE_OMT_SUBSCRIPTION_ADMIN_READ", "SCOPE_DI_OAUTH_2_MANAGED_STATUS_ADMIN_WRITE",
+        "SCOPE_CONNECT_READ", "SCOPE_GCX_PET_READ", "SCOPE_GOLF_API_READ", "SCOPE_GCX_PET_WRITE",
+        "SCOPE_DI_OAUTH_2_CREATE_DI_USER", "SCOPE_DIVE_API_WRITE", "SCOPE_DI_OAUTH_2_DEVICE_WRITE",
+        "SCOPE_DIVE_API_READ", "SCOPE_DI_OAUTH_2_CLIENT_READ", "SCOPE_CONNECT_WRITE",
+        "SCOPE_CONNECT_MCT_DAILY_LOG_READ", "SCOPE_CONNECT_API_CREATE_UPDATE_USER",
+        "SCOPE_MESSAGE_GENERATION_READ", "SCOPE_DI_OAUTH_2_CLIENT_REVOCATION_ADMIN",
+        "SCOPE_GCS_RACEINSIGHTS_ADMIN_READ", "SCOPE_GCX_PET_ADMIN_READ", "SCOPE_CONNECT_NON_SOCIAL_SHARED_READ",
+        "SCOPE_DI_OAUTH_2_PRERELEASE_PERMISSIONS_ADMIN_WRITE", "SCOPE_DI_OAUTH_2_TOKEN_ADMIN",
+        "SCOPE_ATP_WRITE", "SCOPE_GCX_KID_READ", "ROLE_CONNECTUSER", "ROLE_FITNESS_USER",
+        "ROLE_WELLNESS_USER", "ROLE_OUTDOOR_USER", "ROLE_GARMIN_USER", "ROLE_GCM_USER",
+        "ROLE_GCW_USER"], "privacy": {"typeId": 3, "typeKey": "subscribers"}, "userPro":
+        false, "hasVideo": false, "isPurposeful": false, "timeZoneId": 124, "beginTimestamp":
+        1780148262000, "sportTypeId": 2, "aerobicTrainingEffect": 1.2000000476837158,
+        "anaerobicTrainingEffect": 0.0, "deviceId": 3444001964, "minTemperature":
+        26.0, "maxTemperature": 33.0, "minElevation": 1083.800048828125, "maxElevation":
+        1275.5999755859375, "avgElevation": 1185.9584111294391, "isElevationCorrected":
+        false, "isDecoDive": false, "summarizedDiveInfo": {"summarizedDiveGases":
+        []}, "maxVerticalSpeed": 1.4000244140625, "manufacturer": "GARMIN", "locationName":
+        "Monguelfo-Tesido", "lapCount": 7, "endLatitude": 46.75410493277013, "endLongitude":
+        12.10486812517047, "isAtpActivity": false, "grit": 29.3671875, "waterEstimated":
+        986.0, "minRespirationRate": 13.529999732971191, "maxRespirationRate": 32.959999084472656,
+        "avgRespirationRate": 23.979999542236328, "trainingEffectLabel": "RECOVERY",
+        "activityTrainingLoad": 14.315963745117188, "avgFlow": 2.6910157203674316,
+        "minActivityLapDuration": 120.58699798583984, "aerobicTrainingEffectMessage":
+        "RECOVERY_5", "anaerobicTrainingEffectMessage": "NO_ANAEROBIC_BENEFIT_0",
+        "splitSummaries": [], "hasSplits": false, "hasIntensityIntervals": false,
+        "isManualActivity": false, "moderateIntensityMinutes": 47, "vigorousIntensityMinutes":
+        21, "differenceBodyBattery": -15, "hasHeatMap": false, "hrTimeInZone_1": 1868.961,
+        "hrTimeInZone_2": 1102.003, "hrTimeInZone_3": 0.0, "hrTimeInZone_4": 0.0,
+        "hrTimeInZone_5": 0.0, "endTimeGMT": "2026-05-30 15:25:50", "qualifyingDive":
+        false, "activityUUID": "c138270f-322d-443b-901e-d3b49f485ca3", "favorite":
+        false, "purposeful": false, "pr": false, "parent": false, "decoDive": false,
+        "manualActivity": false, "autoCalcCalories": false, "elevationCorrected":
+        false, "atpActivity": false}, {"activityId": 22877590358, "activityName":
+        "Marciana Mountain Biking", "startTimeLocal": "2026-05-14 10:49:02", "startTimeGMT":
+        "2026-05-14 08:49:02", "activityType": {"typeId": 5, "typeKey": "mountain_biking",
+        "parentTypeId": 2, "isHidden": false, "usesConnectedGps": true, "trimmable":
+        true, "restricted": false}, "eventType": {"typeId": 9, "typeKey": "uncategorized",
+        "sortOrder": 10}, "isFavorite": false, "isPR": false, "isAutoCalcCalories":
+        false, "isParent": false, "distance": 22356.470703125, "duration": 7528.15478515625,
+        "elapsedDuration": 10808.087890625, "movingDuration": 7414.0, "elevationGain":
+        672.0, "elevationLoss": 616.0, "averageSpeed": 2.9700000286102295, "maxSpeed":
+        10.432000160217285, "startLatitude": 42.78581424616277, "startLongitude":
+        10.185007704421878, "hasPolyline": true, "hasImages": false, "ownerId": 113739130,
+        "ownerDisplayName": "3c9af3f5-eec2-4047-b9d8-bc98d3bb88c3", "ownerFullName":
+        "Paolo", "ownerProfileImageUrlSmall": "https://s3.amazonaws.com/garmin-connect-prod/profile_images/54ac91f0-443c-4611-a585-eb18d69ae44e-prth.png",
+        "ownerProfileImageUrlMedium": "https://s3.amazonaws.com/garmin-connect-prod/profile_images/54ac91f0-443c-4611-a585-eb18d69ae44e-prfr.png",
+        "ownerProfileImageUrlLarge": "https://s3.amazonaws.com/garmin-connect-prod/profile_images/54ac91f0-443c-4611-a585-eb18d69ae44e-prof.png",
+        "calories": 883.0, "bmrCalories": 185.0, "averageHR": 84.0, "maxHR": 125.0,
+        "userRoles": ["SCOPE_ATP_READ", "SCOPE_COMMUNITY_COURSE_ADMIN_READ", "SCOPE_GCX_KID_WRITE",
+        "SCOPE_CIQ_APPSTORE_SERVICES_CREATE", "SCOPE_DT_ACTIVE_INTELLIGENCE_READ",
+        "SCOPE_COMMUNITY_COURSE_WRITE", "SCOPE_GCX_KID_ADMIN_READ", "SCOPE_CONNECT_WEB_TEMPLATE_RENDER",
+        "SCOPE_ACTIVITY_DETECTION_READ", "SCOPE_OMT_SUBSCRIPTION_ADMIN_READ", "SCOPE_DI_OAUTH_2_MANAGED_STATUS_ADMIN_WRITE",
+        "SCOPE_CONNECT_READ", "SCOPE_GCX_PET_READ", "SCOPE_GOLF_API_READ", "SCOPE_GCX_PET_WRITE",
+        "SCOPE_DI_OAUTH_2_CREATE_DI_USER", "SCOPE_DIVE_API_WRITE", "SCOPE_DI_OAUTH_2_DEVICE_WRITE",
+        "SCOPE_DIVE_API_READ", "SCOPE_DI_OAUTH_2_CLIENT_READ", "SCOPE_CONNECT_WRITE",
+        "SCOPE_CONNECT_MCT_DAILY_LOG_READ", "SCOPE_CONNECT_API_CREATE_UPDATE_USER",
+        "SCOPE_MESSAGE_GENERATION_READ", "SCOPE_DI_OAUTH_2_CLIENT_REVOCATION_ADMIN",
+        "SCOPE_GCS_RACEINSIGHTS_ADMIN_READ", "SCOPE_GCX_PET_ADMIN_READ", "SCOPE_CONNECT_NON_SOCIAL_SHARED_READ",
+        "SCOPE_DI_OAUTH_2_PRERELEASE_PERMISSIONS_ADMIN_WRITE", "SCOPE_DI_OAUTH_2_TOKEN_ADMIN",
+        "SCOPE_ATP_WRITE", "SCOPE_GCX_KID_READ", "ROLE_CONNECTUSER", "ROLE_FITNESS_USER",
+        "ROLE_WELLNESS_USER", "ROLE_OUTDOOR_USER", "ROLE_GARMIN_USER", "ROLE_GCM_USER",
+        "ROLE_GCW_USER"], "privacy": {"typeId": 3, "typeKey": "subscribers"}, "userPro":
+        false, "hasVideo": false, "isPurposeful": false, "timeZoneId": 124, "beginTimestamp":
+        1778748542000, "sportTypeId": 2, "aerobicTrainingEffect": 1.899999976158142,
+        "anaerobicTrainingEffect": 0.20000000298023224, "deviceId": 3444001964, "minTemperature":
+        20.0, "maxTemperature": 32.0, "minElevation": 146.8000030517578, "maxElevation":
+        625.2000122070312, "avgElevation": 356.18182792217647, "isElevationCorrected":
+        false, "isDecoDive": false, "summarizedDiveInfo": {"summarizedDiveGases":
+        []}, "maxVerticalSpeed": 0.600006103515625, "manufacturer": "GARMIN", "locationName":
+        "Marciana", "lapCount": 5, "endLatitude": 42.786041563376784, "endLongitude":
+        10.184631943702698, "isAtpActivity": false, "grit": 74.1796875, "waterEstimated":
+        1114.0, "minRespirationRate": 12.989999771118164, "maxRespirationRate": 38.880001068115234,
+        "avgRespirationRate": 25.149999618530273, "trainingEffectLabel": "AEROBIC_BASE",
+        "activityTrainingLoad": 26.226409912109375, "avgFlow": 4.366483211517334,
+        "minActivityLapDuration": 815.0650024414062, "aerobicTrainingEffectMessage":
+        "MINOR_AEROBIC_BENEFIT_6", "anaerobicTrainingEffectMessage": "NO_ANAEROBIC_BENEFIT_0",
+        "splitSummaries": [], "hasSplits": false, "hasIntensityIntervals": false,
+        "isManualActivity": false, "moderateIntensityMinutes": 42, "vigorousIntensityMinutes":
+        38, "differenceBodyBattery": -23, "hasHeatMap": false, "hrTimeInZone_1": 2323.983,
+        "hrTimeInZone_2": 1827.018, "hrTimeInZone_3": 352.005, "hrTimeInZone_4": 0.0,
+        "hrTimeInZone_5": 0.0, "endTimeGMT": "2026-05-14 11:49:10", "qualifyingDive":
+        false, "activityUUID": "2167cb5a-a7b1-494a-a186-4c6784e89eb8", "favorite":
+        false, "purposeful": false, "pr": false, "parent": false, "decoDive": false,
+        "manualActivity": false, "autoCalcCalories": false, "elevationCorrected":
+        false, "atpActivity": false}, {"activityId": 22867704385, "activityName":
+        "Capoliveri Mountain Biking", "startTimeLocal": "2026-05-13 13:03:08", "startTimeGMT":
+        "2026-05-13 11:03:08", "activityType": {"typeId": 5, "typeKey": "mountain_biking",
+        "parentTypeId": 2, "isHidden": false, "usesConnectedGps": true, "trimmable":
+        true, "restricted": false}, "eventType": {"typeId": 9, "typeKey": "uncategorized",
+        "sortOrder": 10}, "isFavorite": false, "isPR": false, "isAutoCalcCalories":
+        false, "isParent": false, "distance": 28336.240234375, "duration": 10519.0966796875,
+        "elapsedDuration": 14079.0986328125, "movingDuration": 10168.0, "elevationGain":
+        910.0, "elevationLoss": 885.0, "averageSpeed": 2.694000005722046, "maxSpeed":
+        10.394000053405762, "startLatitude": 42.74538396857679, "startLongitude":
+        10.38146635517478, "hasPolyline": true, "hasImages": false, "ownerId": 113739130,
+        "ownerDisplayName": "3c9af3f5-eec2-4047-b9d8-bc98d3bb88c3", "ownerFullName":
+        "Paolo", "ownerProfileImageUrlSmall": "https://s3.amazonaws.com/garmin-connect-prod/profile_images/54ac91f0-443c-4611-a585-eb18d69ae44e-prth.png",
+        "ownerProfileImageUrlMedium": "https://s3.amazonaws.com/garmin-connect-prod/profile_images/54ac91f0-443c-4611-a585-eb18d69ae44e-prfr.png",
+        "ownerProfileImageUrlLarge": "https://s3.amazonaws.com/garmin-connect-prod/profile_images/54ac91f0-443c-4611-a585-eb18d69ae44e-prof.png",
+        "calories": 1266.0, "bmrCalories": 258.0, "averageHR": 87.0, "maxHR": 123.0,
+        "userRoles": ["SCOPE_ATP_READ", "SCOPE_COMMUNITY_COURSE_ADMIN_READ", "SCOPE_GCX_KID_WRITE",
+        "SCOPE_CIQ_APPSTORE_SERVICES_CREATE", "SCOPE_DT_ACTIVE_INTELLIGENCE_READ",
+        "SCOPE_COMMUNITY_COURSE_WRITE", "SCOPE_GCX_KID_ADMIN_READ", "SCOPE_CONNECT_WEB_TEMPLATE_RENDER",
+        "SCOPE_ACTIVITY_DETECTION_READ", "SCOPE_OMT_SUBSCRIPTION_ADMIN_READ", "SCOPE_DI_OAUTH_2_MANAGED_STATUS_ADMIN_WRITE",
+        "SCOPE_CONNECT_READ", "SCOPE_GCX_PET_READ", "SCOPE_GOLF_API_READ", "SCOPE_GCX_PET_WRITE",
+        "SCOPE_DI_OAUTH_2_CREATE_DI_USER", "SCOPE_DIVE_API_WRITE", "SCOPE_DI_OAUTH_2_DEVICE_WRITE",
+        "SCOPE_DIVE_API_READ", "SCOPE_DI_OAUTH_2_CLIENT_READ", "SCOPE_CONNECT_WRITE",
+        "SCOPE_CONNECT_MCT_DAILY_LOG_READ", "SCOPE_CONNECT_API_CREATE_UPDATE_USER",
+        "SCOPE_MESSAGE_GENERATION_READ", "SCOPE_DI_OAUTH_2_CLIENT_REVOCATION_ADMIN",
+        "SCOPE_GCS_RACEINSIGHTS_ADMIN_READ", "SCOPE_GCX_PET_ADMIN_READ", "SCOPE_CONNECT_NON_SOCIAL_SHARED_READ",
+        "SCOPE_DI_OAUTH_2_PRERELEASE_PERMISSIONS_ADMIN_WRITE", "SCOPE_DI_OAUTH_2_TOKEN_ADMIN",
+        "SCOPE_ATP_WRITE", "SCOPE_GCX_KID_READ", "ROLE_CONNECTUSER", "ROLE_FITNESS_USER",
+        "ROLE_WELLNESS_USER", "ROLE_OUTDOOR_USER", "ROLE_GARMIN_USER", "ROLE_GCM_USER",
+        "ROLE_GCW_USER"], "privacy": {"typeId": 3, "typeKey": "subscribers"}, "userPro":
+        false, "hasVideo": false, "isPurposeful": false, "timeZoneId": 124, "beginTimestamp":
+        1778670188000, "sportTypeId": 2, "aerobicTrainingEffect": 2.0999999046325684,
+        "anaerobicTrainingEffect": 0.0, "deviceId": 3444001964, "minTemperature":
+        22.0, "maxTemperature": 34.0, "minElevation": 2.5999999046325684, "maxElevation":
+        406.0, "avgElevation": 187.9131477037325, "isElevationCorrected": false, "isDecoDive":
+        false, "summarizedDiveInfo": {"summarizedDiveGases": []}, "maxVerticalSpeed":
+        0.79998779296875, "manufacturer": "GARMIN", "locationName": "Capoliveri",
+        "lapCount": 6, "endLatitude": 42.74573483504355, "endLongitude": 10.381312379613519,
+        "isAtpActivity": false, "grit": 99.15234375, "waterEstimated": 1871.0, "minRespirationRate":
+        14.859999656677246, "maxRespirationRate": 36.970001220703125, "avgRespirationRate":
+        26.600000381469727, "trainingEffectLabel": "AEROBIC_BASE", "activityTrainingLoad":
+        29.451553344726562, "avgFlow": 4.063823223114014, "minActivityLapDuration":
+        837.416015625, "aerobicTrainingEffectMessage": "MAINTAINING_AEROBIC_BASE_7",
+        "anaerobicTrainingEffectMessage": "NO_ANAEROBIC_BENEFIT_0", "splitSummaries":
+        [], "hasSplits": false, "hasIntensityIntervals": false, "isManualActivity":
+        false, "moderateIntensityMinutes": 84, "vigorousIntensityMinutes": 53, "differenceBodyBattery":
+        -23, "hasHeatMap": false, "hrTimeInZone_1": 4124.046, "hrTimeInZone_2": 2475.007,
+        "hrTimeInZone_3": 686.024, "hrTimeInZone_4": 0.0, "hrTimeInZone_5": 0.0, "endTimeGMT":
+        "2026-05-13 14:57:47", "qualifyingDive": false, "activityUUID": "0ac06585-9682-43a7-a4c8-352da68b4a2f",
+        "favorite": false, "purposeful": false, "pr": false, "parent": false, "decoDive":
+        false, "manualActivity": false, "autoCalcCalories": false, "elevationCorrected":
+        false, "atpActivity": false}, {"activityId": 22843362245, "activityName":
+        "Marciana Mountain Biking", "startTimeLocal": "2026-05-11 11:55:58", "startTimeGMT":
+        "2026-05-11 09:55:58", "activityType": {"typeId": 5, "typeKey": "mountain_biking",
+        "parentTypeId": 2, "isHidden": false, "usesConnectedGps": true, "trimmable":
+        true, "restricted": false}, "eventType": {"typeId": 9, "typeKey": "uncategorized",
+        "sortOrder": 10}, "isFavorite": false, "isPR": false, "isAutoCalcCalories":
+        false, "isParent": false, "distance": 28542.380859375, "duration": 14584.07421875,
+        "elapsedDuration": 16174.1015625, "movingDuration": 11378.0, "elevationGain":
+        842.0, "elevationLoss": 840.0, "averageSpeed": 1.9570000171661377, "maxSpeed":
+        12.942000389099121, "startLatitude": 42.80300837941468, "startLongitude":
+        10.137698901817203, "hasPolyline": true, "hasImages": false, "ownerId": 113739130,
+        "ownerDisplayName": "3c9af3f5-eec2-4047-b9d8-bc98d3bb88c3", "ownerFullName":
+        "Paolo", "ownerProfileImageUrlSmall": "https://s3.amazonaws.com/garmin-connect-prod/profile_images/54ac91f0-443c-4611-a585-eb18d69ae44e-prth.png",
+        "ownerProfileImageUrlMedium": "https://s3.amazonaws.com/garmin-connect-prod/profile_images/54ac91f0-443c-4611-a585-eb18d69ae44e-prfr.png",
+        "ownerProfileImageUrlLarge": "https://s3.amazonaws.com/garmin-connect-prod/profile_images/54ac91f0-443c-4611-a585-eb18d69ae44e-prof.png",
+        "calories": 1204.0, "bmrCalories": 358.0, "averageHR": 73.0, "maxHR": 112.0,
+        "userRoles": ["SCOPE_ATP_READ", "SCOPE_COMMUNITY_COURSE_ADMIN_READ", "SCOPE_GCX_KID_WRITE",
+        "SCOPE_CIQ_APPSTORE_SERVICES_CREATE", "SCOPE_DT_ACTIVE_INTELLIGENCE_READ",
+        "SCOPE_COMMUNITY_COURSE_WRITE", "SCOPE_GCX_KID_ADMIN_READ", "SCOPE_CONNECT_WEB_TEMPLATE_RENDER",
+        "SCOPE_ACTIVITY_DETECTION_READ", "SCOPE_OMT_SUBSCRIPTION_ADMIN_READ", "SCOPE_DI_OAUTH_2_MANAGED_STATUS_ADMIN_WRITE",
+        "SCOPE_CONNECT_READ", "SCOPE_GCX_PET_READ", "SCOPE_GOLF_API_READ", "SCOPE_GCX_PET_WRITE",
+        "SCOPE_DI_OAUTH_2_CREATE_DI_USER", "SCOPE_DIVE_API_WRITE", "SCOPE_DI_OAUTH_2_DEVICE_WRITE",
+        "SCOPE_DIVE_API_READ", "SCOPE_DI_OAUTH_2_CLIENT_READ", "SCOPE_CONNECT_WRITE",
+        "SCOPE_CONNECT_MCT_DAILY_LOG_READ", "SCOPE_CONNECT_API_CREATE_UPDATE_USER",
+        "SCOPE_MESSAGE_GENERATION_READ", "SCOPE_DI_OAUTH_2_CLIENT_REVOCATION_ADMIN",
+        "SCOPE_GCS_RACEINSIGHTS_ADMIN_READ", "SCOPE_GCX_PET_ADMIN_READ", "SCOPE_CONNECT_NON_SOCIAL_SHARED_READ",
+        "SCOPE_DI_OAUTH_2_PRERELEASE_PERMISSIONS_ADMIN_WRITE", "SCOPE_DI_OAUTH_2_TOKEN_ADMIN",
+        "SCOPE_ATP_WRITE", "SCOPE_GCX_KID_READ", "ROLE_CONNECTUSER", "ROLE_FITNESS_USER",
+        "ROLE_WELLNESS_USER", "ROLE_OUTDOOR_USER", "ROLE_GARMIN_USER", "ROLE_GCM_USER",
+        "ROLE_GCW_USER"], "privacy": {"typeId": 3, "typeKey": "subscribers"}, "userPro":
+        false, "hasVideo": false, "isPurposeful": false, "timeZoneId": 124, "beginTimestamp":
+        1778493358000, "sportTypeId": 2, "aerobicTrainingEffect": 0.699999988079071,
+        "anaerobicTrainingEffect": 0.0, "deviceId": 3444001964, "minTemperature":
+        21.0, "maxTemperature": 33.0, "minElevation": 2.0, "maxElevation": 377.0,
+        "avgElevation": 166.14972236806668, "isElevationCorrected": false, "isDecoDive":
+        false, "summarizedDiveInfo": {"summarizedDiveGases": []}, "maxVerticalSpeed":
+        0.8000030517578125, "manufacturer": "GARMIN", "locationName": "Marciana",
+        "lapCount": 6, "endLatitude": 42.80303838662803, "endLongitude": 10.137701751664281,
+        "isAtpActivity": false, "grit": 96.6656265258789, "waterEstimated": 2157.0,
+        "minRespirationRate": 10.40999984741211, "maxRespirationRate": 33.81999969482422,
+        "avgRespirationRate": 22.440000534057617, "trainingEffectLabel": "RECOVERY",
+        "activityTrainingLoad": 9.255142211914062, "avgFlow": 5.535690784454346, "minActivityLapDuration":
+        562.7030029296875, "aerobicTrainingEffectMessage": "MINOR_AEROBIC_BENEFIT_0",
+        "anaerobicTrainingEffectMessage": "NO_ANAEROBIC_BENEFIT_0", "splitSummaries":
+        [], "hasSplits": false, "hasIntensityIntervals": false, "isManualActivity":
+        false, "moderateIntensityMinutes": 122, "vigorousIntensityMinutes": 15, "differenceBodyBattery":
+        -25, "hasHeatMap": false, "hrTimeInZone_1": 4230.982, "hrTimeInZone_2": 796.999,
+        "hrTimeInZone_3": 18.0, "hrTimeInZone_4": 0.0, "hrTimeInZone_5": 0.0, "endTimeGMT":
+        "2026-05-11 14:25:32", "qualifyingDive": false, "activityUUID": "94391b51-27d3-450a-92aa-2cf84fa0b7eb",
+        "favorite": false, "purposeful": false, "pr": false, "parent": false, "decoDive":
+        false, "manualActivity": false, "autoCalcCalories": false, "elevationCorrected":
+        false, "atpActivity": false}, {"activityId": 22760610011, "activityName":
+        "Peia Mountain Biking", "startTimeLocal": "2026-05-04 10:30:18", "startTimeGMT":
+        "2026-05-04 08:30:18", "activityType": {"typeId": 5, "typeKey": "mountain_biking",
+        "parentTypeId": 2, "isHidden": false, "usesConnectedGps": true, "trimmable":
+        true, "restricted": false}, "eventType": {"typeId": 9, "typeKey": "uncategorized",
+        "sortOrder": 10}, "isFavorite": false, "isPR": false, "isAutoCalcCalories":
+        false, "isParent": false, "distance": 29986.1796875, "duration": 12026.1953125,
+        "elapsedDuration": 16853.92578125, "movingDuration": 11118.0, "elevationGain":
+        1308.0, "elevationLoss": 1322.0, "averageSpeed": 2.493000030517578, "maxSpeed":
+        13.9399995803833, "startLatitude": 45.79918194562197, "startLongitude": 9.900954812765121,
+        "hasPolyline": true, "hasImages": false, "ownerId": 113739130, "ownerDisplayName":
+        "3c9af3f5-eec2-4047-b9d8-bc98d3bb88c3", "ownerFullName": "Paolo", "ownerProfileImageUrlSmall":
+        "https://s3.amazonaws.com/garmin-connect-prod/profile_images/54ac91f0-443c-4611-a585-eb18d69ae44e-prth.png",
+        "ownerProfileImageUrlMedium": "https://s3.amazonaws.com/garmin-connect-prod/profile_images/54ac91f0-443c-4611-a585-eb18d69ae44e-prfr.png",
+        "ownerProfileImageUrlLarge": "https://s3.amazonaws.com/garmin-connect-prod/profile_images/54ac91f0-443c-4611-a585-eb18d69ae44e-prof.png",
+        "calories": 1911.0, "bmrCalories": 296.0, "averageHR": 102.0, "maxHR": 137.0,
+        "userRoles": ["SCOPE_ATP_READ", "SCOPE_COMMUNITY_COURSE_ADMIN_READ", "SCOPE_GCX_KID_WRITE",
+        "SCOPE_CIQ_APPSTORE_SERVICES_CREATE", "SCOPE_DT_ACTIVE_INTELLIGENCE_READ",
+        "SCOPE_COMMUNITY_COURSE_WRITE", "SCOPE_GCX_KID_ADMIN_READ", "SCOPE_CONNECT_WEB_TEMPLATE_RENDER",
+        "SCOPE_ACTIVITY_DETECTION_READ", "SCOPE_OMT_SUBSCRIPTION_ADMIN_READ", "SCOPE_DI_OAUTH_2_MANAGED_STATUS_ADMIN_WRITE",
+        "SCOPE_CONNECT_READ", "SCOPE_GCX_PET_READ", "SCOPE_GOLF_API_READ", "SCOPE_GCX_PET_WRITE",
+        "SCOPE_DI_OAUTH_2_CREATE_DI_USER", "SCOPE_DIVE_API_WRITE", "SCOPE_DI_OAUTH_2_DEVICE_WRITE",
+        "SCOPE_DIVE_API_READ", "SCOPE_DI_OAUTH_2_CLIENT_READ", "SCOPE_CONNECT_WRITE",
+        "SCOPE_CONNECT_MCT_DAILY_LOG_READ", "SCOPE_CONNECT_API_CREATE_UPDATE_USER",
+        "SCOPE_MESSAGE_GENERATION_READ", "SCOPE_DI_OAUTH_2_CLIENT_REVOCATION_ADMIN",
+        "SCOPE_GCS_RACEINSIGHTS_ADMIN_READ", "SCOPE_GCX_PET_ADMIN_READ", "SCOPE_CONNECT_NON_SOCIAL_SHARED_READ",
+        "SCOPE_DI_OAUTH_2_PRERELEASE_PERMISSIONS_ADMIN_WRITE", "SCOPE_DI_OAUTH_2_TOKEN_ADMIN",
+        "SCOPE_ATP_WRITE", "SCOPE_GCX_KID_READ", "ROLE_CONNECTUSER", "ROLE_FITNESS_USER",
+        "ROLE_WELLNESS_USER", "ROLE_OUTDOOR_USER", "ROLE_GARMIN_USER", "ROLE_GCM_USER",
+        "ROLE_GCW_USER"], "privacy": {"typeId": 3, "typeKey": "subscribers"}, "userPro":
+        false, "hasVideo": false, "isPurposeful": false, "timeZoneId": 124, "beginTimestamp":
+        1777883418000, "sportTypeId": 2, "aerobicTrainingEffect": 3.299999952316284,
+        "anaerobicTrainingEffect": 1.399999976158142, "deviceId": 3444001964, "minTemperature":
+        21.0, "maxTemperature": 33.0, "minElevation": 512.5999755859375, "maxElevation":
+        1539.0, "avgElevation": 1120.9757187064745, "isElevationCorrected": false,
+        "isDecoDive": false, "summarizedDiveInfo": {"summarizedDiveGases": []}, "maxVerticalSpeed":
+        0.7999267578125, "manufacturer": "GARMIN", "locationName": "Peia", "lapCount":
+        7, "endLatitude": 45.79907909967005, "endLongitude": 9.900847608223557, "isAtpActivity":
+        false, "grit": 140.64608764648438, "waterEstimated": 2288.0, "minRespirationRate":
+        12.640000343322754, "maxRespirationRate": 41.790000915527344, "avgRespirationRate":
+        29.09000015258789, "trainingEffectLabel": "AEROBIC_BASE", "activityTrainingLoad":
+        125.20606994628906, "avgFlow": 4.951743125915527, "minActivityLapDuration":
+        132.94900512695312, "aerobicTrainingEffectMessage": "IMPROVING_AEROBIC_BASE_8",
+        "anaerobicTrainingEffectMessage": "MINOR_ANAEROBIC_BENEFIT_15", "splitSummaries":
+        [], "hasSplits": false, "hasIntensityIntervals": false, "isManualActivity":
+        false, "moderateIntensityMinutes": 60, "vigorousIntensityMinutes": 111, "differenceBodyBattery":
+        -37, "hasHeatMap": false, "hrTimeInZone_1": 2946.011, "hrTimeInZone_2": 3482.554,
+        "hrTimeInZone_3": 3384.975, "hrTimeInZone_4": 971.998, "hrTimeInZone_5": 0.0,
+        "endTimeGMT": "2026-05-04 13:11:11", "qualifyingDive": false, "activityUUID":
+        "02336d1b-9f54-4b09-b978-9e5c2ed4a551", "favorite": false, "purposeful": false,
+        "pr": false, "parent": false, "decoDive": false, "manualActivity": false,
+        "autoCalcCalories": false, "elevationCorrected": false, "atpActivity": false},
+        {"activityId": 22739941295, "activityName": "Verdellino Mountain Biking",
+        "startTimeLocal": "2026-05-02 16:44:57", "startTimeGMT": "2026-05-02 14:44:57",
+        "activityType": {"typeId": 5, "typeKey": "mountain_biking", "parentTypeId":
+        2, "isHidden": false, "usesConnectedGps": true, "trimmable": true, "restricted":
+        false}, "eventType": {"typeId": 9, "typeKey": "uncategorized", "sortOrder":
+        10}, "isFavorite": false, "isPR": false, "isAutoCalcCalories": false, "isParent":
+        false, "distance": 22529.810546875, "duration": 4004.25390625, "elapsedDuration":
+        4008.2529296875, "movingDuration": 3998.7039794921875, "elevationGain": 105.0,
+        "elevationLoss": 106.0, "averageSpeed": 5.625999927520751, "maxSpeed": 10.534000396728516,
+        "startLatitude": 45.60842080973089, "startLongitude": 9.612895958125591, "hasPolyline":
+        true, "hasImages": false, "ownerId": 113739130, "ownerDisplayName": "3c9af3f5-eec2-4047-b9d8-bc98d3bb88c3",
+        "ownerFullName": "Paolo", "ownerProfileImageUrlSmall": "https://s3.amazonaws.com/garmin-connect-prod/profile_images/54ac91f0-443c-4611-a585-eb18d69ae44e-prth.png",
+        "ownerProfileImageUrlMedium": "https://s3.amazonaws.com/garmin-connect-prod/profile_images/54ac91f0-443c-4611-a585-eb18d69ae44e-prfr.png",
+        "ownerProfileImageUrlLarge": "https://s3.amazonaws.com/garmin-connect-prod/profile_images/54ac91f0-443c-4611-a585-eb18d69ae44e-prof.png",
+        "calories": 457.0, "bmrCalories": 98.0, "averageHR": 86.0, "maxHR": 122.0,
+        "userRoles": ["SCOPE_ATP_READ", "SCOPE_COMMUNITY_COURSE_ADMIN_READ", "SCOPE_GCX_KID_WRITE",
+        "SCOPE_CIQ_APPSTORE_SERVICES_CREATE", "SCOPE_DT_ACTIVE_INTELLIGENCE_READ",
+        "SCOPE_COMMUNITY_COURSE_WRITE", "SCOPE_GCX_KID_ADMIN_READ", "SCOPE_CONNECT_WEB_TEMPLATE_RENDER",
+        "SCOPE_ACTIVITY_DETECTION_READ", "SCOPE_OMT_SUBSCRIPTION_ADMIN_READ", "SCOPE_DI_OAUTH_2_MANAGED_STATUS_ADMIN_WRITE",
+        "SCOPE_CONNECT_READ", "SCOPE_GCX_PET_READ", "SCOPE_GOLF_API_READ", "SCOPE_GCX_PET_WRITE",
+        "SCOPE_DI_OAUTH_2_CREATE_DI_USER", "SCOPE_DIVE_API_WRITE", "SCOPE_DI_OAUTH_2_DEVICE_WRITE",
+        "SCOPE_DIVE_API_READ", "SCOPE_DI_OAUTH_2_CLIENT_READ", "SCOPE_CONNECT_WRITE",
+        "SCOPE_CONNECT_MCT_DAILY_LOG_READ", "SCOPE_CONNECT_API_CREATE_UPDATE_USER",
+        "SCOPE_MESSAGE_GENERATION_READ", "SCOPE_DI_OAUTH_2_CLIENT_REVOCATION_ADMIN",
+        "SCOPE_GCS_RACEINSIGHTS_ADMIN_READ", "SCOPE_GCX_PET_ADMIN_READ", "SCOPE_CONNECT_NON_SOCIAL_SHARED_READ",
+        "SCOPE_DI_OAUTH_2_PRERELEASE_PERMISSIONS_ADMIN_WRITE", "SCOPE_DI_OAUTH_2_TOKEN_ADMIN",
+        "SCOPE_ATP_WRITE", "SCOPE_GCX_KID_READ", "ROLE_CONNECTUSER", "ROLE_FITNESS_USER",
+        "ROLE_WELLNESS_USER", "ROLE_OUTDOOR_USER", "ROLE_GARMIN_USER", "ROLE_GCM_USER",
+        "ROLE_GCW_USER"], "privacy": {"typeId": 3, "typeKey": "subscribers"}, "userPro":
+        false, "hasVideo": false, "isPurposeful": false, "timeZoneId": 124, "beginTimestamp":
+        1777733097000, "sportTypeId": 2, "aerobicTrainingEffect": 1.100000023841858,
+        "anaerobicTrainingEffect": 0.10000000149011612, "deviceId": 3444001964, "minTemperature":
+        25.0, "maxTemperature": 31.0, "minElevation": 133.8000030517578, "maxElevation":
+        182.1999969482422, "avgElevation": 160.27767234367806, "isElevationCorrected":
+        false, "isDecoDive": false, "summarizedDiveInfo": {"summarizedDiveGases":
+        []}, "maxVerticalSpeed": 0.8000030517578125, "manufacturer": "GARMIN", "locationName":
+        "Verdellino", "lapCount": 5, "endLatitude": 45.608028285205364, "endLongitude":
+        9.612897466868162, "isAtpActivity": false, "grit": 10.509374618530273, "waterEstimated":
+        634.0, "minRespirationRate": 16.899999618530273, "maxRespirationRate": 34.09000015258789,
+        "avgRespirationRate": 25.190000534057617, "trainingEffectLabel": "RECOVERY",
+        "activityTrainingLoad": 14.849807739257812, "avgFlow": 2.646576404571533,
+        "minActivityLapDuration": 415.96099853515625, "aerobicTrainingEffectMessage":
+        "RECOVERY_5", "anaerobicTrainingEffectMessage": "NO_ANAEROBIC_BENEFIT_0",
+        "splitSummaries": [], "hasSplits": false, "hasIntensityIntervals": false,
+        "isManualActivity": false, "moderateIntensityMinutes": 56, "vigorousIntensityMinutes":
+        6, "differenceBodyBattery": -5, "hasHeatMap": false, "hrTimeInZone_1": 2721.945,
+        "hrTimeInZone_2": 429.003, "hrTimeInZone_3": 86.002, "hrTimeInZone_4": 0.0,
+        "hrTimeInZone_5": 0.0, "endTimeGMT": "2026-05-02 15:51:45", "qualifyingDive":
+        false, "activityUUID": "266edbfe-3416-4b7b-ba36-63ef869a2e9d", "favorite":
+        false, "purposeful": false, "pr": false, "parent": false, "decoDive": false,
+        "manualActivity": false, "autoCalcCalories": false, "elevationCorrected":
+        false, "atpActivity": false}, {"activityId": 22593934484, "activityName":
+        "Ranica Mountain Biking", "startTimeLocal": "2026-04-20 13:48:18", "startTimeGMT":
+        "2026-04-20 11:48:18", "activityType": {"typeId": 5, "typeKey": "mountain_biking",
+        "parentTypeId": 2, "isHidden": false, "usesConnectedGps": true, "trimmable":
+        true, "restricted": false}, "eventType": {"typeId": 9, "typeKey": "uncategorized",
+        "sortOrder": 10}, "isFavorite": false, "isPR": false, "isAutoCalcCalories":
+        false, "isParent": false, "distance": 27515.19921875, "duration": 6900.4560546875,
+        "elapsedDuration": 8380.443359375, "movingDuration": 6872.0, "elevationGain":
+        612.0, "elevationLoss": 605.0, "averageSpeed": 3.986999988555908, "maxSpeed":
+        11.32699966430664, "startLatitude": 45.7233673799783, "startLongitude": 9.7200199496001,
+        "hasPolyline": true, "hasImages": false, "ownerId": 113739130, "ownerDisplayName":
+        "3c9af3f5-eec2-4047-b9d8-bc98d3bb88c3", "ownerFullName": "Paolo", "ownerProfileImageUrlSmall":
+        "https://s3.amazonaws.com/garmin-connect-prod/profile_images/54ac91f0-443c-4611-a585-eb18d69ae44e-prth.png",
+        "ownerProfileImageUrlMedium": "https://s3.amazonaws.com/garmin-connect-prod/profile_images/54ac91f0-443c-4611-a585-eb18d69ae44e-prfr.png",
+        "ownerProfileImageUrlLarge": "https://s3.amazonaws.com/garmin-connect-prod/profile_images/54ac91f0-443c-4611-a585-eb18d69ae44e-prof.png",
+        "calories": 822.0, "bmrCalories": 170.0, "averageHR": 84.0, "maxHR": 127.0,
+        "userRoles": ["SCOPE_ATP_READ", "SCOPE_COMMUNITY_COURSE_ADMIN_READ", "SCOPE_GCX_KID_WRITE",
+        "SCOPE_CIQ_APPSTORE_SERVICES_CREATE", "SCOPE_DT_ACTIVE_INTELLIGENCE_READ",
+        "SCOPE_COMMUNITY_COURSE_WRITE", "SCOPE_GCX_KID_ADMIN_READ", "SCOPE_CONNECT_WEB_TEMPLATE_RENDER",
+        "SCOPE_ACTIVITY_DETECTION_READ", "SCOPE_OMT_SUBSCRIPTION_ADMIN_READ", "SCOPE_DI_OAUTH_2_MANAGED_STATUS_ADMIN_WRITE",
+        "SCOPE_CONNECT_READ", "SCOPE_GCX_PET_READ", "SCOPE_GOLF_API_READ", "SCOPE_GCX_PET_WRITE",
+        "SCOPE_DI_OAUTH_2_CREATE_DI_USER", "SCOPE_DIVE_API_WRITE", "SCOPE_DI_OAUTH_2_DEVICE_WRITE",
+        "SCOPE_DIVE_API_READ", "SCOPE_DI_OAUTH_2_CLIENT_READ", "SCOPE_CONNECT_WRITE",
+        "SCOPE_CONNECT_MCT_DAILY_LOG_READ", "SCOPE_CONNECT_API_CREATE_UPDATE_USER",
+        "SCOPE_MESSAGE_GENERATION_READ", "SCOPE_DI_OAUTH_2_CLIENT_REVOCATION_ADMIN",
+        "SCOPE_GCS_RACEINSIGHTS_ADMIN_READ", "SCOPE_GCX_PET_ADMIN_READ", "SCOPE_CONNECT_NON_SOCIAL_SHARED_READ",
+        "SCOPE_DI_OAUTH_2_PRERELEASE_PERMISSIONS_ADMIN_WRITE", "SCOPE_DI_OAUTH_2_TOKEN_ADMIN",
+        "SCOPE_ATP_WRITE", "SCOPE_GCX_KID_READ", "ROLE_CONNECTUSER", "ROLE_FITNESS_USER",
+        "ROLE_WELLNESS_USER", "ROLE_OUTDOOR_USER", "ROLE_GARMIN_USER", "ROLE_GCM_USER",
+        "ROLE_GCW_USER"], "privacy": {"typeId": 3, "typeKey": "subscribers"}, "userPro":
+        false, "hasVideo": false, "isPurposeful": false, "timeZoneId": 124, "beginTimestamp":
+        1776685698000, "sportTypeId": 2, "aerobicTrainingEffect": 2.0999999046325684,
+        "anaerobicTrainingEffect": 0.0, "deviceId": 3444001964, "minTemperature":
+        25.0, "maxTemperature": 31.0, "minElevation": 275.6000061035156, "maxElevation":
+        685.4000244140625, "avgElevation": 391.0649567446501, "isElevationCorrected":
+        false, "isDecoDive": false, "summarizedDiveInfo": {"summarizedDiveGases":
+        []}, "maxVerticalSpeed": 0.800018310546875, "manufacturer": "GARMIN", "locationName":
+        "Ranica", "lapCount": 6, "endLatitude": 45.72332295589149, "endLongitude":
+        9.719957001507282, "isAtpActivity": false, "grit": 64.3382797241211, "waterEstimated":
+        1087.0, "minRespirationRate": 11.989999771118164, "maxRespirationRate": 40.59000015258789,
+        "avgRespirationRate": 25.15999984741211, "trainingEffectLabel": "AEROBIC_BASE",
+        "activityTrainingLoad": 32.73651123046875, "avgFlow": 3.5727405548095703,
+        "minActivityLapDuration": 538.1719970703125, "aerobicTrainingEffectMessage":
+        "MAINTAINING_AEROBIC_BASE_7", "anaerobicTrainingEffectMessage": "NO_ANAEROBIC_BENEFIT_0",
+        "splitSummaries": [], "hasSplits": false, "hasIntensityIntervals": false,
+        "isManualActivity": false, "moderateIntensityMinutes": 34, "vigorousIntensityMinutes":
+        38, "differenceBodyBattery": -15, "hasHeatMap": false, "hrTimeInZone_1": 1547.989,
+        "hrTimeInZone_2": 1583.987, "hrTimeInZone_3": 634.001, "hrTimeInZone_4": 18.0,
+        "hrTimeInZone_5": 0.0, "endTimeGMT": "2026-04-20 14:07:58", "qualifyingDive":
+        false, "activityUUID": "1ac2779a-9e30-4f39-89d3-848cdb4254d1", "favorite":
+        false, "purposeful": false, "pr": false, "parent": false, "decoDive": false,
+        "manualActivity": false, "autoCalcCalories": false, "elevationCorrected":
+        false, "atpActivity": false}, {"activityId": 22572644838, "activityName":
+        "Verdellino Mountain Biking", "startTimeLocal": "2026-04-18 16:46:01", "startTimeGMT":
+        "2026-04-18 14:46:01", "activityType": {"typeId": 5, "typeKey": "mountain_biking",
+        "parentTypeId": 2, "isHidden": false, "usesConnectedGps": true, "trimmable":
+        true, "restricted": false}, "eventType": {"typeId": 9, "typeKey": "uncategorized",
+        "sortOrder": 10}, "isFavorite": false, "isPR": false, "isAutoCalcCalories":
+        false, "isParent": false, "distance": 20776.470703125, "duration": 2883.818115234375,
+        "elapsedDuration": 2883.818115234375, "movingDuration": 2882.0260009765625,
+        "elevationGain": 95.0, "elevationLoss": 94.0, "averageSpeed": 7.203999996185303,
+        "maxSpeed": 9.890999794006348, "startLatitude": 45.60840228572488, "startLongitude":
+        9.613005928695202, "hasPolyline": true, "hasImages": false, "ownerId": 113739130,
+        "ownerDisplayName": "3c9af3f5-eec2-4047-b9d8-bc98d3bb88c3", "ownerFullName":
+        "Paolo", "ownerProfileImageUrlSmall": "https://s3.amazonaws.com/garmin-connect-prod/profile_images/54ac91f0-443c-4611-a585-eb18d69ae44e-prth.png",
+        "ownerProfileImageUrlMedium": "https://s3.amazonaws.com/garmin-connect-prod/profile_images/54ac91f0-443c-4611-a585-eb18d69ae44e-prfr.png",
+        "ownerProfileImageUrlLarge": "https://s3.amazonaws.com/garmin-connect-prod/profile_images/54ac91f0-443c-4611-a585-eb18d69ae44e-prof.png",
+        "calories": 716.0, "bmrCalories": 71.0, "averageHR": 119.0, "maxHR": 134.0,
+        "userRoles": ["SCOPE_ATP_READ", "SCOPE_COMMUNITY_COURSE_ADMIN_READ", "SCOPE_GCX_KID_WRITE",
+        "SCOPE_CIQ_APPSTORE_SERVICES_CREATE", "SCOPE_DT_ACTIVE_INTELLIGENCE_READ",
+        "SCOPE_COMMUNITY_COURSE_WRITE", "SCOPE_GCX_KID_ADMIN_READ", "SCOPE_CONNECT_WEB_TEMPLATE_RENDER",
+        "SCOPE_ACTIVITY_DETECTION_READ", "SCOPE_OMT_SUBSCRIPTION_ADMIN_READ", "SCOPE_DI_OAUTH_2_MANAGED_STATUS_ADMIN_WRITE",
+        "SCOPE_CONNECT_READ", "SCOPE_GCX_PET_READ", "SCOPE_GOLF_API_READ", "SCOPE_GCX_PET_WRITE",
+        "SCOPE_DI_OAUTH_2_CREATE_DI_USER", "SCOPE_DIVE_API_WRITE", "SCOPE_DI_OAUTH_2_DEVICE_WRITE",
+        "SCOPE_DIVE_API_READ", "SCOPE_DI_OAUTH_2_CLIENT_READ", "SCOPE_CONNECT_WRITE",
+        "SCOPE_CONNECT_MCT_DAILY_LOG_READ", "SCOPE_CONNECT_API_CREATE_UPDATE_USER",
+        "SCOPE_MESSAGE_GENERATION_READ", "SCOPE_DI_OAUTH_2_CLIENT_REVOCATION_ADMIN",
+        "SCOPE_GCS_RACEINSIGHTS_ADMIN_READ", "SCOPE_GCX_PET_ADMIN_READ", "SCOPE_CONNECT_NON_SOCIAL_SHARED_READ",
+        "SCOPE_DI_OAUTH_2_PRERELEASE_PERMISSIONS_ADMIN_WRITE", "SCOPE_DI_OAUTH_2_TOKEN_ADMIN",
+        "SCOPE_ATP_WRITE", "SCOPE_GCX_KID_READ", "ROLE_CONNECTUSER", "ROLE_FITNESS_USER",
+        "ROLE_WELLNESS_USER", "ROLE_OUTDOOR_USER", "ROLE_GARMIN_USER", "ROLE_GCM_USER",
+        "ROLE_GCW_USER"], "privacy": {"typeId": 3, "typeKey": "subscribers"}, "userPro":
+        false, "hasVideo": false, "isPurposeful": false, "timeZoneId": 124, "beginTimestamp":
+        1776523561000, "sportTypeId": 2, "aerobicTrainingEffect": 3.4000000953674316,
+        "anaerobicTrainingEffect": 1.0, "deviceId": 3444001964, "minTemperature":
+        27.0, "maxTemperature": 31.0, "minElevation": 134.1999969482422, "maxElevation":
+        181.0, "avgElevation": 161.5462364702228, "isElevationCorrected": false, "isDecoDive":
+        false, "summarizedDiveInfo": {"summarizedDiveGases": []}, "maxVerticalSpeed":
+        0.8000030517578125, "manufacturer": "GARMIN", "locationName": "Verdellino",
+        "lapCount": 5, "endLatitude": 45.6082717794925, "endLongitude": 9.613176919519901,
+        "isAtpActivity": false, "grit": 9.935155868530273, "waterEstimated": 726.0,
+        "minRespirationRate": 19.84000015258789, "maxRespirationRate": 43.61000061035156,
+        "avgRespirationRate": 34.959999084472656, "trainingEffectLabel": "AEROBIC_BASE",
+        "activityTrainingLoad": 115.05711364746094, "avgFlow": 2.653582811355591,
+        "minActivityLapDuration": 114.12200164794922, "aerobicTrainingEffectMessage":
+        "IMPROVING_AEROBIC_BASE_8", "anaerobicTrainingEffectMessage": "MINOR_ANAEROBIC_BENEFIT_15",
+        "splitSummaries": [], "hasSplits": false, "hasIntensityIntervals": false,
+        "isManualActivity": false, "moderateIntensityMinutes": 1, "vigorousIntensityMinutes":
+        44, "differenceBodyBattery": -10, "hasHeatMap": false, "hrTimeInZone_1": 70.023,
+        "hrTimeInZone_2": 428.142, "hrTimeInZone_3": 1330.899, "hrTimeInZone_4": 1016.796,
+        "hrTimeInZone_5": 0.0, "endTimeGMT": "2026-04-18 15:34:04", "qualifyingDive":
+        false, "activityUUID": "e5d7d837-7102-48f4-b8c5-55e6d823642e", "favorite":
+        false, "purposeful": false, "pr": false, "parent": false, "decoDive": false,
+        "manualActivity": false, "autoCalcCalories": false, "elevationCorrected":
+        false, "atpActivity": false}, {"activityId": 22463508148, "activityName":
+        "Torre Boldone Mountain Biking", "startTimeLocal": "2026-04-09 09:53:55",
+        "startTimeGMT": "2026-04-09 07:53:55", "activityType": {"typeId": 5, "typeKey":
+        "mountain_biking", "parentTypeId": 2, "isHidden": false, "usesConnectedGps":
+        true, "trimmable": true, "restricted": false}, "eventType": {"typeId": 9,
+        "typeKey": "uncategorized", "sortOrder": 10}, "isFavorite": false, "isPR":
+        false, "isAutoCalcCalories": false, "isParent": false, "distance": 34910.1484375,
+        "duration": 7390.56103515625, "elapsedDuration": 8399.8828125, "movingDuration":
+        7370.991027832031, "elevationGain": 690.0, "elevationLoss": 689.0, "averageSpeed":
+        4.723999977111816, "maxSpeed": 12.522000312805176, "startLatitude": 45.71101622655988,
+        "startLongitude": 9.715050738304853, "hasPolyline": true, "hasImages": false,
+        "ownerId": 113739130, "ownerDisplayName": "3c9af3f5-eec2-4047-b9d8-bc98d3bb88c3",
+        "ownerFullName": "Paolo", "ownerProfileImageUrlSmall": "https://s3.amazonaws.com/garmin-connect-prod/profile_images/54ac91f0-443c-4611-a585-eb18d69ae44e-prth.png",
+        "ownerProfileImageUrlMedium": "https://s3.amazonaws.com/garmin-connect-prod/profile_images/54ac91f0-443c-4611-a585-eb18d69ae44e-prfr.png",
+        "ownerProfileImageUrlLarge": "https://s3.amazonaws.com/garmin-connect-prod/profile_images/54ac91f0-443c-4611-a585-eb18d69ae44e-prof.png",
+        "calories": 984.0, "bmrCalories": 182.0, "averageHR": 94.0, "maxHR": 120.0,
+        "userRoles": ["SCOPE_ATP_READ", "SCOPE_COMMUNITY_COURSE_ADMIN_READ", "SCOPE_GCX_KID_WRITE",
+        "SCOPE_CIQ_APPSTORE_SERVICES_CREATE", "SCOPE_DT_ACTIVE_INTELLIGENCE_READ",
+        "SCOPE_COMMUNITY_COURSE_WRITE", "SCOPE_GCX_KID_ADMIN_READ", "SCOPE_CONNECT_WEB_TEMPLATE_RENDER",
+        "SCOPE_ACTIVITY_DETECTION_READ", "SCOPE_OMT_SUBSCRIPTION_ADMIN_READ", "SCOPE_DI_OAUTH_2_MANAGED_STATUS_ADMIN_WRITE",
+        "SCOPE_CONNECT_READ", "SCOPE_GCX_PET_READ", "SCOPE_GOLF_API_READ", "SCOPE_GCX_PET_WRITE",
+        "SCOPE_DI_OAUTH_2_CREATE_DI_USER", "SCOPE_DIVE_API_WRITE", "SCOPE_DI_OAUTH_2_DEVICE_WRITE",
+        "SCOPE_DIVE_API_READ", "SCOPE_DI_OAUTH_2_CLIENT_READ", "SCOPE_CONNECT_WRITE",
+        "SCOPE_CONNECT_MCT_DAILY_LOG_READ", "SCOPE_CONNECT_API_CREATE_UPDATE_USER",
+        "SCOPE_MESSAGE_GENERATION_READ", "SCOPE_DI_OAUTH_2_CLIENT_REVOCATION_ADMIN",
+        "SCOPE_GCS_RACEINSIGHTS_ADMIN_READ", "SCOPE_GCX_PET_ADMIN_READ", "SCOPE_CONNECT_NON_SOCIAL_SHARED_READ",
+        "SCOPE_DI_OAUTH_2_PRERELEASE_PERMISSIONS_ADMIN_WRITE", "SCOPE_DI_OAUTH_2_TOKEN_ADMIN",
+        "SCOPE_ATP_WRITE", "SCOPE_GCX_KID_READ", "ROLE_CONNECTUSER", "ROLE_FITNESS_USER",
+        "ROLE_WELLNESS_USER", "ROLE_OUTDOOR_USER", "ROLE_GARMIN_USER", "ROLE_GCM_USER",
+        "ROLE_GCW_USER"], "privacy": {"typeId": 3, "typeKey": "subscribers"}, "userPro":
+        false, "hasVideo": false, "isPurposeful": false, "timeZoneId": 124, "beginTimestamp":
+        1775721235000, "sportTypeId": 2, "aerobicTrainingEffect": 2.200000047683716,
+        "anaerobicTrainingEffect": 0.0, "deviceId": 3444001964, "minTemperature":
+        21.0, "maxTemperature": 28.0, "minElevation": 275.79998779296875, "maxElevation":
+        925.2000122070312, "avgElevation": 535.5495465250618, "isElevationCorrected":
+        false, "isDecoDive": false, "summarizedDiveInfo": {"summarizedDiveGases":
+        []}, "maxVerticalSpeed": 1.0, "manufacturer": "GARMIN", "locationName": "Torre
+        Boldone", "lapCount": 7, "endLatitude": 45.70934671908617, "endLongitude":
+        9.713989589363337, "isAtpActivity": false, "grit": 71.50077819824219, "waterEstimated":
+        1101.0, "minRespirationRate": 11.649999618530273, "maxRespirationRate": 37.849998474121094,
+        "avgRespirationRate": 26.639999389648438, "trainingEffectLabel": "AEROBIC_BASE",
+        "activityTrainingLoad": 37.419647216796875, "avgFlow": 2.241394519805908,
+        "minActivityLapDuration": 594.27197265625, "aerobicTrainingEffectMessage":
+        "MAINTAINING_AEROBIC_BASE_7", "anaerobicTrainingEffectMessage": "NO_ANAEROBIC_BENEFIT_0",
+        "splitSummaries": [], "hasSplits": false, "hasIntensityIntervals": false,
+        "isManualActivity": false, "moderateIntensityMinutes": 50, "vigorousIntensityMinutes":
+        50, "differenceBodyBattery": -18, "hasHeatMap": false, "hrTimeInZone_1": 1255.022,
+        "hrTimeInZone_2": 4362.949, "hrTimeInZone_3": 424.998, "hrTimeInZone_4": 0.0,
+        "hrTimeInZone_5": 0.0, "endTimeGMT": "2026-04-09 10:13:54", "qualifyingDive":
+        false, "activityUUID": "fb893359-cbbf-427a-828e-b9989592478c", "favorite":
+        false, "purposeful": false, "pr": false, "parent": false, "decoDive": false,
+        "manualActivity": false, "autoCalcCalories": false, "elevationCorrected":
+        false, "atpActivity": false}, {"activityId": 22393217420, "activityName":
+        "Ranica Mountain Biking", "startTimeLocal": "2026-04-03 09:21:49", "startTimeGMT":
+        "2026-04-03 07:21:49", "activityType": {"typeId": 5, "typeKey": "mountain_biking",
+        "parentTypeId": 2, "isHidden": false, "usesConnectedGps": true, "trimmable":
+        true, "restricted": false}, "eventType": {"typeId": 9, "typeKey": "uncategorized",
+        "sortOrder": 10}, "isFavorite": false, "isPR": false, "isAutoCalcCalories":
+        false, "isParent": false, "distance": 40253.37109375, "duration": 9136.626953125,
+        "elapsedDuration": 18051.94140625, "movingDuration": 9094.093017578125, "elevationGain":
+        971.0, "elevationLoss": 948.0, "averageSpeed": 4.406000137329102, "maxSpeed":
+        13.715999603271484, "startLatitude": 45.7228250708431, "startLongitude": 9.720295714214444,
+        "hasPolyline": true, "hasImages": false, "ownerId": 113739130, "ownerDisplayName":
+        "3c9af3f5-eec2-4047-b9d8-bc98d3bb88c3", "ownerFullName": "Paolo", "ownerProfileImageUrlSmall":
+        "https://s3.amazonaws.com/garmin-connect-prod/profile_images/54ac91f0-443c-4611-a585-eb18d69ae44e-prth.png",
+        "ownerProfileImageUrlMedium": "https://s3.amazonaws.com/garmin-connect-prod/profile_images/54ac91f0-443c-4611-a585-eb18d69ae44e-prfr.png",
+        "ownerProfileImageUrlLarge": "https://s3.amazonaws.com/garmin-connect-prod/profile_images/54ac91f0-443c-4611-a585-eb18d69ae44e-prof.png",
+        "calories": 1656.0, "bmrCalories": 225.0, "averageHR": 103.0, "maxHR": 140.0,
+        "userRoles": ["SCOPE_ATP_READ", "SCOPE_COMMUNITY_COURSE_ADMIN_READ", "SCOPE_GCX_KID_WRITE",
+        "SCOPE_CIQ_APPSTORE_SERVICES_CREATE", "SCOPE_DT_ACTIVE_INTELLIGENCE_READ",
+        "SCOPE_COMMUNITY_COURSE_WRITE", "SCOPE_GCX_KID_ADMIN_READ", "SCOPE_CONNECT_WEB_TEMPLATE_RENDER",
+        "SCOPE_ACTIVITY_DETECTION_READ", "SCOPE_OMT_SUBSCRIPTION_ADMIN_READ", "SCOPE_DI_OAUTH_2_MANAGED_STATUS_ADMIN_WRITE",
+        "SCOPE_CONNECT_READ", "SCOPE_GCX_PET_READ", "SCOPE_GOLF_API_READ", "SCOPE_GCX_PET_WRITE",
+        "SCOPE_DI_OAUTH_2_CREATE_DI_USER", "SCOPE_DIVE_API_WRITE", "SCOPE_DI_OAUTH_2_DEVICE_WRITE",
+        "SCOPE_DIVE_API_READ", "SCOPE_DI_OAUTH_2_CLIENT_READ", "SCOPE_CONNECT_WRITE",
+        "SCOPE_CONNECT_MCT_DAILY_LOG_READ", "SCOPE_CONNECT_API_CREATE_UPDATE_USER",
+        "SCOPE_MESSAGE_GENERATION_READ", "SCOPE_DI_OAUTH_2_CLIENT_REVOCATION_ADMIN",
+        "SCOPE_GCS_RACEINSIGHTS_ADMIN_READ", "SCOPE_GCX_PET_ADMIN_READ", "SCOPE_CONNECT_NON_SOCIAL_SHARED_READ",
+        "SCOPE_DI_OAUTH_2_PRERELEASE_PERMISSIONS_ADMIN_WRITE", "SCOPE_DI_OAUTH_2_TOKEN_ADMIN",
+        "SCOPE_ATP_WRITE", "SCOPE_GCX_KID_READ", "ROLE_CONNECTUSER", "ROLE_FITNESS_USER",
+        "ROLE_WELLNESS_USER", "ROLE_OUTDOOR_USER", "ROLE_GARMIN_USER", "ROLE_GCM_USER",
+        "ROLE_GCW_USER"], "privacy": {"typeId": 3, "typeKey": "subscribers"}, "userPro":
+        false, "hasVideo": false, "isPurposeful": false, "timeZoneId": 124, "beginTimestamp":
+        1775200909000, "sportTypeId": 2, "aerobicTrainingEffect": 4.0, "anaerobicTrainingEffect":
+        1.7999999523162842, "deviceId": 3444001964, "minTemperature": 21.0, "maxTemperature":
+        34.0, "minElevation": 276.20001220703125, "maxElevation": 919.4000244140625,
+        "avgElevation": 511.2886504175053, "isElevationCorrected": false, "isDecoDive":
+        false, "summarizedDiveInfo": {"summarizedDiveGases": []}, "maxVerticalSpeed":
+        0.79998779296875, "manufacturer": "GARMIN", "locationName": "Ranica", "lapCount":
+        9, "endLatitude": 45.72376166470349, "endLongitude": 9.719925820827484, "isAtpActivity":
+        false, "grit": 101.0367202758789, "waterEstimated": 1589.0, "minRespirationRate":
+        11.949999809265137, "maxRespirationRate": 44.689998626708984, "avgRespirationRate":
+        28.920000076293945, "trainingEffectLabel": "AEROBIC_BASE", "activityTrainingLoad":
+        177.8088836669922, "avgFlow": 2.95927095413208, "minActivityLapDuration":
+        51.1150016784668, "aerobicTrainingEffectMessage": "HIGHLY_IMPROVING_AEROBIC_ENDURANCE_10",
+        "anaerobicTrainingEffectMessage": "MINOR_ANAEROBIC_BENEFIT_15", "splitSummaries":
+        [], "hasSplits": false, "hasIntensityIntervals": false, "isManualActivity":
+        false, "moderateIntensityMinutes": 36, "vigorousIntensityMinutes": 93, "hasHeatMap":
+        false, "fastestSplit_40000": 17991.810546875, "hrTimeInZone_1": 1678.732,
+        "hrTimeInZone_2": 1212.985, "hrTimeInZone_3": 1725.002, "hrTimeInZone_4":
+        2514.381, "hrTimeInZone_5": 0.0, "endTimeGMT": "2026-04-03 12:22:40", "qualifyingDive":
+        false, "activityUUID": "2aabcc97-32f0-4fbe-8c22-fcffb28b5067", "favorite":
+        false, "purposeful": false, "pr": false, "parent": false, "decoDive": false,
+        "manualActivity": false, "autoCalcCalories": false, "elevationCorrected":
+        false, "atpActivity": false}, {"activityId": 22348690229, "activityName":
+        "Arenzano Mountain Biking", "startTimeLocal": "2026-03-30 11:08:40", "startTimeGMT":
+        "2026-03-30 09:08:40", "activityType": {"typeId": 5, "typeKey": "mountain_biking",
+        "parentTypeId": 2, "isHidden": false, "usesConnectedGps": true, "trimmable":
+        true, "restricted": false}, "eventType": {"typeId": 9, "typeKey": "uncategorized",
+        "sortOrder": 10}, "isFavorite": false, "isPR": false, "isAutoCalcCalories":
+        false, "isParent": false, "distance": 63949.12109375, "duration": 11337.8935546875,
+        "elapsedDuration": 16256.9873046875, "movingDuration": 10933.489013671875,
+        "elevationGain": 271.0, "elevationLoss": 280.0, "averageSpeed": 5.639999866485595,
+        "maxSpeed": 10.673999786376953, "startLatitude": 44.40532358363271, "startLongitude":
+        8.679751418530941, "hasPolyline": true, "hasImages": false, "ownerId": 113739130,
+        "ownerDisplayName": "3c9af3f5-eec2-4047-b9d8-bc98d3bb88c3", "ownerFullName":
+        "Paolo", "ownerProfileImageUrlSmall": "https://s3.amazonaws.com/garmin-connect-prod/profile_images/54ac91f0-443c-4611-a585-eb18d69ae44e-prth.png",
+        "ownerProfileImageUrlMedium": "https://s3.amazonaws.com/garmin-connect-prod/profile_images/54ac91f0-443c-4611-a585-eb18d69ae44e-prfr.png",
+        "ownerProfileImageUrlLarge": "https://s3.amazonaws.com/garmin-connect-prod/profile_images/54ac91f0-443c-4611-a585-eb18d69ae44e-prof.png",
+        "calories": 1274.0, "bmrCalories": 275.0, "averageHR": 85.0, "maxHR": 117.0,
+        "userRoles": ["SCOPE_ATP_READ", "SCOPE_COMMUNITY_COURSE_ADMIN_READ", "SCOPE_GCX_KID_WRITE",
+        "SCOPE_CIQ_APPSTORE_SERVICES_CREATE", "SCOPE_DT_ACTIVE_INTELLIGENCE_READ",
+        "SCOPE_COMMUNITY_COURSE_WRITE", "SCOPE_GCX_KID_ADMIN_READ", "SCOPE_CONNECT_WEB_TEMPLATE_RENDER",
+        "SCOPE_ACTIVITY_DETECTION_READ", "SCOPE_OMT_SUBSCRIPTION_ADMIN_READ", "SCOPE_DI_OAUTH_2_MANAGED_STATUS_ADMIN_WRITE",
+        "SCOPE_CONNECT_READ", "SCOPE_GCX_PET_READ", "SCOPE_GOLF_API_READ", "SCOPE_GCX_PET_WRITE",
+        "SCOPE_DI_OAUTH_2_CREATE_DI_USER", "SCOPE_DIVE_API_WRITE", "SCOPE_DI_OAUTH_2_DEVICE_WRITE",
+        "SCOPE_DIVE_API_READ", "SCOPE_DI_OAUTH_2_CLIENT_READ", "SCOPE_CONNECT_WRITE",
+        "SCOPE_CONNECT_MCT_DAILY_LOG_READ", "SCOPE_CONNECT_API_CREATE_UPDATE_USER",
+        "SCOPE_MESSAGE_GENERATION_READ", "SCOPE_DI_OAUTH_2_CLIENT_REVOCATION_ADMIN",
+        "SCOPE_GCS_RACEINSIGHTS_ADMIN_READ", "SCOPE_GCX_PET_ADMIN_READ", "SCOPE_CONNECT_NON_SOCIAL_SHARED_READ",
+        "SCOPE_DI_OAUTH_2_PRERELEASE_PERMISSIONS_ADMIN_WRITE", "SCOPE_DI_OAUTH_2_TOKEN_ADMIN",
+        "SCOPE_ATP_WRITE", "SCOPE_GCX_KID_READ", "ROLE_CONNECTUSER", "ROLE_FITNESS_USER",
+        "ROLE_WELLNESS_USER", "ROLE_OUTDOOR_USER", "ROLE_GARMIN_USER", "ROLE_GCM_USER",
+        "ROLE_GCW_USER"], "privacy": {"typeId": 3, "typeKey": "subscribers"}, "userPro":
+        false, "hasVideo": false, "isPurposeful": false, "timeZoneId": 124, "beginTimestamp":
+        1774861720000, "sportTypeId": 2, "aerobicTrainingEffect": 1.600000023841858,
+        "anaerobicTrainingEffect": 0.0, "deviceId": 3444001964, "minTemperature":
+        24.0, "maxTemperature": 30.0, "minElevation": -0.6000000238418579, "maxElevation":
+        71.5999984741211, "avgElevation": 20.282155756678513, "isElevationCorrected":
+        false, "isDecoDive": false, "summarizedDiveInfo": {"summarizedDiveGases":
+        []}, "maxVerticalSpeed": 1.1999988555908203, "manufacturer": "GARMIN", "locationName":
+        "Arenzano", "lapCount": 13, "endLatitude": 44.40610938705504, "endLongitude":
+        8.679515467956662, "isAtpActivity": false, "grit": 33.04218673706055, "waterEstimated":
+        1710.0, "minRespirationRate": 12.779999732971191, "maxRespirationRate": 37.43000030517578,
+        "avgRespirationRate": 26.610000610351562, "trainingEffectLabel": "AEROBIC_BASE",
+        "activityTrainingLoad": 18.784042358398438, "avgFlow": 3.9025652408599854,
+        "minActivityLapDuration": 741.239013671875, "aerobicTrainingEffectMessage":
+        "MINOR_AEROBIC_BENEFIT_6", "anaerobicTrainingEffectMessage": "NO_ANAEROBIC_BENEFIT_0",
+        "splitSummaries": [], "hasSplits": false, "hasIntensityIntervals": false,
+        "isManualActivity": false, "moderateIntensityMinutes": 119, "vigorousIntensityMinutes":
+        32, "hasHeatMap": false, "fastestSplit_40000": 11166.92578125, "hrTimeInZone_1":
+        5677.923, "hrTimeInZone_2": 2696.971, "hrTimeInZone_3": 59.002, "hrTimeInZone_4":
+        0.0, "hrTimeInZone_5": 0.0, "endTimeGMT": "2026-03-30 13:39:36", "qualifyingDive":
+        false, "activityUUID": "63e243d9-18ea-4a80-a791-ce70dc95159b", "favorite":
+        false, "purposeful": false, "pr": false, "parent": false, "decoDive": false,
+        "manualActivity": false, "autoCalcCalories": false, "elevationCorrected":
+        false, "atpActivity": false}, {"activityId": 22082770096, "activityName":
+        "Verdellino Mountain Biking", "startTimeLocal": "2026-03-06 16:36:57", "startTimeGMT":
+        "2026-03-06 15:36:57", "activityType": {"typeId": 5, "typeKey": "mountain_biking",
+        "parentTypeId": 2, "isHidden": false, "usesConnectedGps": true, "trimmable":
+        true, "restricted": false}, "eventType": {"typeId": 9, "typeKey": "uncategorized",
+        "sortOrder": 10}, "isFavorite": false, "isPR": false, "isAutoCalcCalories":
+        false, "isParent": false, "distance": 20747.4609375, "duration": 2981.426025390625,
+        "elapsedDuration": 2983.425048828125, "movingDuration": 2979.5700073242188,
+        "elevationGain": 83.0, "elevationLoss": 85.0, "averageSpeed": 6.959000110626221,
+        "maxSpeed": 9.666999816894531, "startLatitude": 45.60819307342172, "startLongitude":
+        9.613199131563306, "hasPolyline": true, "hasImages": false, "ownerId": 113739130,
+        "ownerDisplayName": "3c9af3f5-eec2-4047-b9d8-bc98d3bb88c3", "ownerFullName":
+        "Paolo", "ownerProfileImageUrlSmall": "https://s3.amazonaws.com/garmin-connect-prod/profile_images/54ac91f0-443c-4611-a585-eb18d69ae44e-prth.png",
+        "ownerProfileImageUrlMedium": "https://s3.amazonaws.com/garmin-connect-prod/profile_images/54ac91f0-443c-4611-a585-eb18d69ae44e-prfr.png",
+        "ownerProfileImageUrlLarge": "https://s3.amazonaws.com/garmin-connect-prod/profile_images/54ac91f0-443c-4611-a585-eb18d69ae44e-prof.png",
+        "calories": 771.0, "bmrCalories": 73.0, "averageHR": 124.0, "maxHR": 144.0,
+        "userRoles": ["SCOPE_ATP_READ", "SCOPE_COMMUNITY_COURSE_ADMIN_READ", "SCOPE_GCX_KID_WRITE",
+        "SCOPE_CIQ_APPSTORE_SERVICES_CREATE", "SCOPE_DT_ACTIVE_INTELLIGENCE_READ",
+        "SCOPE_COMMUNITY_COURSE_WRITE", "SCOPE_GCX_KID_ADMIN_READ", "SCOPE_CONNECT_WEB_TEMPLATE_RENDER",
+        "SCOPE_ACTIVITY_DETECTION_READ", "SCOPE_OMT_SUBSCRIPTION_ADMIN_READ", "SCOPE_DI_OAUTH_2_MANAGED_STATUS_ADMIN_WRITE",
+        "SCOPE_CONNECT_READ", "SCOPE_GCX_PET_READ", "SCOPE_GOLF_API_READ", "SCOPE_GCX_PET_WRITE",
+        "SCOPE_DI_OAUTH_2_CREATE_DI_USER", "SCOPE_DIVE_API_WRITE", "SCOPE_DI_OAUTH_2_DEVICE_WRITE",
+        "SCOPE_DIVE_API_READ", "SCOPE_DI_OAUTH_2_CLIENT_READ", "SCOPE_CONNECT_WRITE",
+        "SCOPE_CONNECT_MCT_DAILY_LOG_READ", "SCOPE_CONNECT_API_CREATE_UPDATE_USER",
+        "SCOPE_MESSAGE_GENERATION_READ", "SCOPE_DI_OAUTH_2_CLIENT_REVOCATION_ADMIN",
+        "SCOPE_GCS_RACEINSIGHTS_ADMIN_READ", "SCOPE_GCX_PET_ADMIN_READ", "SCOPE_CONNECT_NON_SOCIAL_SHARED_READ",
+        "SCOPE_DI_OAUTH_2_PRERELEASE_PERMISSIONS_ADMIN_WRITE", "SCOPE_DI_OAUTH_2_TOKEN_ADMIN",
+        "SCOPE_ATP_WRITE", "SCOPE_GCX_KID_READ", "ROLE_CONNECTUSER", "ROLE_FITNESS_USER",
+        "ROLE_WELLNESS_USER", "ROLE_OUTDOOR_USER", "ROLE_GARMIN_USER", "ROLE_GCM_USER",
+        "ROLE_GCW_USER"], "privacy": {"typeId": 3, "typeKey": "subscribers"}, "userPro":
+        false, "hasVideo": false, "isPurposeful": false, "timeZoneId": 124, "beginTimestamp":
+        1772811417000, "sportTypeId": 2, "aerobicTrainingEffect": 3.5, "anaerobicTrainingEffect":
+        1.2000000476837158, "deviceId": 3444001964, "minTemperature": 23.0, "maxTemperature":
+        25.0, "minElevation": 136.60000610351562, "maxElevation": 181.8000030517578,
+        "avgElevation": 161.23482070405865, "isElevationCorrected": false, "isDecoDive":
+        false, "summarizedDiveInfo": {"summarizedDiveGases": []}, "maxVerticalSpeed":
+        0.8000030517578125, "manufacturer": "GARMIN", "locationName": "Verdellino",
+        "lapCount": 5, "endLatitude": 45.60836615972221, "endLongitude": 9.612868297845125,
+        "isAtpActivity": false, "grit": 8.475000381469727, "waterEstimated": 587.0,
+        "minRespirationRate": 17.799999237060547, "maxRespirationRate": 42.7599983215332,
+        "avgRespirationRate": 35.45000076293945, "trainingEffectLabel": "TEMPO", "activityTrainingLoad":
+        139.43435668945312, "avgFlow": 2.422675609588623, "minActivityLapDuration":
+        113.3010025024414, "aerobicTrainingEffectMessage": "IMPACTING_TEMPO_22", "anaerobicTrainingEffectMessage":
+        "MINOR_ANAEROBIC_BENEFIT_15", "splitSummaries": [], "hasSplits": false, "isManualActivity":
+        false, "moderateIntensityMinutes": 1, "vigorousIntensityMinutes": 48, "differenceBodyBattery":
+        -12, "hasHeatMap": false, "hrTimeInZone_1": 49.999, "hrTimeInZone_2": 137.003,
+        "hrTimeInZone_3": 1398.78, "hrTimeInZone_4": 1325.995, "hrTimeInZone_5": 69.0,
+        "endTimeGMT": "2026-03-06 16:26:40", "qualifyingDive": false, "activityUUID":
+        "bfc78e84-eafb-4f0c-94b4-6753681be270", "favorite": false, "purposeful": false,
+        "pr": false, "parent": false, "decoDive": false, "manualActivity": false,
+        "autoCalcCalories": false, "elevationCorrected": false, "atpActivity": false},
+        {"activityId": 21959696217, "activityName": "Verdellino Mountain Biking",
+        "startTimeLocal": "2026-02-23 15:47:41", "startTimeGMT": "2026-02-23 14:47:41",
+        "activityType": {"typeId": 5, "typeKey": "mountain_biking", "parentTypeId":
+        2, "isHidden": false, "usesConnectedGps": true, "trimmable": true, "restricted":
+        false}, "eventType": {"typeId": 9, "typeKey": "uncategorized", "sortOrder":
+        10}, "isFavorite": false, "isPR": false, "isAutoCalcCalories": false, "isParent":
+        false, "distance": 20964.169921875, "duration": 3365.212890625, "elapsedDuration":
+        3379.212890625, "movingDuration": 3360.655029296875, "elevationGain": 72.0,
+        "elevationLoss": 72.0, "averageSpeed": 6.230000019073487, "maxSpeed": 8.836000442504883,
+        "startLatitude": 45.60806097462773, "startLongitude": 9.613079857081175, "hasPolyline":
+        true, "hasImages": false, "ownerId": 113739130, "ownerDisplayName": "3c9af3f5-eec2-4047-b9d8-bc98d3bb88c3",
+        "ownerFullName": "Paolo", "ownerProfileImageUrlSmall": "https://s3.amazonaws.com/garmin-connect-prod/profile_images/54ac91f0-443c-4611-a585-eb18d69ae44e-prth.png",
+        "ownerProfileImageUrlMedium": "https://s3.amazonaws.com/garmin-connect-prod/profile_images/54ac91f0-443c-4611-a585-eb18d69ae44e-prfr.png",
+        "ownerProfileImageUrlLarge": "https://s3.amazonaws.com/garmin-connect-prod/profile_images/54ac91f0-443c-4611-a585-eb18d69ae44e-prof.png",
+        "calories": 511.0, "bmrCalories": 82.0, "averageHR": 99.0, "maxHR": 114.0,
+        "userRoles": ["SCOPE_ATP_READ", "SCOPE_COMMUNITY_COURSE_ADMIN_READ", "SCOPE_GCX_KID_WRITE",
+        "SCOPE_CIQ_APPSTORE_SERVICES_CREATE", "SCOPE_DT_ACTIVE_INTELLIGENCE_READ",
+        "SCOPE_COMMUNITY_COURSE_WRITE", "SCOPE_GCX_KID_ADMIN_READ", "SCOPE_CONNECT_WEB_TEMPLATE_RENDER",
+        "SCOPE_ACTIVITY_DETECTION_READ", "SCOPE_OMT_SUBSCRIPTION_ADMIN_READ", "SCOPE_DI_OAUTH_2_MANAGED_STATUS_ADMIN_WRITE",
+        "SCOPE_CONNECT_READ", "SCOPE_GCX_PET_READ", "SCOPE_GOLF_API_READ", "SCOPE_GCX_PET_WRITE",
+        "SCOPE_DI_OAUTH_2_CREATE_DI_USER", "SCOPE_DIVE_API_WRITE", "SCOPE_DI_OAUTH_2_DEVICE_WRITE",
+        "SCOPE_DIVE_API_READ", "SCOPE_DI_OAUTH_2_CLIENT_READ", "SCOPE_CONNECT_WRITE",
+        "SCOPE_CONNECT_MCT_DAILY_LOG_READ", "SCOPE_CONNECT_API_CREATE_UPDATE_USER",
+        "SCOPE_MESSAGE_GENERATION_READ", "SCOPE_DI_OAUTH_2_CLIENT_REVOCATION_ADMIN",
+        "SCOPE_GCS_RACEINSIGHTS_ADMIN_READ", "SCOPE_GCX_PET_ADMIN_READ", "SCOPE_CONNECT_NON_SOCIAL_SHARED_READ",
+        "SCOPE_DI_OAUTH_2_PRERELEASE_PERMISSIONS_ADMIN_WRITE", "SCOPE_DI_OAUTH_2_TOKEN_ADMIN",
+        "SCOPE_ATP_WRITE", "SCOPE_GCX_KID_READ", "ROLE_CONNECTUSER", "ROLE_FITNESS_USER",
+        "ROLE_WELLNESS_USER", "ROLE_OUTDOOR_USER", "ROLE_GARMIN_USER", "ROLE_GCM_USER",
+        "ROLE_GCW_USER"], "privacy": {"typeId": 3, "typeKey": "subscribers"}, "userPro":
+        false, "hasVideo": false, "isPurposeful": false, "timeZoneId": 124, "beginTimestamp":
+        1771858061000, "sportTypeId": 2, "aerobicTrainingEffect": 2.0999999046325684,
+        "anaerobicTrainingEffect": 0.0, "deviceId": 3444001964, "minTemperature":
+        24.0, "maxTemperature": 27.0, "minElevation": 136.1999969482422, "maxElevation":
+        182.39999389648438, "avgElevation": 161.669360972797, "isElevationCorrected":
+        false, "isDecoDive": false, "summarizedDiveInfo": {"summarizedDiveGases":
+        []}, "maxVerticalSpeed": 0.600006103515625, "manufacturer": "GARMIN", "locationName":
+        "Verdellino", "lapCount": 5, "endLatitude": 45.607903730124235, "endLongitude":
+        9.612898053601384, "isAtpActivity": false, "grit": 8.615625381469727, "waterEstimated":
+        528.0, "minRespirationRate": 17.719999313354492, "maxRespirationRate": 38.900001525878906,
+        "avgRespirationRate": 30.770000457763672, "trainingEffectLabel": "AEROBIC_BASE",
+        "activityTrainingLoad": 30.2265625, "avgFlow": 2.4369215965270996, "minActivityLapDuration":
+        175.7949981689453, "aerobicTrainingEffectMessage": "MAINTAINING_AEROBIC_BASE_7",
+        "anaerobicTrainingEffectMessage": "NO_ANAEROBIC_BENEFIT_0", "splitSummaries":
+        [], "hasSplits": false, "isManualActivity": false, "moderateIntensityMinutes":
+        25, "vigorousIntensityMinutes": 28, "differenceBodyBattery": -8, "hasHeatMap":
+        false, "hrTimeInZone_1": 860.359, "hrTimeInZone_2": 2274.956, "hrTimeInZone_3":
+        199.003, "hrTimeInZone_4": 0.0, "hrTimeInZone_5": 0.0, "endTimeGMT": "2026-02-23
+        15:44:00", "qualifyingDive": false, "activityUUID": "6b598ab7-c272-4a9f-a354-2d4e4884aa19",
+        "favorite": false, "purposeful": false, "pr": false, "parent": false, "decoDive":
+        false, "manualActivity": false, "autoCalcCalories": false, "elevationCorrected":
+        false, "atpActivity": false}, {"activityId": 20448330106, "activityName":
+        "Verdellino Mountain Biking", "startTimeLocal": "2025-09-20 17:20:11", "startTimeGMT":
+        "2025-09-20 15:20:11", "activityType": {"typeId": 5, "typeKey": "mountain_biking",
+        "parentTypeId": 2, "isHidden": false, "usesConnectedGps": true, "trimmable":
+        true, "restricted": false}, "eventType": {"typeId": 9, "typeKey": "uncategorized",
+        "sortOrder": 10}, "isFavorite": false, "isPR": false, "isAutoCalcCalories":
+        false, "isParent": false, "distance": 51068.7890625, "duration": 7977.2568359375,
+        "elapsedDuration": 8261.2470703125, "movingDuration": 7952.742004394531, "elevationGain":
+        165.0, "elevationLoss": 172.0, "averageSpeed": 6.401999950408936, "maxSpeed":
+        9.666999816894531, "startLatitude": 45.60828661546111, "startLongitude": 9.612260609865189,
+        "hasPolyline": true, "hasImages": false, "ownerId": 113739130, "ownerDisplayName":
+        "3c9af3f5-eec2-4047-b9d8-bc98d3bb88c3", "ownerFullName": "Paolo", "ownerProfileImageUrlSmall":
+        "https://s3.amazonaws.com/garmin-connect-prod/profile_images/54ac91f0-443c-4611-a585-eb18d69ae44e-prth.png",
+        "ownerProfileImageUrlMedium": "https://s3.amazonaws.com/garmin-connect-prod/profile_images/54ac91f0-443c-4611-a585-eb18d69ae44e-prfr.png",
+        "ownerProfileImageUrlLarge": "https://s3.amazonaws.com/garmin-connect-prod/profile_images/54ac91f0-443c-4611-a585-eb18d69ae44e-prof.png",
+        "calories": 1338.0, "bmrCalories": 194.0, "averageHR": 103.0, "maxHR": 149.0,
+        "userRoles": ["SCOPE_ATP_READ", "SCOPE_COMMUNITY_COURSE_ADMIN_READ", "SCOPE_GCX_KID_WRITE",
+        "SCOPE_CIQ_APPSTORE_SERVICES_CREATE", "SCOPE_DT_ACTIVE_INTELLIGENCE_READ",
+        "SCOPE_COMMUNITY_COURSE_WRITE", "SCOPE_GCX_KID_ADMIN_READ", "SCOPE_CONNECT_WEB_TEMPLATE_RENDER",
+        "SCOPE_ACTIVITY_DETECTION_READ", "SCOPE_OMT_SUBSCRIPTION_ADMIN_READ", "SCOPE_DI_OAUTH_2_MANAGED_STATUS_ADMIN_WRITE",
+        "SCOPE_CONNECT_READ", "SCOPE_GCX_PET_READ", "SCOPE_GOLF_API_READ", "SCOPE_GCX_PET_WRITE",
+        "SCOPE_DI_OAUTH_2_CREATE_DI_USER", "SCOPE_DIVE_API_WRITE", "SCOPE_DI_OAUTH_2_DEVICE_WRITE",
+        "SCOPE_DIVE_API_READ", "SCOPE_DI_OAUTH_2_CLIENT_READ", "SCOPE_CONNECT_WRITE",
+        "SCOPE_CONNECT_MCT_DAILY_LOG_READ", "SCOPE_CONNECT_API_CREATE_UPDATE_USER",
+        "SCOPE_MESSAGE_GENERATION_READ", "SCOPE_DI_OAUTH_2_CLIENT_REVOCATION_ADMIN",
+        "SCOPE_GCS_RACEINSIGHTS_ADMIN_READ", "SCOPE_GCX_PET_ADMIN_READ", "SCOPE_CONNECT_NON_SOCIAL_SHARED_READ",
+        "SCOPE_DI_OAUTH_2_PRERELEASE_PERMISSIONS_ADMIN_WRITE", "SCOPE_DI_OAUTH_2_TOKEN_ADMIN",
+        "SCOPE_ATP_WRITE", "SCOPE_GCX_KID_READ", "ROLE_CONNECTUSER", "ROLE_FITNESS_USER",
+        "ROLE_WELLNESS_USER", "ROLE_OUTDOOR_USER", "ROLE_GARMIN_USER", "ROLE_GCM_USER",
+        "ROLE_GCW_USER"], "privacy": {"typeId": 3, "typeKey": "subscribers"}, "userPro":
+        false, "hasVideo": false, "isPurposeful": false, "timeZoneId": 124, "beginTimestamp":
+        1758381611000, "sportTypeId": 2, "aerobicTrainingEffect": 3.299999952316284,
+        "anaerobicTrainingEffect": 2.5999999046325684, "deviceId": 3444001964, "minTemperature":
+        24.0, "maxTemperature": 32.0, "minElevation": 124.5999984741211, "maxElevation":
+        182.0, "isElevationCorrected": false, "isDecoDive": false, "summarizedDiveInfo":
+        {"summarizedDiveGases": []}, "maxVerticalSpeed": 0.8000030517578125, "manufacturer":
+        "GARMIN", "locationName": "Verdellino", "lapCount": 11, "endLatitude": 45.60834143310785,
+        "endLongitude": 9.612833010032773, "isAtpActivity": false, "grit": 13.5234375,
+        "waterEstimated": 1703.0, "minRespirationRate": 18.309999465942383, "maxRespirationRate":
+        41.040000915527344, "avgRespirationRate": 31.1299991607666, "trainingEffectLabel":
+        "AEROBIC_BASE", "activityTrainingLoad": 133.15036010742188, "avgFlow": 3.370499610900879,
+        "minActivityLapDuration": 185.74899291992188, "aerobicTrainingEffectMessage":
+        "IMPROVING_AEROBIC_BASE_8", "anaerobicTrainingEffectMessage": "MAINTAINING_ANAEROBIC_BASE_1",
+        "splitSummaries": [], "hasSplits": false, "isManualActivity": false, "moderateIntensityMinutes":
+        31, "vigorousIntensityMinutes": 87, "hasHeatMap": false, "fastestSplit_40000":
+        6336.43896484375, "hrTimeInZone_1": 1086.011, "hrTimeInZone_2": 3132.377,
+        "hrTimeInZone_3": 3228.953, "hrTimeInZone_4": 493.993, "hrTimeInZone_5": 25.001,
+        "endTimeGMT": "2025-09-20 17:37:52", "qualifyingDive": false, "activityUUID":
+        "2de89495-b776-4abd-b2c4-d1a1f74b5388", "favorite": false, "purposeful": false,
+        "pr": false, "parent": false, "decoDive": false, "manualActivity": false,
+        "autoCalcCalories": false, "elevationCorrected": false, "atpActivity": false},
+        {"activityId": 20234653772, "activityName": "Valfurva Mountain Biking", "startTimeLocal":
+        "2025-08-31 10:39:35", "startTimeGMT": "2025-08-31 08:39:35", "activityType":
+        {"typeId": 5, "typeKey": "mountain_biking", "parentTypeId": 2, "isHidden":
+        false, "usesConnectedGps": true, "trimmable": true, "restricted": false},
+        "eventType": {"typeId": 9, "typeKey": "uncategorized", "sortOrder": 10}, "isFavorite":
+        false, "isPR": false, "isAutoCalcCalories": false, "isParent": false, "distance":
+        27587.30078125, "duration": 6790.6748046875, "elapsedDuration": 9871.6552734375,
+        "movingDuration": 6756.0, "elevationGain": 888.0, "elevationLoss": 884.0,
+        "averageSpeed": 4.063000202178955, "maxSpeed": 15.77799987792969, "startLatitude":
+        46.411470333114266, "startLongitude": 10.499148778617382, "hasPolyline": true,
+        "hasImages": false, "ownerId": 113739130, "ownerDisplayName": "3c9af3f5-eec2-4047-b9d8-bc98d3bb88c3",
+        "ownerFullName": "Paolo", "ownerProfileImageUrlSmall": "https://s3.amazonaws.com/garmin-connect-prod/profile_images/54ac91f0-443c-4611-a585-eb18d69ae44e-prth.png",
+        "ownerProfileImageUrlMedium": "https://s3.amazonaws.com/garmin-connect-prod/profile_images/54ac91f0-443c-4611-a585-eb18d69ae44e-prfr.png",
+        "ownerProfileImageUrlLarge": "https://s3.amazonaws.com/garmin-connect-prod/profile_images/54ac91f0-443c-4611-a585-eb18d69ae44e-prof.png",
+        "calories": 1316.0, "bmrCalories": 165.0, "averageHR": 108.0, "maxHR": 146.0,
+        "userRoles": ["SCOPE_ATP_READ", "SCOPE_COMMUNITY_COURSE_ADMIN_READ", "SCOPE_GCX_KID_WRITE",
+        "SCOPE_CIQ_APPSTORE_SERVICES_CREATE", "SCOPE_DT_ACTIVE_INTELLIGENCE_READ",
+        "SCOPE_COMMUNITY_COURSE_WRITE", "SCOPE_GCX_KID_ADMIN_READ", "SCOPE_CONNECT_WEB_TEMPLATE_RENDER",
+        "SCOPE_ACTIVITY_DETECTION_READ", "SCOPE_OMT_SUBSCRIPTION_ADMIN_READ", "SCOPE_DI_OAUTH_2_MANAGED_STATUS_ADMIN_WRITE",
+        "SCOPE_CONNECT_READ", "SCOPE_GCX_PET_READ", "SCOPE_GOLF_API_READ", "SCOPE_GCX_PET_WRITE",
+        "SCOPE_DI_OAUTH_2_CREATE_DI_USER", "SCOPE_DIVE_API_WRITE", "SCOPE_DI_OAUTH_2_DEVICE_WRITE",
+        "SCOPE_DIVE_API_READ", "SCOPE_DI_OAUTH_2_CLIENT_READ", "SCOPE_CONNECT_WRITE",
+        "SCOPE_CONNECT_MCT_DAILY_LOG_READ", "SCOPE_CONNECT_API_CREATE_UPDATE_USER",
+        "SCOPE_MESSAGE_GENERATION_READ", "SCOPE_DI_OAUTH_2_CLIENT_REVOCATION_ADMIN",
+        "SCOPE_GCS_RACEINSIGHTS_ADMIN_READ", "SCOPE_GCX_PET_ADMIN_READ", "SCOPE_CONNECT_NON_SOCIAL_SHARED_READ",
+        "SCOPE_DI_OAUTH_2_PRERELEASE_PERMISSIONS_ADMIN_WRITE", "SCOPE_DI_OAUTH_2_TOKEN_ADMIN",
+        "SCOPE_ATP_WRITE", "SCOPE_GCX_KID_READ", "ROLE_CONNECTUSER", "ROLE_FITNESS_USER",
+        "ROLE_WELLNESS_USER", "ROLE_OUTDOOR_USER", "ROLE_GARMIN_USER", "ROLE_GCM_USER",
+        "ROLE_GCW_USER"], "privacy": {"typeId": 3, "typeKey": "subscribers"}, "userPro":
+        false, "hasVideo": false, "isPurposeful": false, "timeZoneId": 124, "beginTimestamp":
+        1756629575000, "sportTypeId": 2, "aerobicTrainingEffect": 3.9000000953674316,
+        "anaerobicTrainingEffect": 2.5999999046325684, "deviceId": 3444001964, "minTemperature":
+        22.0, "maxTemperature": 32.0, "minElevation": 1739.5999755859375, "maxElevation":
+        2623.60009765625, "isElevationCorrected": false, "isDecoDive": false, "summarizedDiveInfo":
+        {"summarizedDiveGases": []}, "maxVerticalSpeed": 0.60009765625, "manufacturer":
+        "GARMIN", "locationName": "Valfurva", "lapCount": 6, "endLatitude": 46.41136488877237,
+        "endLongitude": 10.499375006183982, "isAtpActivity": false, "grit": 89.8828125,
+        "waterEstimated": 1534.0, "minRespirationRate": 13.210000038146973, "maxRespirationRate":
+        44.04999923706055, "avgRespirationRate": 29.389999389648438, "trainingEffectLabel":
+        "TEMPO", "activityTrainingLoad": 217.50396728515625, "avgFlow": 2.4218361377716064,
+        "minActivityLapDuration": 354.62200927734375, "aerobicTrainingEffectMessage":
+        "IMPROVING_AEROBIC_FITNESS_2", "anaerobicTrainingEffectMessage": "MAINTAINING_ANAEROBIC_BASE_1",
+        "splitSummaries": [], "hasSplits": false, "isManualActivity": false, "moderateIntensityMinutes":
+        11, "vigorousIntensityMinutes": 81, "differenceBodyBattery": -22, "hasHeatMap":
+        false, "hrTimeInZone_1": 760.125, "hrTimeInZone_2": 842.992, "hrTimeInZone_3":
+        1664.998, "hrTimeInZone_4": 2084.979, "hrTimeInZone_5": 593.997, "endTimeGMT":
+        "2025-08-31 11:24:06", "qualifyingDive": false, "activityUUID": "1c5c411b-f487-43eb-b81b-cabf1fbf127b",
+        "favorite": false, "purposeful": false, "pr": false, "parent": false, "decoDive":
+        false, "manualActivity": false, "autoCalcCalories": false, "elevationCorrected":
+        false, "atpActivity": false}]'
+    headers:
+      Cache-Control:
+      - no-cache, no-store, private
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json;charset=UTF-8
+      Date:
+      - Sat, 05 Dec 2026 21:38:18 GMT
+      Nel:
+      - '{"report_to":"cf-nel","success_fraction":0.01,"max_age":604800}'
+      Server:
+      - cloudflare
+      Transfer-Encoding:
+      - chunked
+      content-length:
+      - '108935'
+      pragma:
+      - no-cache
+    status:
+      code: 200
+      message: OK
+version: 1

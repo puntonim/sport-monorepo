@@ -22,9 +22,10 @@ from ..conf.settings_module import ROOT_DIR
 
 console = ConsoleAdapter()
 
+COL_BG = "white"
 COL_RED = "red"
 COL_PLUM = "#580F41"
-
+COL_SKIN = "#feefe7"
 COL_DARK_RED = "#9A2D2D"
 COL_DARK_GRAY = "#3B3B3B"
 COLS_SECONDARY = (
@@ -61,15 +62,16 @@ class BasePlot:
         activity_txt_to_print="run",
         # strava_activity_id,
     ):
-        activity_url_text = f"Garmin {activity_txt_to_print} activity:"
         if isinstance(original_activity_id_arg, tuple):
             # self.garmin_activity_id is a tuple like ("LATEST", 0) or ("LATEST", -3).
             activity_url_text = "LATEST"
             if original_activity_id_arg[1] != 0:
                 activity_url_text += str(original_activity_id_arg[1])
             activity_url_text += f" {activity_txt_to_print} found in Garmin:"
+        else:
+            activity_url_text = original_activity_id_arg
         console.print(
-            f":link: {activity_url_text} https://connect.garmin.com/app/activity/{garmin_activity_id}"
+            f":link: Activity {activity_url_text}: https://connect.garmin.com/app/activity/{garmin_activity_id}"
         )
 
     @staticmethod
@@ -721,6 +723,10 @@ class MixinHrPlot(BasePlot):
             raise Exception(
                 f"text_position unknown: {text_position}\nValid values: TOP_CENTER | BOTTOM_LEFT"
             )
+
+        # Remove all None values as they are not important in this plot,
+        #  and they lead to an error.
+        hr_stream = [x for x in hr_stream if x is not None]
 
         ## Data.
         # X data.

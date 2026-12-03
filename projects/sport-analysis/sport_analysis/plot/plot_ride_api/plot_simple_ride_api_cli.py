@@ -42,6 +42,7 @@ console = ConsoleAdapter()
     # id (int) of Garmin activity to analyze or "LATEST" or "LATEST-3".
     "garmin-activity-id",
     nargs=1,
+    # TODO use the new ACTIVITY_ID_PARAM_TYPE as in print_typed_splits_api_cli.py and print_activity_urls_api_cli.py.
     type=ACTIVITY_ID_TYPE,
     # help="Garmin activity id or LATEST or LATEST-3",
     required=False,  # `click.argument` is required by default (unlike `click.option`).

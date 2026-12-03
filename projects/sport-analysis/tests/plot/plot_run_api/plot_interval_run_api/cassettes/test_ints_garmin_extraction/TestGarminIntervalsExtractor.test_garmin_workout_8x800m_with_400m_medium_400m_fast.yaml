@@ -1,0 +1,1574 @@
+interactions:
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+    method: GET
+    uri: https://connectapi.garmin.com/userprofile-service/socialProfile
+  response:
+    body:
+      string: '{"id": 408106091, "profileId": 113739130, "garminGUID": "036d4457-1523-4d57-a237-43de978cd7cc",
+        "displayName": "3c9af3f5-eec2-4047-b9d8-bc98d3bb88c3", "fullName": "Paolo",
+        "userName": "puntonim@gmail.com", "profileImageType": "UPLOADED_PHOTO", "profileImageUrlLarge":
+        "https://s3.amazonaws.com/garmin-connect-prod/profile_images/54ac91f0-443c-4611-a585-eb18d69ae44e-prof.png",
+        "profileImageUrlMedium": "https://s3.amazonaws.com/garmin-connect-prod/profile_images/54ac91f0-443c-4611-a585-eb18d69ae44e-prfr.png",
+        "profileImageUrlSmall": "https://s3.amazonaws.com/garmin-connect-prod/profile_images/54ac91f0-443c-4611-a585-eb18d69ae44e-prth.png",
+        "hasPremiumSocialIcon": false, "location": "Verdellino, Italy", "facebookUrl":
+        null, "twitterUrl": null, "personalWebsite": null, "motivation": 2, "bio":
+        null, "primaryActivity": "other", "favoriteActivityTypes": ["running", "cycling",
+        "weight_training", "snow_sports"], "runningTrainingSpeed": 0.0, "cyclingTrainingSpeed":
+        0.0, "favoriteCyclingActivityTypes": ["road", "mountain"], "cyclingClassification":
+        null, "cyclingMaxAvgPower": 0.0, "swimmingTrainingSpeed": 0.0, "profileVisibility":
+        "following", "activityStartVisibility": "public", "activityMapVisibility":
+        "public", "courseVisibility": "public", "activityHeartRateVisibility": "public",
+        "activityPowerVisibility": "public", "badgeVisibility": "private", "showAge":
+        false, "showWeight": false, "showHeight": false, "showWeightClass": false,
+        "showAgeRange": false, "showGender": false, "showActivityClass": false, "showVO2Max":
+        false, "showPersonalRecords": true, "showLast12Months": true, "showLifetimeTotals":
+        true, "showUpcomingEvents": true, "showRecentFavorites": true, "showRecentDevice":
+        true, "showRecentGear": false, "showBadges": true, "otherActivity": null,
+        "otherPrimaryActivity": null, "otherMotivation": null, "userRoles": ["SCOPE_ATP_READ",
+        "SCOPE_ATP_WRITE", "SCOPE_CIQ_APPSTORE_SERVICES_CREATE", "SCOPE_CIQ_APPSTORE_SERVICES_DELETE",
+        "SCOPE_CIQ_APPSTORE_SERVICES_READ", "SCOPE_CIQ_APPSTORE_SERVICES_UPDATE",
+        "SCOPE_COMMUNITY_COURSE_READ", "SCOPE_COMMUNITY_COURSE_WRITE", "SCOPE_CONNECT_MCT_DAILY_LOG_READ",
+        "SCOPE_CONNECT_READ", "SCOPE_CONNECT_WRITE", "SCOPE_DIVE_API_READ", "SCOPE_DI_API_READ",
+        "SCOPE_DI_COACHING_READ", "SCOPE_DI_COACHING_WRITE", "SCOPE_DI_OAUTH_2_AUTHORIZATION_CODE_CREATE",
+        "SCOPE_DI_TOUM_NATIVE_REPORTED_DETAIL_WRITE", "SCOPE_DT_CLIENT_ANALYTICS_WRITE",
+        "SCOPE_GARMINPAY_READ", "SCOPE_GARMINPAY_WRITE", "SCOPE_GCOFFER_READ", "SCOPE_GCOFFER_WRITE",
+        "SCOPE_GCS_RACEINSIGHTS_READ", "SCOPE_GCS_RACEINSIGHTS_WRITE", "SCOPE_GCX_KID_READ",
+        "SCOPE_GCX_KID_WRITE", "SCOPE_GCX_PET_READ", "SCOPE_GCX_PET_WRITE", "SCOPE_GHS_SAMD",
+        "SCOPE_GHS_UPLOAD", "SCOPE_GOLF_API_READ", "SCOPE_GOLF_API_WRITE", "SCOPE_INSIGHTS_READ",
+        "SCOPE_INSIGHTS_WRITE", "SCOPE_OMT_CAMPAIGN_READ", "SCOPE_OMT_DISCOUNTS_CREATE",
+        "SCOPE_OMT_DISCOUNTS_READ", "SCOPE_OMT_SUBSCRIPTION_READ", "SCOPE_PRODUCT_SEARCH_READ",
+        "ROLE_CONNECTUSER", "ROLE_FITNESS_USER", "ROLE_WELLNESS_USER", "ROLE_OUTDOOR_USER",
+        "ROLE_GARMIN_USER", "ROLE_GCW_USER"], "nameApproved": true, "userProfileFullName":
+        "Paolo", "makeGolfScorecardsPrivate": true, "allowGolfLiveScoring": false,
+        "allowGolfScoringByConnections": true, "userLevel": 4, "userPoint": 165, "levelUpdateDate":
+        "2026-01-20T07:26:11.0", "levelIsViewed": false, "levelPointThreshold": 300,
+        "userPointOffset": 0, "userPro": false}'
+    headers:
+      Cache-Control:
+      - no-cache, no-store, private
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      Date:
+      - Fri, 13 Nov 2026 10:25:50 GMT
+      Nel:
+      - '{"report_to":"cf-nel","success_fraction":0.01,"max_age":604800}'
+      Server:
+      - cloudflare
+      Transfer-Encoding:
+      - chunked
+      content-length:
+      - '3195'
+      pragma:
+      - no-cache
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+    method: GET
+    uri: https://connectapi.garmin.com/userprofile-service/userprofile/user-settings
+  response:
+    body:
+      string: '{"id": 113739130, "userData": {"gender": "MALE", "weight": 83800.0,
+        "height": 180.0, "timeFormat": "time_twenty_four_hr", "birthDate": "1980-01-18",
+        "measurementSystem": "metric", "activityLevel": 7, "handedness": "RIGHT",
+        "powerFormat": {"formatId": 30, "formatKey": "watt", "minFraction": 0, "maxFraction":
+        0, "groupingUsed": true, "displayFormat": null}, "heartRateFormat": {"formatId":
+        21, "formatKey": "bpm", "minFraction": 0, "maxFraction": 0, "groupingUsed":
+        false, "displayFormat": null}, "firstDayOfWeek": {"dayId": 3, "dayName": "monday",
+        "sortOrder": 3, "isPossibleFirstDay": true}, "vo2MaxRunning": 59.0, "vo2MaxCycling":
+        null, "lactateThresholdSpeed": 0.39999888000000006, "lactateThresholdHeartRate":
+        154, "diveNumber": null, "intensityMinutesCalcMethod": "AUTO", "moderateIntensityMinutesHrZone":
+        3, "vigorousIntensityMinutesHrZone": 4, "hydrationMeasurementUnit": "cup",
+        "hydrationContainers": [], "hydrationAutoGoalEnabled": true, "firstbeatMaxStressScore":
+        null, "firstbeatCyclingLtTimestamp": null, "firstbeatRunningLtTimestamp":
+        1161110108, "thresholdHeartRateAutoDetected": true, "ftpAutoDetected": true,
+        "trainingStatusPausedDate": null, "weatherLocation": {"useFixedLocation":
+        null, "latitude": null, "longitude": null, "locationName": null, "isoCountryCode":
+        null, "postalCode": null}, "golfDistanceUnit": "statute_us", "golfElevationUnit":
+        null, "golfSpeedUnit": null, "externalBottomTime": null, "availableTrainingDays":
+        ["SATURDAY", "FRIDAY", "MONDAY", "THURSDAY", "WEDNESDAY", "TUESDAY", "SUNDAY"],
+        "preferredLongTrainingDays": ["SATURDAY", "SUNDAY"], "virtualCaddieDataSource":
+        null, "numberDivesAutomatically": null, "firstbeatRowingLtTimestamp": null,
+        "lactateThresholdRowingPace": null, "lactateThresholdHeartRateRowing": null,
+        "lactateThresholdHeartRateCycling": null, "wtrPrimaryActivityType": null},
+        "userSleep": {"sleepTime": 0, "defaultSleepTime": false, "wakeTime": 28800,
+        "defaultWakeTime": false}, "connectDate": null, "sourceType": null, "userSleepWindows":
+        [{"sleepWindowFrequency": "SUNDAY", "startSleepTimeSecondsFromMidnight": 0,
+        "endSleepTimeSecondsFromMidnight": 28800}, {"sleepWindowFrequency": "MONDAY",
+        "startSleepTimeSecondsFromMidnight": 0, "endSleepTimeSecondsFromMidnight":
+        28800}, {"sleepWindowFrequency": "TUESDAY", "startSleepTimeSecondsFromMidnight":
+        0, "endSleepTimeSecondsFromMidnight": 28800}, {"sleepWindowFrequency": "WEDNESDAY",
+        "startSleepTimeSecondsFromMidnight": 0, "endSleepTimeSecondsFromMidnight":
+        28800}, {"sleepWindowFrequency": "THURSDAY", "startSleepTimeSecondsFromMidnight":
+        0, "endSleepTimeSecondsFromMidnight": 28800}, {"sleepWindowFrequency": "FRIDAY",
+        "startSleepTimeSecondsFromMidnight": 0, "endSleepTimeSecondsFromMidnight":
+        28800}, {"sleepWindowFrequency": "SATURDAY", "startSleepTimeSecondsFromMidnight":
+        0, "endSleepTimeSecondsFromMidnight": 28800}, {"sleepWindowFrequency": "DAILY",
+        "startSleepTimeSecondsFromMidnight": 0, "endSleepTimeSecondsFromMidnight":
+        28800}]}'
+    headers:
+      Cache-Control:
+      - no-cache, no-store, private
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      Date:
+      - Fri, 13 Nov 2026 10:25:50 GMT
+      Nel:
+      - '{"report_to":"cf-nel","success_fraction":0.01,"max_age":604800}'
+      Server:
+      - cloudflare
+      Transfer-Encoding:
+      - chunked
+      content-length:
+      - '2756'
+      pragma:
+      - no-cache
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+    method: GET
+    uri: https://connectapi.garmin.com/activity-service/activity/24885760642/typedsplits
+  response:
+    body:
+      string: '{"activityId": 24885760642, "activityUUID": {"uuid": "5e7d867d-ec0b-4598-a263-2c877ec7a3ee"},
+        "splits": [{"startTimeLocal": "2026-10-28T19:12:24.0", "startTimeGMT": "2026-10-28T18:12:24.0",
+        "startLatitude": 45.711898505687714, "startLongitude": 9.71485954709351, "distance":
+        1907.39, "duration": 704.902, "movingDuration": 704.0, "elapsedDuration":
+        717.001, "elevationGain": 0.0, "elevationLoss": 0.0, "averageSpeed": 2.7060000896453853,
+        "averageMovingSpeed": 2.7093608162619844, "maxSpeed": 2.874000072479248, "calories":
+        148.0, "bmrCalories": 17.0, "averageHR": 112.0, "maxHR": 121.0, "averageRunCadence":
+        164.703125, "maxRunCadence": 228.0, "averagePower": 305.0, "maxPower": 344.0,
+        "normalizedPower": 307.0, "groundContactTime": 278.0, "strideLength": 96.00999755859375,
+        "verticalOscillation": 8.4, "verticalRatio": 8.800000190734863, "totalExerciseReps":
+        0, "endLatitude": 45.71294498629868, "endLongitude": 9.714426957070827, "avgVerticalSpeed":
+        0.0, "avgElapsedDurationVerticalSpeed": -0.0014204545454545455, "type": "RWD_RUN",
+        "messageIndex": 0, "endTimeGMT": "2026-10-28T18:24:09.0", "startElevation":
+        279.0, "avgStepLength": 0.9600999755859375}, {"startTimeLocal": "2026-10-28T19:12:24.0",
+        "startTimeGMT": "2026-10-28T18:12:24.0", "startLatitude": 45.711898505687714,
+        "startLongitude": 9.71485954709351, "distance": 2890.0, "duration": 1392.539,
+        "movingDuration": 1151.0, "elapsedDuration": 2709.943, "elevationGain": 2.0,
+        "elevationLoss": 0.0, "averageSpeed": 2.075000047683716, "averageMovingSpeed":
+        2.5108601216333617, "maxSpeed": 3.115999937057495, "calories": 239.0, "bmrCalories":
+        34.0, "averageHR": 105.0, "maxHR": 121.0, "averageRunCadence": 123.265625,
+        "maxRunCadence": 228.0, "averagePower": 227.0, "maxPower": 395.0, "normalizedPower":
+        285.0, "groundContactTime": 277.1000061035156, "strideLength": 97.32000122070313,
+        "verticalOscillation": 8.3, "verticalRatio": 8.739999771118164, "totalExerciseReps":
+        0, "endLatitude": 45.71282462216914, "endLongitude": 9.714431064203382, "avgVerticalSpeed":
+        0.0020000000949949026, "avgElapsedDurationVerticalSpeed": 0.00036941263391207984,
+        "type": "INTERVAL_WARMUP", "messageIndex": 1, "lapIndexes": [1, 2], "endTimeGMT":
+        "2026-10-28T18:57:32.0", "startElevation": 279.0, "avgStepLength": 0.9732000122070313},
+        {"startTimeLocal": "2026-10-28T19:24:50.0", "startTimeGMT": "2026-10-28T18:24:50.0",
+        "duration": 0.0, "elapsedDuration": 41.0, "totalExerciseReps": 0, "endLatitude":
+        45.71273543871939, "endLongitude": 9.714434165507555, "type": "RWD_WALK",
+        "messageIndex": 2, "endTimeGMT": "2026-10-28T18:24:50.0"}, {"startTimeLocal":
+        "2026-10-28T19:30:43.0", "startTimeGMT": "2026-10-28T18:30:43.0", "startLatitude":
+        45.712613398209214, "startLongitude": 9.714438440278172, "distance": 4.8,
+        "duration": 9.0, "movingDuration": 0.0, "elapsedDuration": 350.0, "elevationGain":
+        0.0, "elevationLoss": 0.0, "averageSpeed": 0.5329999923706055, "maxSpeed":
+        0.0, "calories": 0.0, "bmrCalories": 0.0, "averageHR": 82.0, "maxHR": 91.0,
+        "averageRunCadence": 19.21875, "maxRunCadence": 173.0, "averagePower": 0.0,
+        "maxPower": 0.0, "normalizedPower": 59.0, "strideLength": 166.50407165692752,
+        "totalExerciseReps": 0, "endLatitude": 45.71257031522691, "endLongitude":
+        9.714439949020743, "avgVerticalSpeed": 0.0, "avgElapsedDurationVerticalSpeed":
+        0.005486314730751247, "type": "RWD_STAND", "messageIndex": 3, "endTimeGMT":
+        "2026-10-28T18:30:51.0", "startElevation": 276.8}, {"startTimeLocal": "2026-10-28T19:30:52.0",
+        "startTimeGMT": "2026-10-28T18:30:52.0", "startLatitude": 45.71253946982324,
+        "startLongitude": 9.714441038668156, "distance": 45.42, "duration": 23.0,
+        "movingDuration": 19.0, "elapsedDuration": 23.0, "elevationGain": 2.0, "elevationLoss":
+        0.0, "averageSpeed": 1.975000023841858, "averageMovingSpeed": 2.3905262194181742,
+        "maxSpeed": 3.1070001125335693, "calories": 3.0, "bmrCalories": 1.0, "averageHR":
+        100.0, "maxHR": 106.0, "averageRunCadence": 126.59375, "maxRunCadence": 173.0,
+        "averagePower": 243.0, "maxPower": 367.0, "normalizedPower": 165.0, "groundContactTime":
+        264.6000061035156, "strideLength": 101.85000000000001, "verticalOscillation":
+        8.51999969482422, "verticalRatio": 8.390000343322754, "totalExerciseReps":
+        0, "endLatitude": 45.71221332997084, "endLongitude": 9.714452605694532, "avgVerticalSpeed":
+        0.09799999743700029, "avgElapsedDurationVerticalSpeed": 0.0, "type": "RWD_RUN",
+        "messageIndex": 4, "endTimeGMT": "2026-10-28T18:31:14.0", "startElevation":
+        279.0, "avgStepLength": 1.0185000000000002}, {"startTimeLocal": "2026-10-28T19:31:15.0",
+        "startTimeGMT": "2026-10-28T18:31:15.0", "startLatitude": 45.71220436133444,
+        "startLongitude": 9.714453779160976, "distance": 2.79, "duration": 2.001,
+        "movingDuration": 1.0, "elapsedDuration": 2.001, "elevationGain": 0.0, "elevationLoss":
+        0.0, "averageSpeed": 1.3940000534057617, "averageMovingSpeed": 2.7899999618530273,
+        "maxSpeed": 2.183000087738037, "calories": 0.0, "bmrCalories": 0.0, "averageHR":
+        105.0, "maxHR": 105.0, "averageRunCadence": 77.0, "maxRunCadence": 154.0,
+        "averagePower": 132.0, "maxPower": 263.0, "normalizedPower": 198.0, "groundContactTime":
+        311.0, "strideLength": 85.0, "verticalOscillation": 8.44000015258789, "verticalRatio":
+        9.930000305175781, "totalExerciseReps": 0, "endLatitude": 45.712188351899385,
+        "endLongitude": 9.714455958455801, "avgVerticalSpeed": 0.0, "avgElapsedDurationVerticalSpeed":
+        0.0, "type": "RWD_STAND", "messageIndex": 5, "endTimeGMT": "2026-10-28T18:31:16.0",
+        "startElevation": 279.0, "avgStepLength": 0.85}, {"startTimeLocal": "2026-10-28T19:31:17.0",
+        "startTimeGMT": "2026-10-28T18:31:17.0", "startLatitude": 45.712154656648636,
+        "startLongitude": 9.71446375362575, "distance": 323.31, "duration": 123.671,
+        "movingDuration": 123.0, "elapsedDuration": 137.999, "elevationGain": 0.0,
+        "elevationLoss": 0.0, "averageSpeed": 2.614000082015991, "averageMovingSpeed":
+        2.6285365655170225, "maxSpeed": 2.799000024795532, "calories": 26.0, "bmrCalories":
+        3.0, "averageHR": 110.0, "maxHR": 115.0, "averageRunCadence": 165.6875, "maxRunCadence":
+        169.0, "averagePower": 318.0, "maxPower": 337.0, "normalizedPower": 309.0,
+        "groundContactTime": 278.8999938964844, "strideLength": 97.50999755859375,
+        "verticalOscillation": 8.65999984741211, "verticalRatio": 8.880000114440918,
+        "totalExerciseReps": 0, "endLatitude": 45.71275094524026, "endLongitude":
+        9.714433662593365, "avgVerticalSpeed": 0.0, "avgElapsedDurationVerticalSpeed":
+        0.0, "type": "RWD_RUN", "messageIndex": 6, "endTimeGMT": "2026-10-28T18:33:20.0",
+        "startElevation": 279.0, "avgStepLength": 0.9750999755859375}, {"startTimeLocal":
+        "2026-10-28T19:34:11.0", "startTimeGMT": "2026-10-28T18:34:11.0", "duration":
+        0.0, "elapsedDuration": 37.0, "totalExerciseReps": 0, "endLatitude": 45.71251641958952,
+        "endLongitude": 9.714441793039441, "type": "RWD_WALK", "messageIndex": 7,
+        "endTimeGMT": "2026-10-28T18:34:11.0"}, {"startTimeLocal": "2026-10-28T19:34:53.0",
+        "startTimeGMT": "2026-10-28T18:34:53.0", "duration": 0.0, "elapsedDuration":
+        42.001, "totalExerciseReps": 0, "endLatitude": 45.71254340931773, "endLongitude":
+        9.714440871030092, "type": "RWD_STAND", "messageIndex": 8, "endTimeGMT": "2026-10-28T18:34:53.0"},
+        {"startTimeLocal": "2026-10-28T19:35:10.0", "startTimeGMT": "2026-10-28T18:35:10.0",
+        "startLatitude": 45.71276661939919, "startLongitude": 9.714433159679174, "distance":
+        7.1, "duration": 5.871, "movingDuration": 4.0, "elapsedDuration": 21.999,
+        "elevationGain": 0.0, "elevationLoss": 0.0, "averageSpeed": 1.2089999914169312,
+        "averageMovingSpeed": 1.774999976158142, "maxSpeed": 2.313999891281128, "calories":
+        1.0, "bmrCalories": 0.0, "averageHR": 86.0, "maxHR": 89.0, "averageRunCadence":
+        80.0, "maxRunCadence": 120.0, "averagePower": 94.0, "maxPower": 165.0, "normalizedPower":
+        97.0, "strideLength": 81.02999877929688, "verticalOscillation": 6.040000152587891,
+        "verticalRatio": 7.53000020980835, "totalExerciseReps": 0, "endLatitude":
+        45.71281858719885, "endLongitude": 9.714431315660477, "avgVerticalSpeed":
+        0.0, "avgElapsedDurationVerticalSpeed": 0.0, "type": "RWD_WALK", "messageIndex":
+        9, "endTimeGMT": "2026-10-28T18:35:15.0", "startElevation": 279.0, "avgStepLength":
+        0.8102999877929687}, {"startTimeLocal": "2026-10-28T19:35:16.0", "startTimeGMT":
+        "2026-10-28T18:35:16.0", "startLatitude": 45.71280081756413, "startLongitude":
+        9.714431902393699, "distance": 396.12, "duration": 152.0, "movingDuration":
+        148.0, "elapsedDuration": 152.0, "elevationGain": 0.0, "elevationLoss": 0.0,
+        "averageSpeed": 2.6059999465942383, "averageMovingSpeed": 2.67648645349451,
+        "maxSpeed": 3.115999937057495, "calories": 33.0, "bmrCalories": 4.0, "averageHR":
+        108.0, "maxHR": 118.0, "averageRunCadence": 161.046875, "maxRunCadence": 174.0,
+        "averagePower": 327.0, "maxPower": 395.0, "normalizedPower": 330.0, "groundContactTime":
+        270.1000061035156, "strideLength": 104.85999755859376, "verticalOscillation":
+        8.730000305175782, "verticalRatio": 8.390000343322754, "totalExerciseReps":
+        0, "endLatitude": 45.7128681242466, "endLongitude": 9.71442955546081, "avgVerticalSpeed":
+        0.0, "avgElapsedDurationVerticalSpeed": 0.0, "type": "RWD_RUN", "messageIndex":
+        10, "endTimeGMT": "2026-10-28T18:37:47.0", "startElevation": 279.0, "avgStepLength":
+        1.0485999755859376}, {"startTimeLocal": "2026-10-28T19:37:48.0", "startTimeGMT":
+        "2026-10-28T18:37:48.0", "startLatitude": 45.7128681242466, "startLongitude":
+        9.71442955546081, "distance": 0.0, "duration": 1.0, "elapsedDuration": 1.0,
+        "elevationGain": 0.0, "elevationLoss": 0.0, "averageSpeed": 0.0, "maxSpeed":
+        0.0, "calories": 0.0, "bmrCalories": 0.0, "averageHR": 105.0, "maxHR": 105.0,
+        "averageRunCadence": 0.0, "maxRunCadence": 0.0, "averagePower": 0.0, "maxPower":
+        0.0, "normalizedPower": 245.0, "totalExerciseReps": 0, "endLatitude": 45.7128681242466,
+        "endLongitude": 9.71442955546081, "avgVerticalSpeed": 0.0, "type": "RWD_WALK",
+        "messageIndex": 11, "endTimeGMT": "2026-10-28T18:37:48.0", "startElevation":
+        279.0}, {"startTimeLocal": "2026-10-28T19:37:49.0", "startTimeGMT": "2026-10-28T18:37:49.0",
+        "startLatitude": 45.7128681242466, "startLongitude": 9.71442955546081, "distance":
+        5.05, "duration": 145.0, "movingDuration": 0.0, "elapsedDuration": 145.0,
+        "elevationGain": 0.0, "elevationLoss": 0.0, "averageSpeed": 0.03500000014901161,
+        "maxSpeed": 1.0820000171661377, "calories": 11.0, "bmrCalories": 4.0, "averageHR":
+        83.0, "maxHR": 105.0, "averageRunCadence": 0.0, "maxRunCadence": 0.0, "averagePower":
+        0.0, "maxPower": 0.0, "normalizedPower": 97.0, "totalExerciseReps": 0, "endLatitude":
+        45.71282286196947, "endLongitude": 9.714431148022413, "avgVerticalSpeed":
+        0.0, "avgElapsedDurationVerticalSpeed": 0.0, "type": "RWD_STAND", "messageIndex":
+        12, "endTimeGMT": "2026-10-28T18:40:13.0", "startElevation": 279.0}, {"startTimeLocal":
+        "2026-10-28T19:40:14.0", "startTimeGMT": "2026-10-28T18:40:14.0", "startLatitude":
+        45.71281732991338, "startLongitude": 9.714431399479508, "distance": 3.11,
+        "duration": 8.0, "movingDuration": 4.0, "elapsedDuration": 8.0, "elevationGain":
+        0.0, "elevationLoss": 0.0, "averageSpeed": 0.3889999985694885, "averageMovingSpeed":
+        0.7774999737739563, "maxSpeed": 1.4179999828338623, "calories": 1.0, "bmrCalories":
+        0.0, "averageHR": 87.0, "maxHR": 88.0, "averageRunCadence": 0.0, "maxRunCadence":
+        0.0, "averagePower": 0.0, "maxPower": 0.0, "normalizedPower": 0.0, "totalExerciseReps":
+        0, "endLatitude": 45.71280752308667, "endLongitude": 9.714431734755635, "avgVerticalSpeed":
+        0.0, "avgElapsedDurationVerticalSpeed": 0.0, "type": "RWD_WALK", "messageIndex":
+        13, "endTimeGMT": "2026-10-28T18:40:21.0", "startElevation": 279.0}, {"startTimeLocal":
+        "2026-10-28T19:40:22.0", "startTimeGMT": "2026-10-28T18:40:22.0", "startLatitude":
+        45.71280316449702, "startLongitude": 9.714431818574667, "distance": 12.82,
+        "duration": 10.0, "movingDuration": 0.0, "elapsedDuration": 10.0, "elevationGain":
+        0.0, "elevationLoss": 0.0, "averageSpeed": 1.281999945640564, "maxSpeed":
+        0.7559999823570251, "calories": 1.0, "bmrCalories": 0.0, "averageHR": 87.0,
+        "maxHR": 89.0, "averageRunCadence": 0.0, "maxRunCadence": 0.0, "averagePower":
+        0.0, "maxPower": 0.0, "normalizedPower": 0.0, "totalExerciseReps": 0, "endLatitude":
+        45.71273870766163, "endLongitude": 9.714434081688523, "avgVerticalSpeed":
+        0.0, "avgElapsedDurationVerticalSpeed": 0.0, "type": "RWD_STAND", "messageIndex":
+        14, "endTimeGMT": "2026-10-28T18:40:31.0", "startElevation": 279.0}, {"startTimeLocal":
+        "2026-10-28T19:40:32.0", "startTimeGMT": "2026-10-28T18:40:32.0", "startLatitude":
+        45.712721943855286, "startLongitude": 9.714434668421745, "distance": 53.51,
+        "duration": 35.0, "movingDuration": 31.0, "elapsedDuration": 35.0, "elevationGain":
+        0.0, "elevationLoss": 0.0, "averageSpeed": 1.5290000438690188, "averageMovingSpeed":
+        1.7261289781139744, "maxSpeed": 1.3339999914169312, "calories": 4.0, "bmrCalories":
+        1.0, "averageHR": 102.0, "maxHR": 106.0, "averageRunCadence": 2.84375, "maxRunCadence":
+        100.0, "averagePower": 3.0, "maxPower": 89.0, "normalizedPower": 5.0, "strideLength":
+        3225.7204639668366, "verticalOscillation": 5.570000076293946, "totalExerciseReps":
+        0, "endLatitude": 45.71254273876548, "endLongitude": 9.714440871030092, "avgVerticalSpeed":
+        0.0, "avgElapsedDurationVerticalSpeed": 0.0, "type": "RWD_WALK", "messageIndex":
+        15, "endTimeGMT": "2026-10-28T18:41:06.0", "startElevation": 279.0}, {"startTimeLocal":
+        "2026-10-28T19:41:07.0", "startTimeGMT": "2026-10-28T18:41:07.0", "startLatitude":
+        45.71255078539252, "startLongitude": 9.714440619572997, "distance": 0.89,
+        "duration": 1.0, "elapsedDuration": 1.0, "elevationGain": 0.0, "elevationLoss":
+        0.0, "averageSpeed": 0.8899999856948854, "maxSpeed": 0.8019999861717225, "calories":
+        0.0, "bmrCalories": 0.0, "averageHR": 101.0, "maxHR": 101.0, "averageRunCadence":
+        0.0, "maxRunCadence": 0.0, "averagePower": 0.0, "maxPower": 0.0, "normalizedPower":
+        9.0, "totalExerciseReps": 0, "endLatitude": 45.71255078539252, "endLongitude":
+        9.714440619572997, "avgVerticalSpeed": 0.0, "type": "RWD_STAND", "messageIndex":
+        16, "endTimeGMT": "2026-10-28T18:41:07.0", "startElevation": 279.0}, {"startTimeLocal":
+        "2026-10-28T19:41:08.0", "startTimeGMT": "2026-10-28T18:41:08.0", "startLatitude":
+        45.71256151422858, "startLongitude": 9.71444028429687, "distance": 32.18,
+        "duration": 38.0, "movingDuration": 34.0, "elapsedDuration": 38.0, "elevationGain":
+        0.0, "elevationLoss": 0.0, "averageSpeed": 0.8470000028610231, "averageMovingSpeed":
+        0.9464705972110524, "maxSpeed": 1.277999997138977, "calories": 3.0, "bmrCalories":
+        1.0, "averageHR": 94.0, "maxHR": 100.0, "averageRunCadence": 83.8125, "maxRunCadence":
+        111.0, "averagePower": 80.0, "maxPower": 111.0, "normalizedPower": 76.0, "strideLength":
+        69.72999877929688, "verticalOscillation": 5.7, "verticalRatio": 8.260000228881836,
+        "totalExerciseReps": 0, "endLatitude": 45.71282562799752, "endLongitude":
+        9.714431064203382, "avgVerticalSpeed": 0.0, "avgElapsedDurationVerticalSpeed":
+        0.0, "type": "RWD_WALK", "messageIndex": 17, "endTimeGMT": "2026-10-28T18:41:45.0",
+        "startElevation": 279.0, "avgStepLength": 0.6972999877929688}, {"startTimeLocal":
+        "2026-10-28T19:41:46.0", "startTimeGMT": "2026-10-28T18:41:46.0", "startLatitude":
+        45.71282562799752, "startLongitude": 9.714431064203382, "distance": 2.92,
+        "duration": 32.0, "movingDuration": 0.0, "elapsedDuration": 32.0, "elevationGain":
+        0.0, "elevationLoss": 0.0, "averageSpeed": 0.09099999815225601, "maxSpeed":
+        0.6340000033378601, "calories": 2.0, "bmrCalories": 1.0, "averageHR": 81.0,
+        "maxHR": 85.0, "averageRunCadence": 0.0, "maxRunCadence": 0.0, "averagePower":
+        0.0, "maxPower": 0.0, "normalizedPower": 47.0, "totalExerciseReps": 0, "endLatitude":
+        45.71279939264059, "endLongitude": 9.71443198621273, "avgVerticalSpeed": 0.0,
+        "avgElapsedDurationVerticalSpeed": 0.0, "type": "RWD_STAND", "messageIndex":
+        18, "endTimeGMT": "2026-10-28T18:42:17.0", "startElevation": 279.0}, {"startTimeLocal":
+        "2026-10-28T19:42:18.0", "startTimeGMT": "2026-10-28T18:42:18.0", "startLatitude":
+        45.71279495023191, "startLongitude": 9.714432153850794, "distance": 85.76,
+        "duration": 71.0, "movingDuration": 68.0, "elapsedDuration": 71.0, "elevationGain":
+        0.0, "elevationLoss": 0.0, "averageSpeed": 1.2079999446868896, "averageMovingSpeed":
+        1.261176502003389, "maxSpeed": 1.3530000448226926, "calories": 5.0, "bmrCalories":
+        2.0, "averageHR": 95.0, "maxHR": 105.0, "averageRunCadence": 42.96875, "maxRunCadence":
+        153.0, "averagePower": 39.0, "maxPower": 119.0, "normalizedPower": 51.0, "groundContactTime":
+        341.0, "strideLength": 168.66499779929578, "verticalOscillation": 5.5, "totalExerciseReps":
+        0, "endLatitude": 45.7128195092082, "endLongitude": 9.714431315660477, "avgVerticalSpeed":
+        0.0, "avgElapsedDurationVerticalSpeed": 0.0, "type": "RWD_WALK", "messageIndex":
+        19, "endTimeGMT": "2026-10-28T18:43:28.0", "startElevation": 279.0}, {"startTimeLocal":
+        "2026-10-28T19:43:29.0", "startTimeGMT": "2026-10-28T18:43:29.0", "startLatitude":
+        45.71282931603491, "startLongitude": 9.71443098038435, "distance": 2.33, "duration":
+        10.0, "movingDuration": 6.0, "elapsedDuration": 10.0, "elevationGain": 0.0,
+        "elevationLoss": 0.0, "averageSpeed": 0.2329999953508377, "averageMovingSpeed":
+        0.3883333206176758, "maxSpeed": 1.0640000104904175, "calories": 1.0, "bmrCalories":
+        0.0, "averageHR": 82.0, "maxHR": 87.0, "averageRunCadence": 61.1875, "maxRunCadence":
+        153.0, "averagePower": 61.0, "maxPower": 164.0, "normalizedPower": 95.0, "groundContactTime":
+        340.5, "strideLength": 22.847803133379088, "verticalOscillation": 5.879999923706055,
+        "totalExerciseReps": 0, "endLatitude": 45.71282722055912, "endLongitude":
+        9.71443098038435, "avgVerticalSpeed": 0.0, "avgElapsedDurationVerticalSpeed":
+        0.0, "type": "RWD_RUN", "messageIndex": 20, "endTimeGMT": "2026-10-28T18:43:38.0",
+        "startElevation": 279.0}, {"startTimeLocal": "2026-10-28T19:43:39.0", "startTimeGMT":
+        "2026-10-28T18:43:39.0", "startLatitude": 45.71282722055912, "startLongitude":
+        9.71443098038435, "distance": 1.82, "duration": 15.712, "movingDuration":
+        0.0, "elapsedDuration": 24.0, "elevationGain": 0.0, "elevationLoss": 0.0,
+        "averageSpeed": 0.11599999666213989, "maxSpeed": 0.0, "calories": 1.0, "bmrCalories":
+        0.0, "averageHR": 80.0, "maxHR": 85.0, "averageRunCadence": 0.0, "maxRunCadence":
+        0.0, "averagePower": 0.0, "maxPower": 0.0, "normalizedPower": 63.0, "totalExerciseReps":
+        0, "endLatitude": 45.71282462216914, "endLongitude": 9.714431064203382, "avgVerticalSpeed":
+        0.0, "avgElapsedDurationVerticalSpeed": 0.0, "type": "RWD_STAND", "messageIndex":
+        21, "endTimeGMT": "2026-10-28T18:43:54.0", "startElevation": 279.0}, {"startTimeLocal":
+        "2026-10-28T19:44:00.0", "startTimeGMT": "2026-10-28T18:44:00.0", "duration":
+        0.0, "elapsedDuration": 6.001, "totalExerciseReps": 0, "endLatitude": 45.71282462216914,
+        "endLongitude": 9.714431064203382, "type": "RWD_WALK", "messageIndex": 22,
+        "endTimeGMT": "2026-10-28T18:44:00.0"}, {"startTimeLocal": "2026-10-28T19:44:00.0",
+        "startTimeGMT": "2026-10-28T18:44:00.0", "duration": 0.0, "elapsedDuration":
+        0.999, "totalExerciseReps": 0, "endLatitude": 45.71282462216914, "endLongitude":
+        9.714431064203382, "type": "RWD_STAND", "messageIndex": 23, "endTimeGMT":
+        "2026-10-28T18:44:00.0"}, {"startTimeLocal": "2026-10-28T19:44:00.0", "startTimeGMT":
+        "2026-10-28T18:44:00.0", "duration": 0.0, "elapsedDuration": 6.0, "totalExerciseReps":
+        0, "endLatitude": 45.71282462216914, "endLongitude": 9.714431064203382, "type":
+        "RWD_WALK", "messageIndex": 24, "endTimeGMT": "2026-10-28T18:44:00.0"}, {"startTimeLocal":
+        "2026-10-28T19:44:00.0", "startTimeGMT": "2026-10-28T18:44:00.0", "duration":
+        0.0, "elapsedDuration": 1.0, "totalExerciseReps": 0, "endLatitude": 45.71282462216914,
+        "endLongitude": 9.714431064203382, "type": "RWD_STAND", "messageIndex": 25,
+        "endTimeGMT": "2026-10-28T18:44:00.0"}, {"startTimeLocal": "2026-10-28T19:44:00.0",
+        "startTimeGMT": "2026-10-28T18:44:00.0", "duration": 0.0, "elapsedDuration":
+        34.0, "totalExerciseReps": 0, "endLatitude": 45.71282462216914, "endLongitude":
+        9.714431064203382, "type": "RWD_WALK", "messageIndex": 26, "endTimeGMT": "2026-10-28T18:44:00.0"},
+        {"startTimeLocal": "2026-10-28T19:57:27.0", "startTimeGMT": "2026-10-28T18:57:27.0",
+        "startLatitude": 45.712122302502394, "startLongitude": 9.714475655928254,
+        "distance": 9.24, "duration": 9.44, "movingDuration": 0.0, "elapsedDuration":
+        767.0, "elevationGain": 0.0, "elevationLoss": 0.0, "averageSpeed": 0.9789999723434448,
+        "maxSpeed": 0.0, "calories": 0.0, "bmrCalories": 0.0, "averageHR": 98.0, "maxHR":
+        103.0, "averageRunCadence": 0.0, "maxRunCadence": 0.0, "averagePower": 0.0,
+        "maxPower": 0.0, "normalizedPower": 3.0, "totalExerciseReps": 0, "endLatitude":
+        45.71210025809705, "endLongitude": 9.714487809687853, "avgVerticalSpeed":
+        0.0, "avgElapsedDurationVerticalSpeed": 0.00243605359317905, "type": "RWD_STAND",
+        "messageIndex": 27, "endTimeGMT": "2026-10-28T18:57:36.0", "startElevation":
+        277.0}, {"startTimeLocal": "2026-10-28T19:57:33.0", "startTimeGMT": "2026-10-28T18:57:33.0",
+        "startLatitude": 45.712122302502394, "startLongitude": 9.714475655928254,
+        "distance": 400.0, "duration": 91.678, "movingDuration": 87.0, "elapsedDuration":
+        91.678, "elevationGain": 2.0, "elevationLoss": 0.0, "averageSpeed": 4.36299991607666,
+        "averageMovingSpeed": 4.597701149425287, "maxSpeed": 5.552000045776367, "calories":
+        23.0, "bmrCalories": 2.0, "averageHR": 131.0, "maxHR": 145.0, "averageRunCadence":
+        168.78125, "maxRunCadence": 188.0, "averagePower": 490.0, "maxPower": 631.0,
+        "normalizedPower": 477.0, "groundContactTime": 213.6999969482422, "strideLength":
+        148.19000244140625, "verticalOscillation": 9.419999694824218, "verticalRatio":
+        6.360000133514404, "totalExerciseReps": 0, "endLatitude": 45.712179467082024,
+        "endLongitude": 9.714457131922245, "avgVerticalSpeed": 0.02199999988079071,
+        "avgElapsedDurationVerticalSpeed": 0.024175958319024724, "type": "INTERVAL_ACTIVE",
+        "messageIndex": 28, "lapIndexes": [3], "endTimeGMT": "2026-10-28T18:59:04.0",
+        "startElevation": 279.0, "avgStepLength": 1.4819000244140625}, {"startTimeLocal":
+        "2026-10-28T19:57:37.0", "startTimeGMT": "2026-10-28T18:57:37.0", "startLatitude":
+        45.712050972506404, "startLongitude": 9.714523097500205, "distance": 6.15,
+        "duration": 1.001, "elapsedDuration": 1.001, "elevationGain": 0.0, "elevationLoss":
+        0.0, "averageSpeed": 6.144000053405763, "maxSpeed": 2.062000036239624, "calories":
+        0.0, "bmrCalories": 0.0, "averageHR": 94.0, "maxHR": 94.0, "averageRunCadence":
+        0.0, "maxRunCadence": 0.0, "averagePower": 0.0, "maxPower": 0.0, "normalizedPower":
+        0.0, "totalExerciseReps": 0, "endLatitude": 45.712050972506404, "endLongitude":
+        9.714523097500205, "avgVerticalSpeed": 0.0, "type": "RWD_WALK", "messageIndex":
+        29, "endTimeGMT": "2026-10-28T18:57:37.0", "startElevation": 279.0}, {"startTimeLocal":
+        "2026-10-28T19:57:38.0", "startTimeGMT": "2026-10-28T18:57:38.0", "startLatitude":
+        45.71201643906534, "startLongitude": 9.714558469131589, "distance": 798.44,
+        "duration": 182.999, "movingDuration": 182.0, "elapsedDuration": 182.999,
+        "elevationGain": 2.0, "elevationLoss": 0.0, "averageSpeed": 4.36299991607666,
+        "averageMovingSpeed": 4.387032980447287, "maxSpeed": 5.552000045776367, "calories":
+        53.0, "bmrCalories": 4.0, "averageHR": 142.0, "maxHR": 156.0, "averageRunCadence":
+        177.328125, "maxRunCadence": 190.0, "averagePower": 508.0, "maxPower": 631.0,
+        "normalizedPower": 507.0, "groundContactTime": 208.1999969482422, "strideLength":
+        148.75, "verticalOscillation": 9.25, "verticalRatio": 6.239999771118164, "totalExerciseReps":
+        0, "endLatitude": 45.71221458725631, "endLongitude": 9.714452438056469, "avgVerticalSpeed":
+        0.010999999940395355, "avgElapsedDurationVerticalSpeed": 0.0, "type": "RWD_RUN",
+        "messageIndex": 30, "endTimeGMT": "2026-10-28T19:00:40.0", "startElevation":
+        279.0, "avgStepLength": 1.4875}, {"startTimeLocal": "2026-10-28T19:59:05.0",
+        "startTimeGMT": "2026-10-28T18:59:05.0", "startLatitude": 45.712128756567836,
+        "startLongitude": 9.714472386986017, "distance": 400.0, "duration": 83.952,
+        "movingDuration": 83.0, "elapsedDuration": 83.952, "elevationGain": 0.0, "elevationLoss":
+        0.0, "averageSpeed": 4.764999866485596, "averageMovingSpeed": 4.819277108433735,
+        "maxSpeed": 4.823999881744385, "calories": 26.0, "bmrCalories": 2.0, "averageHR":
+        151.0, "maxHR": 156.0, "averageRunCadence": 185.6875, "maxRunCadence": 190.0,
+        "averagePower": 533.0, "maxPower": 549.0, "normalizedPower": 526.0, "groundContactTime":
+        202.39999389648438, "strideLength": 151.59000244140626, "verticalOscillation":
+        9.200000000000001, "verticalRatio": 6.070000171661377, "totalExerciseReps":
+        0, "endLatitude": 45.71217670105398, "endLongitude": 9.714457467198372, "avgVerticalSpeed":
+        0.0, "avgElapsedDurationVerticalSpeed": 0.0, "type": "INTERVAL_ACTIVE", "messageIndex":
+        31, "lapIndexes": [4], "endTimeGMT": "2026-10-28T19:00:28.0", "startElevation":
+        279.0, "avgStepLength": 1.5159000244140626}, {"startTimeLocal": "2026-10-28T20:00:29.0",
+        "startTimeGMT": "2026-10-28T19:00:29.0", "startLatitude": 45.71218214929104,
+        "startLongitude": 9.714456796646118, "distance": 70.0, "duration": 127.106,
+        "movingDuration": 61.0, "elapsedDuration": 127.106, "elevationGain": 0.0,
+        "elevationLoss": 0.0, "averageSpeed": 0.5509999990463257, "averageMovingSpeed":
+        1.1475409836065573, "maxSpeed": 4.823999881744385, "calories": 24.0, "bmrCalories":
+        3.0, "averageHR": 119.0, "maxHR": 155.0, "averageRunCadence": 34.84375, "maxRunCadence":
+        187.0, "averagePower": 40.0, "maxPower": 548.0, "normalizedPower": 300.0,
+        "groundContactTime": 263.20001220703125, "strideLength": 119.48000488281251,
+        "verticalOscillation": 6.290000152587891, "verticalRatio": 6.889999866485596,
+        "totalExerciseReps": 0, "endLatitude": 45.712249372154474, "endLongitude":
+        9.714451096951962, "avgVerticalSpeed": 0.0, "avgElapsedDurationVerticalSpeed":
+        0.0, "type": "INTERVAL_RECOVERY", "messageIndex": 32, "lapIndexes": [5], "endTimeGMT":
+        "2026-10-28T19:02:35.0", "startElevation": 279.0, "avgStepLength": 1.1948000488281252},
+        {"startTimeLocal": "2026-10-28T20:00:41.0", "startTimeGMT": "2026-10-28T19:00:41.0",
+        "startLatitude": 45.712218694388866, "startLongitude": 9.714452186599374,
+        "distance": 13.69, "duration": 24.0, "movingDuration": 21.0, "elapsedDuration":
+        24.0, "elevationGain": 0.0, "elevationLoss": 0.0, "averageSpeed": 0.5699999928474426,
+        "averageMovingSpeed": 0.6519047419230143, "maxSpeed": 1.277999997138977, "calories":
+        7.0, "bmrCalories": 1.0, "averageHR": 140.0, "maxHR": 148.0, "averageRunCadence":
+        41.953125, "maxRunCadence": 102.0, "averagePower": 37.0, "maxPower": 101.0,
+        "normalizedPower": 294.0, "strideLength": 75.10000000000001, "verticalOscillation":
+        5.579999923706055, "verticalRatio": 7.670000076293945, "totalExerciseReps":
+        0, "endLatitude": 45.71226228028536, "endLongitude": 9.714450677856803, "avgVerticalSpeed":
+        0.0, "avgElapsedDurationVerticalSpeed": 0.0, "type": "RWD_WALK", "messageIndex":
+        33, "endTimeGMT": "2026-10-28T19:01:04.0", "startElevation": 279.0, "avgStepLength":
+        0.7510000000000001}, {"startTimeLocal": "2026-10-28T20:01:05.0", "startTimeGMT":
+        "2026-10-28T19:01:05.0", "startLatitude": 45.712271835654974, "startLongitude":
+        9.714450342580676, "distance": 3.6, "duration": 7.0, "movingDuration": 0.0,
+        "elapsedDuration": 7.0, "elevationGain": 0.0, "elevationLoss": 0.0, "averageSpeed":
+        0.5139999985694885, "maxSpeed": 0.0, "calories": 2.0, "bmrCalories": 0.0,
+        "averageHR": 128.0, "maxHR": 130.0, "averageRunCadence": 0.0, "maxRunCadence":
+        0.0, "averagePower": 0.0, "maxPower": 0.0, "normalizedPower": 33.0, "totalExerciseReps":
+        0, "endLatitude": 45.71228231303394, "endLongitude": 9.714449923485518, "avgVerticalSpeed":
+        0.0, "avgElapsedDurationVerticalSpeed": 0.0, "type": "RWD_STAND", "messageIndex":
+        34, "endTimeGMT": "2026-10-28T19:01:11.0", "startElevation": 279.0}, {"startTimeLocal":
+        "2026-10-28T20:01:12.0", "startTimeGMT": "2026-10-28T19:01:12.0", "startLatitude":
+        45.71227602660656, "startLongitude": 9.714450174942613, "distance": 5.99,
+        "duration": 12.0, "movingDuration": 6.0, "elapsedDuration": 12.0, "elevationGain":
+        0.0, "elevationLoss": 0.0, "averageSpeed": 0.4990000128746033, "averageMovingSpeed":
+        0.9983332951863607, "maxSpeed": 0.671999990940094, "calories": 3.0, "bmrCalories":
+        0.0, "averageHR": 117.0, "maxHR": 125.0, "averageRunCadence": 0.0, "maxRunCadence":
+        0.0, "averagePower": 0.0, "maxPower": 0.0, "normalizedPower": 15.0, "totalExerciseReps":
+        0, "endLatitude": 45.712244007736444, "endLongitude": 9.714451264590025, "avgVerticalSpeed":
+        0.0, "avgElapsedDurationVerticalSpeed": 0.0, "type": "RWD_WALK", "messageIndex":
+        35, "endTimeGMT": "2026-10-28T19:01:23.0", "startElevation": 279.0}, {"startTimeLocal":
+        "2026-10-28T20:01:24.0", "startTimeGMT": "2026-10-28T19:01:24.0", "startLatitude":
+        45.712243588641286, "startLongitude": 9.714451264590025, "distance": 0.05,
+        "duration": 1.0, "elapsedDuration": 1.0, "elevationGain": 0.0, "elevationLoss":
+        0.0, "averageSpeed": 0.05000000074505806, "maxSpeed": 0.0, "calories": 0.0,
+        "bmrCalories": 0.0, "averageHR": 114.0, "maxHR": 114.0, "averageRunCadence":
+        0.0, "maxRunCadence": 0.0, "averagePower": 0.0, "maxPower": 0.0, "normalizedPower":
+        0.0, "totalExerciseReps": 0, "endLatitude": 45.712243588641286, "endLongitude":
+        9.714451264590025, "avgVerticalSpeed": 0.0, "type": "RWD_STAND", "messageIndex":
+        36, "endTimeGMT": "2026-10-28T19:01:24.0", "startElevation": 279.0}, {"startTimeLocal":
+        "2026-10-28T20:01:25.0", "startTimeGMT": "2026-10-28T19:01:25.0", "startLatitude":
+        45.71225264109671, "startLongitude": 9.71445101313293, "distance": 7.83, "duration":
+        10.0, "movingDuration": 5.0, "elapsedDuration": 10.0, "elevationGain": 0.0,
+        "elevationLoss": 0.0, "averageSpeed": 0.7829999923706055, "averageMovingSpeed":
+        1.565999984741211, "maxSpeed": 1.0360000133514404, "calories": 2.0, "bmrCalories":
+        0.0, "averageHR": 111.0, "maxHR": 114.0, "averageRunCadence": 129.0, "maxRunCadence":
+        129.0, "averagePower": 67.0, "maxPower": 119.0, "normalizedPower": 14.0, "strideLength":
+        36.41860429630724, "verticalOscillation": 5.5, "totalExerciseReps": 0, "endLatitude":
+        45.71231399662793, "endLongitude": 9.714448833838105, "avgVerticalSpeed":
+        0.0, "avgElapsedDurationVerticalSpeed": 0.0, "type": "RWD_WALK", "messageIndex":
+        37, "endTimeGMT": "2026-10-28T19:01:34.0", "startElevation": 279.0}, {"startTimeLocal":
+        "2026-10-28T20:01:35.0", "startTimeGMT": "2026-10-28T19:01:35.0", "startLatitude":
+        45.71231768466532, "startLongitude": 9.714448750019073, "distance": 6.22,
+        "duration": 9.0, "movingDuration": 8.0, "elapsedDuration": 9.0, "elevationGain":
+        0.0, "elevationLoss": 0.0, "averageSpeed": 0.6909999847412109, "averageMovingSpeed":
+        0.7774999737739563, "maxSpeed": 0.8769999742507935, "calories": 1.0, "bmrCalories":
+        0.0, "averageHR": 109.0, "maxHR": 110.0, "averageRunCadence": 47.65625, "maxRunCadence":
+        143.0, "averagePower": 38.0, "maxPower": 120.0, "normalizedPower": 38.0, "groundContactTime":
+        368.0, "strideLength": 87.01201892289959, "verticalOscillation": 5.470000076293946,
+        "totalExerciseReps": 0, "endLatitude": 45.712285581976175, "endLongitude":
+        9.714449839666486, "avgVerticalSpeed": 0.0, "avgElapsedDurationVerticalSpeed":
+        0.0, "type": "RWD_RUN", "messageIndex": 38, "endTimeGMT": "2026-10-28T19:01:43.0",
+        "startElevation": 279.0}, {"startTimeLocal": "2026-10-28T20:01:44.0", "startTimeGMT":
+        "2026-10-28T19:01:44.0", "startLatitude": 45.712282480672, "startLongitude":
+        9.714449923485518, "distance": 3.34, "duration": 10.0, "movingDuration": 7.0,
+        "elapsedDuration": 10.0, "elevationGain": 0.0, "elevationLoss": 0.0, "averageSpeed":
+        0.33399999141693115, "averageMovingSpeed": 0.4771428448813303, "maxSpeed":
+        0.6529999971389769, "calories": 2.0, "bmrCalories": 0.0, "averageHR": 112.0,
+        "maxHR": 114.0, "averageRunCadence": 0.0, "maxRunCadence": 0.0, "averagePower":
+        0.0, "maxPower": 0.0, "normalizedPower": 37.0, "totalExerciseReps": 0, "endLatitude":
+        45.71229890920222, "endLongitude": 9.714449336752295, "avgVerticalSpeed":
+        0.0, "avgElapsedDurationVerticalSpeed": 0.0, "type": "RWD_WALK", "messageIndex":
+        39, "endTimeGMT": "2026-10-28T19:01:53.0", "startElevation": 279.0}, {"startTimeLocal":
+        "2026-10-28T20:01:54.0", "startTimeGMT": "2026-10-28T19:01:54.0", "startLatitude":
+        45.7123067881912, "startLongitude": 9.7144490852952, "distance": 2.4, "duration":
+        3.0, "movingDuration": 0.0, "elapsedDuration": 3.0, "elevationGain": 0.0,
+        "elevationLoss": 0.0, "averageSpeed": 0.800000011920929, "maxSpeed": 0.0,
+        "calories": 0.0, "bmrCalories": 0.0, "averageHR": 108.0, "maxHR": 110.0, "averageRunCadence":
+        0.0, "maxRunCadence": 0.0, "averagePower": 0.0, "maxPower": 0.0, "normalizedPower":
+        34.0, "totalExerciseReps": 0, "endLatitude": 45.712317349389195, "endLongitude":
+        9.714448750019073, "avgVerticalSpeed": 0.0, "avgElapsedDurationVerticalSpeed":
+        0.0, "type": "RWD_STAND", "messageIndex": 40, "endTimeGMT": "2026-10-28T19:01:56.0",
+        "startElevation": 279.0}, {"startTimeLocal": "2026-10-28T20:01:57.0", "startTimeGMT":
+        "2026-10-28T19:01:57.0", "startLatitude": 45.71231475099921, "startLongitude":
+        9.714448833838105, "distance": 2.77, "duration": 5.0, "movingDuration": 0.0,
+        "elapsedDuration": 5.0, "elevationGain": 0.0, "elevationLoss": 0.0, "averageSpeed":
+        0.5540000200271606, "maxSpeed": 0.0, "calories": 1.0, "bmrCalories": 0.0,
+        "averageHR": 106.0, "maxHR": 106.0, "averageRunCadence": 74.796875, "maxRunCadence":
+        187.0, "averagePower": 0.0, "maxPower": 0.0, "normalizedPower": 30.0, "strideLength":
+        44.440359000450435, "totalExerciseReps": 0, "endLatitude": 45.712292455136776,
+        "endLongitude": 9.71444958820939, "avgVerticalSpeed": 0.0, "avgElapsedDurationVerticalSpeed":
+        0.0, "type": "RWD_RUN", "messageIndex": 41, "endTimeGMT": "2026-10-28T19:02:01.0",
+        "startElevation": 279.0}, {"startTimeLocal": "2026-10-28T20:02:02.0", "startTimeGMT":
+        "2026-10-28T19:02:02.0", "startLatitude": 45.71229069493711, "startLongitude":
+        9.714449672028422, "distance": 6.15, "duration": 34.0, "movingDuration": 0.0,
+        "elapsedDuration": 34.0, "elevationGain": 0.0, "elevationLoss": 0.0, "averageSpeed":
+        0.1809999942779541, "maxSpeed": 0.0, "calories": 3.0, "bmrCalories": 1.0,
+        "averageHR": 101.0, "maxHR": 106.0, "averageRunCadence": 0.0, "maxRunCadence":
+        0.0, "averagePower": 0.0, "maxPower": 0.0, "normalizedPower": 9.0, "totalExerciseReps":
+        0, "endLatitude": 45.712249372154474, "endLongitude": 9.714451096951962, "avgVerticalSpeed":
+        0.0, "avgElapsedDurationVerticalSpeed": 0.0, "type": "RWD_STAND", "messageIndex":
+        42, "endTimeGMT": "2026-10-28T19:02:35.0", "startElevation": 279.0}, {"startTimeLocal":
+        "2026-10-28T20:02:36.0", "startTimeGMT": "2026-10-28T19:02:36.0", "startLatitude":
+        45.712202936410904, "startLongitude": 9.714454030618072, "distance": 400.0,
+        "duration": 92.507, "movingDuration": 89.0, "elapsedDuration": 92.507, "elevationGain":
+        0.0, "elevationLoss": 0.0, "averageSpeed": 4.323999881744385, "averageMovingSpeed":
+        4.49438202247191, "maxSpeed": 5.224999904632568, "calories": 24.0, "bmrCalories":
+        2.0, "averageHR": 135.0, "maxHR": 150.0, "averageRunCadence": 171.046875,
+        "maxRunCadence": 188.0, "averagePower": 485.0, "maxPower": 597.0, "normalizedPower":
+        472.0, "groundContactTime": 215.0, "strideLength": 147.0199951171875, "verticalOscillation":
+        9.419999694824218, "verticalRatio": 6.409999847412109, "totalExerciseReps":
+        0, "endLatitude": 45.71222120895982, "endLongitude": 9.714452102780342, "avgVerticalSpeed":
+        0.0, "avgElapsedDurationVerticalSpeed": 0.0, "type": "INTERVAL_ACTIVE", "messageIndex":
+        43, "lapIndexes": [6], "endTimeGMT": "2026-10-28T19:04:08.0", "startElevation":
+        279.0, "avgStepLength": 1.470199951171875}, {"startTimeLocal": "2026-10-28T20:02:36.0",
+        "startTimeGMT": "2026-10-28T19:02:36.0", "startLatitude": 45.712202936410904,
+        "startLongitude": 9.714454030618072, "distance": 16.64, "duration": 4.0, "movingDuration":
+        0.0, "elapsedDuration": 4.0, "elevationGain": 0.0, "elevationLoss": 0.0, "averageSpeed":
+        4.159999847412109, "maxSpeed": 1.8380000591278078, "calories": 0.0, "bmrCalories":
+        0.0, "averageHR": 106.0, "maxHR": 108.0, "averageRunCadence": 57.5, "maxRunCadence":
+        115.0, "averagePower": 0.0, "maxPower": 0.0, "normalizedPower": 0.0, "strideLength":
+        434.08694059952444, "totalExerciseReps": 0, "endLatitude": 45.71210310794413,
+        "endLongitude": 9.71448621712625, "avgVerticalSpeed": 0.0, "avgElapsedDurationVerticalSpeed":
+        0.0, "type": "RWD_WALK", "messageIndex": 44, "endTimeGMT": "2026-10-28T19:02:39.0",
+        "startElevation": 279.0}, {"startTimeLocal": "2026-10-28T20:02:40.0", "startTimeGMT":
+        "2026-10-28T19:02:40.0", "startLatitude": 45.7120599411428, "startLongitude":
+        9.71451597288251, "distance": 805.02, "duration": 187.0, "movingDuration":
+        186.0, "elapsedDuration": 187.0, "elevationGain": 0.0, "elevationLoss": 0.0,
+        "averageSpeed": 4.304999828338623, "averageMovingSpeed": 4.328064621135753,
+        "maxSpeed": 5.224999904632568, "calories": 54.0, "bmrCalories": 5.0, "averageHR":
+        145.0, "maxHR": 157.0, "averageRunCadence": 177.296875, "maxRunCadence": 192.0,
+        "averagePower": 498.0, "maxPower": 597.0, "normalizedPower": 508.0, "groundContactTime":
+        208.8000030517578, "strideLength": 148.04000244140624, "verticalOscillation":
+        9.130000305175782, "verticalRatio": 6.360000133514404, "totalExerciseReps":
+        0, "endLatitude": 45.71221299469471, "endLongitude": 9.714452689513564, "avgVerticalSpeed":
+        0.0, "avgElapsedDurationVerticalSpeed": 0.0, "type": "RWD_RUN", "messageIndex":
+        45, "endTimeGMT": "2026-10-28T19:05:46.0", "startElevation": 279.0, "avgStepLength":
+        1.4804000244140625}, {"startTimeLocal": "2026-10-28T20:04:09.0", "startTimeGMT":
+        "2026-10-28T19:04:09.0", "startLatitude": 45.71219933219254, "startLongitude":
+        9.71445444971323, "distance": 400.0, "duration": 80.259, "movingDuration":
+        79.0, "elapsedDuration": 80.259, "elevationGain": 0.0, "elevationLoss": 0.0,
+        "averageSpeed": 4.984000205993652, "averageMovingSpeed": 5.063291139240507,
+        "maxSpeed": 5.11299991607666, "calories": 25.0, "bmrCalories": 2.0, "averageHR":
+        154.0, "maxHR": 157.0, "averageRunCadence": 187.3125, "maxRunCadence": 192.0,
+        "averagePower": 548.0, "maxPower": 573.0, "normalizedPower": 538.0, "groundContactTime":
+        195.5, "strideLength": 157.2800048828125, "verticalOscillation": 9.200000000000001,
+        "verticalRatio": 5.849999904632568, "totalExerciseReps": 0, "endLatitude":
+        45.712237218394876, "endLongitude": 9.71445151604712, "avgVerticalSpeed":
+        0.0, "avgElapsedDurationVerticalSpeed": 0.0, "type": "INTERVAL_ACTIVE", "messageIndex":
+        46, "lapIndexes": [7], "endTimeGMT": "2026-10-28T19:05:28.0", "startElevation":
+        279.0, "avgStepLength": 1.572800048828125}, {"startTimeLocal": "2026-10-28T20:05:29.0",
+        "startTimeGMT": "2026-10-28T19:05:29.0", "startLatitude": 45.71222422644496,
+        "startLongitude": 9.714451935142279, "distance": 80.0, "duration": 128.874,
+        "movingDuration": 58.0, "elapsedDuration": 128.874, "elevationGain": 0.0,
+        "elevationLoss": 0.0, "averageSpeed": 0.6209999918937683, "averageMovingSpeed":
+        1.3793103448275863, "maxSpeed": 5.066999912261963, "calories": 24.0, "bmrCalories":
+        3.0, "averageHR": 120.0, "maxHR": 157.0, "averageRunCadence": 35.03125, "maxRunCadence":
+        187.0, "averagePower": 42.0, "maxPower": 554.0, "normalizedPower": 311.0,
+        "groundContactTime": 251.8000030517578, "strideLength": 93.90999755859376,
+        "verticalOscillation": 6.25999984741211, "verticalRatio": 9.289999961853027,
+        "totalExerciseReps": 0, "endLatitude": 45.712243588641286, "endLongitude":
+        9.714451264590025, "avgVerticalSpeed": 0.0, "avgElapsedDurationVerticalSpeed":
+        0.0, "type": "INTERVAL_RECOVERY", "messageIndex": 47, "lapIndexes": [8], "endTimeGMT":
+        "2026-10-28T19:07:36.0", "startElevation": 279.0, "avgStepLength": 0.9390999755859376},
+        {"startTimeLocal": "2026-10-28T20:05:47.0", "startTimeGMT": "2026-10-28T19:05:47.0",
+        "startLatitude": 45.71222665719688, "startLongitude": 9.714451851323247, "distance":
+        25.3, "duration": 32.0, "movingDuration": 29.0, "elapsedDuration": 32.0, "elevationGain":
+        0.0, "elevationLoss": 0.0, "averageSpeed": 0.7910000085830688, "averageMovingSpeed":
+        0.8724137667951912, "maxSpeed": 1.1100000143051147, "calories": 8.0, "bmrCalories":
+        1.0, "averageHR": 136.0, "maxHR": 146.0, "averageRunCadence": 33.65625, "maxRunCadence":
+        100.0, "averagePower": 29.0, "maxPower": 90.0, "normalizedPower": 217.0, "strideLength":
+        140.94707095855458, "verticalOscillation": 5.529999923706055, "totalExerciseReps":
+        0, "endLatitude": 45.7122927904129, "endLongitude": 9.71444958820939, "avgVerticalSpeed":
+        0.0, "avgElapsedDurationVerticalSpeed": 0.0, "type": "RWD_WALK", "messageIndex":
+        48, "endTimeGMT": "2026-10-28T19:06:18.0", "startElevation": 279.0}, {"startTimeLocal":
+        "2026-10-28T20:06:19.0", "startTimeGMT": "2026-10-28T19:06:19.0", "startLatitude":
+        45.712286001071334, "startLongitude": 9.714449839666486, "distance": 8.93,
+        "duration": 7.0, "movingDuration": 0.0, "elapsedDuration": 7.0, "elevationGain":
+        0.0, "elevationLoss": 0.0, "averageSpeed": 1.2760000228881836, "maxSpeed":
+        0.0, "calories": 2.0, "bmrCalories": 0.0, "averageHR": 124.0, "maxHR": 127.0,
+        "averageRunCadence": 0.0, "maxRunCadence": 0.0, "averagePower": 0.0, "maxPower":
+        0.0, "normalizedPower": 18.0, "totalExerciseReps": 0, "endLatitude": 45.71228499524295,
+        "endLongitude": 9.714449839666486, "avgVerticalSpeed": 0.0, "avgElapsedDurationVerticalSpeed":
+        0.0, "type": "RWD_STAND", "messageIndex": 49, "endTimeGMT": "2026-10-28T19:06:25.0",
+        "startElevation": 279.0}, {"startTimeLocal": "2026-10-28T20:06:26.0", "startTimeGMT":
+        "2026-10-28T19:06:26.0", "startLatitude": 45.712280217558146, "startLongitude":
+        9.71445000730455, "distance": 2.58, "duration": 5.0, "movingDuration": 2.0,
+        "elapsedDuration": 5.0, "elevationGain": 0.0, "elevationLoss": 0.0, "averageSpeed":
+        0.515999972820282, "averageMovingSpeed": 1.2899999618530273, "maxSpeed": 0.662000000476837,
+        "calories": 1.0, "bmrCalories": 0.0, "averageHR": 119.0, "maxHR": 120.0, "averageRunCadence":
+        0.0, "maxRunCadence": 0.0, "averagePower": 0.0, "maxPower": 0.0, "normalizedPower":
+        2.0, "totalExerciseReps": 0, "endLatitude": 45.712298741564155, "endLongitude":
+        9.714449420571327, "avgVerticalSpeed": 0.0, "avgElapsedDurationVerticalSpeed":
+        0.0, "type": "RWD_WALK", "messageIndex": 50, "endTimeGMT": "2026-10-28T19:06:30.0",
+        "startElevation": 279.0}, {"startTimeLocal": "2026-10-28T20:06:31.0", "startTimeGMT":
+        "2026-10-28T19:06:31.0", "startLatitude": 45.712298825383186, "startLongitude":
+        9.714449336752295, "distance": 3.08, "duration": 8.0, "movingDuration": 3.0,
+        "elapsedDuration": 8.0, "elevationGain": 0.0, "elevationLoss": 0.0, "averageSpeed":
+        0.38499999046325684, "averageMovingSpeed": 1.0266666412353516, "maxSpeed":
+        0.39199998974800115, "calories": 2.0, "bmrCalories": 0.0, "averageHR": 118.0,
+        "maxHR": 120.0, "averageRunCadence": 52.0, "maxRunCadence": 143.0, "averagePower":
+        11.0, "maxPower": 90.0, "normalizedPower": 8.0, "strideLength": 44.42307582268348,
+        "verticalOscillation": 5.020000076293946, "totalExerciseReps": 0, "endLatitude":
+        45.71229211986065, "endLongitude": 9.71444958820939, "avgVerticalSpeed": 0.0,
+        "avgElapsedDurationVerticalSpeed": 0.0, "type": "RWD_RUN", "messageIndex":
+        51, "endTimeGMT": "2026-10-28T19:06:38.0", "startElevation": 279.0}, {"startTimeLocal":
+        "2026-10-28T20:06:39.0", "startTimeGMT": "2026-10-28T19:06:39.0", "startLatitude":
+        45.71228524670005, "startLongitude": 9.714449839666486, "distance": 3.94,
+        "duration": 7.0, "movingDuration": 0.0, "elapsedDuration": 7.0, "elevationGain":
+        0.0, "elevationLoss": 0.0, "averageSpeed": 0.5630000233650208, "maxSpeed":
+        0.0, "calories": 1.0, "bmrCalories": 0.0, "averageHR": 114.0, "maxHR": 116.0,
+        "averageRunCadence": 0.0, "maxRunCadence": 0.0, "averagePower": 0.0, "maxPower":
+        0.0, "normalizedPower": 8.0, "totalExerciseReps": 0, "endLatitude": 45.71225800551474,
+        "endLongitude": 9.714450761675835, "avgVerticalSpeed": 0.0, "avgElapsedDurationVerticalSpeed":
+        0.0, "type": "RWD_STAND", "messageIndex": 52, "endTimeGMT": "2026-10-28T19:06:45.0",
+        "startElevation": 279.0}, {"startTimeLocal": "2026-10-28T20:06:46.0", "startTimeGMT":
+        "2026-10-28T19:06:46.0", "startLatitude": 45.71225414983928, "startLongitude":
+        9.714450929313898, "distance": 1.19, "duration": 5.001, "movingDuration":
+        2.0, "elapsedDuration": 5.001, "elevationGain": 0.0, "elevationLoss": 0.0,
+        "averageSpeed": 0.23800000548362732, "averageMovingSpeed": 0.5950000286102295,
+        "maxSpeed": 0.7839999794960023, "calories": 1.0, "bmrCalories": 0.0, "averageHR":
+        107.0, "maxHR": 108.0, "averageRunCadence": 0.0, "maxRunCadence": 0.0, "averagePower":
+        0.0, "maxPower": 0.0, "normalizedPower": 3.0, "totalExerciseReps": 0, "endLatitude":
+        45.71225565858185, "endLongitude": 9.714450845494866, "avgVerticalSpeed":
+        0.0, "avgElapsedDurationVerticalSpeed": 0.0, "type": "RWD_WALK", "messageIndex":
+        53, "endTimeGMT": "2026-10-28T19:06:50.0", "startElevation": 279.0}, {"startTimeLocal":
+        "2026-10-28T20:06:51.0", "startTimeGMT": "2026-10-28T19:06:51.0", "startLatitude":
+        45.712254820391536, "startLongitude": 9.714450929313898, "distance": 4.11,
+        "duration": 9.999, "movingDuration": 0.0, "elapsedDuration": 9.999, "elevationGain":
+        0.0, "elevationLoss": 0.0, "averageSpeed": 0.4110000133514405, "maxSpeed":
+        0.0, "calories": 1.0, "bmrCalories": 0.0, "averageHR": 106.0, "maxHR": 107.0,
+        "averageRunCadence": 0.0, "maxRunCadence": 0.0, "averagePower": 0.0, "maxPower":
+        0.0, "normalizedPower": 3.0, "totalExerciseReps": 0, "endLatitude": 45.71229077875614,
+        "endLongitude": 9.714449672028422, "avgVerticalSpeed": 0.0, "avgElapsedDurationVerticalSpeed":
+        0.0, "type": "RWD_STAND", "messageIndex": 54, "endTimeGMT": "2026-10-28T19:07:00.0",
+        "startElevation": 279.0}, {"startTimeLocal": "2026-10-28T20:07:01.0", "startTimeGMT":
+        "2026-10-28T19:07:01.0", "startLatitude": 45.71229949593544, "startLongitude":
+        9.714449336752295, "distance": 3.83, "duration": 9.0, "movingDuration": 4.0,
+        "elapsedDuration": 9.0, "elevationGain": 0.0, "elevationLoss": 0.0, "averageSpeed":
+        0.4259999990463257, "averageMovingSpeed": 0.9574999809265137, "maxSpeed":
+        0.7929999828338624, "calories": 1.0, "bmrCalories": 0.0, "averageHR": 104.0,
+        "maxHR": 107.0, "averageRunCadence": 55.546875, "maxRunCadence": 125.0, "averagePower":
+        22.0, "maxPower": 102.0, "normalizedPower": 11.0, "strideLength": 45.96718145657525,
+        "verticalOscillation": 5.329999923706055, "totalExerciseReps": 0, "endLatitude":
+        45.71229103021324, "endLongitude": 9.714449672028422, "avgVerticalSpeed":
+        0.0, "avgElapsedDurationVerticalSpeed": 0.0, "type": "RWD_WALK", "messageIndex":
+        55, "endTimeGMT": "2026-10-28T19:07:09.0", "startElevation": 279.0}, {"startTimeLocal":
+        "2026-10-28T20:07:10.0", "startTimeGMT": "2026-10-28T19:07:10.0", "startLatitude":
+        45.71228859946132, "startLongitude": 9.714449755847454, "distance": 7.79,
+        "duration": 28.0, "movingDuration": 0.0, "elapsedDuration": 28.0, "elevationGain":
+        0.0, "elevationLoss": 0.0, "averageSpeed": 0.27799999713897705, "maxSpeed":
+        0.0, "calories": 2.0, "bmrCalories": 1.0, "averageHR": 93.0, "maxHR": 97.0,
+        "averageRunCadence": 0.0, "maxRunCadence": 0.0, "averagePower": 0.0, "maxPower":
+        0.0, "normalizedPower": 9.0, "totalExerciseReps": 0, "endLatitude": 45.7122290879488,
+        "endLongitude": 9.714451767504215, "avgVerticalSpeed": 0.0, "avgElapsedDurationVerticalSpeed":
+        0.0, "type": "RWD_STAND", "messageIndex": 56, "endTimeGMT": "2026-10-28T19:07:37.0",
+        "startElevation": 279.0}, {"startTimeLocal": "2026-10-28T20:07:37.0", "startTimeGMT":
+        "2026-10-28T19:07:37.0", "startLatitude": 45.7122290879488, "startLongitude":
+        9.714451767504215, "distance": 400.0, "duration": 91.059, "movingDuration":
+        90.0, "elapsedDuration": 91.059, "elevationGain": 0.0, "elevationLoss": 0.0,
+        "averageSpeed": 4.39300012588501, "averageMovingSpeed": 4.444444444444445,
+        "maxSpeed": 4.982999801635742, "calories": 24.0, "bmrCalories": 2.0, "averageHR":
+        135.0, "maxHR": 148.0, "averageRunCadence": 170.890625, "maxRunCadence": 193.0,
+        "averagePower": 486.0, "maxPower": 579.0, "normalizedPower": 470.0, "groundContactTime":
+        213.60000610351562, "strideLength": 147.4300048828125, "verticalOscillation":
+        9.40999984741211, "verticalRatio": 6.380000114440918, "totalExerciseReps":
+        0, "endLatitude": 45.71222875267267, "endLongitude": 9.714451851323247, "avgVerticalSpeed":
+        0.0, "avgElapsedDurationVerticalSpeed": 0.0, "type": "INTERVAL_ACTIVE", "messageIndex":
+        57, "lapIndexes": [9], "endTimeGMT": "2026-10-28T19:09:08.0", "startElevation":
+        279.0, "avgStepLength": 1.474300048828125}, {"startTimeLocal": "2026-10-28T20:07:38.0",
+        "startTimeGMT": "2026-10-28T19:07:38.0", "startLatitude": 45.712196147069335,
+        "startLongitude": 9.714454868808389, "distance": 14.54, "duration": 3.0, "movingDuration":
+        2.0, "elapsedDuration": 3.0, "elevationGain": 0.0, "elevationLoss": 0.0, "averageSpeed":
+        4.8470001220703125, "averageMovingSpeed": 7.269999980926514, "maxSpeed": 2.1549999713897705,
+        "calories": 0.0, "bmrCalories": 0.0, "averageHR": 107.0, "maxHR": 111.0, "averageRunCadence":
+        0.0, "maxRunCadence": 0.0, "averagePower": 0.0, "maxPower": 0.0, "normalizedPower":
+        0.0, "totalExerciseReps": 0, "endLatitude": 45.71210176683962, "endLongitude":
+        9.714486971497536, "avgVerticalSpeed": 0.0, "avgElapsedDurationVerticalSpeed":
+        0.0, "type": "RWD_WALK", "messageIndex": 58, "endTimeGMT": "2026-10-28T19:07:40.0",
+        "startElevation": 279.0}, {"startTimeLocal": "2026-10-28T20:07:41.0", "startTimeGMT":
+        "2026-10-28T19:07:41.0", "startLatitude": 45.712060779333115, "startLongitude":
+        9.714515302330256, "distance": 810.04, "duration": 186.0, "movingDuration":
+        185.0, "elapsedDuration": 186.0, "elevationGain": 0.0, "elevationLoss": 0.0,
+        "averageSpeed": 4.355000019073486, "averageMovingSpeed": 4.37859447582348,
+        "maxSpeed": 5.11299991607666, "calories": 55.0, "bmrCalories": 5.0, "averageHR":
+        146.0, "maxHR": 159.0, "averageRunCadence": 179.46875, "maxRunCadence": 193.0,
+        "averagePower": 506.0, "maxPower": 579.0, "normalizedPower": 510.0, "groundContactTime":
+        207.89999389648438, "strideLength": 149.04000244140624, "verticalOscillation":
+        9.15999984741211, "verticalRatio": 6.309999942779541, "totalExerciseReps":
+        0, "endLatitude": 45.71223487146199, "endLongitude": 9.714451599866152, "avgVerticalSpeed":
+        0.0, "avgElapsedDurationVerticalSpeed": 0.0, "type": "RWD_RUN", "messageIndex":
+        59, "endTimeGMT": "2026-10-28T19:10:46.0", "startElevation": 279.0, "avgStepLength":
+        1.4904000244140625}, {"startTimeLocal": "2026-10-28T20:09:09.0", "startTimeGMT":
+        "2026-10-28T19:09:09.0", "startLatitude": 45.712201092392206, "startLongitude":
+        9.714454282075167, "distance": 400.0, "duration": 78.979, "movingDuration":
+        78.0, "elapsedDuration": 78.979, "elevationGain": 0.0, "elevationLoss": 0.0,
+        "averageSpeed": 5.065000057220459, "averageMovingSpeed": 5.128205128205129,
+        "maxSpeed": 5.104000091552734, "calories": 25.0, "bmrCalories": 2.0, "averageHR":
+        155.0, "maxHR": 159.0, "averageRunCadence": 186.71875, "maxRunCadence": 190.0,
+        "averagePower": 552.0, "maxPower": 574.0, "normalizedPower": 541.0, "groundContactTime":
+        195.5, "strideLength": 158.64000244140627, "verticalOscillation": 9.280000305175781,
+        "verticalRatio": 5.849999904632568, "totalExerciseReps": 0, "endLatitude":
+        45.71222229860723, "endLongitude": 9.71445201896131, "avgVerticalSpeed": 0.0,
+        "avgElapsedDurationVerticalSpeed": 0.0, "type": "INTERVAL_ACTIVE", "messageIndex":
+        60, "lapIndexes": [10], "endTimeGMT": "2026-10-28T19:10:27.0", "startElevation":
+        279.0, "avgStepLength": 1.5864000244140626}, {"startTimeLocal": "2026-10-28T20:10:28.0",
+        "startTimeGMT": "2026-10-28T19:10:28.0", "startLatitude": 45.712211821228266,
+        "startLongitude": 9.714452773332596, "distance": 90.0, "duration": 132.033,
+        "movingDuration": 82.0, "elapsedDuration": 132.033, "elevationGain": 0.0,
+        "elevationLoss": 0.0, "averageSpeed": 0.6819999814033508, "averageMovingSpeed":
+        1.0975609756097562, "maxSpeed": 5.11299991607666, "calories": 24.0, "bmrCalories":
+        3.0, "averageHR": 123.0, "maxHR": 159.0, "averageRunCadence": 41.84375, "maxRunCadence":
+        190.0, "averagePower": 62.0, "maxPower": 572.0, "normalizedPower": 324.0,
+        "groundContactTime": 256.29998779296875, "strideLength": 108.35000000000001,
+        "verticalOscillation": 6.409999847412109, "verticalRatio": 8.15999984741211,
+        "totalExerciseReps": 0, "endLatitude": 45.71224090643227, "endLongitude":
+        9.714451432228088, "avgVerticalSpeed": 0.0, "avgElapsedDurationVerticalSpeed":
+        0.0, "type": "INTERVAL_RECOVERY", "messageIndex": 61, "lapIndexes": [11],
+        "endTimeGMT": "2026-10-28T19:12:38.0", "startElevation": 279.0, "avgStepLength":
+        1.0835000000000001}, {"startTimeLocal": "2026-10-28T20:10:47.0", "startTimeGMT":
+        "2026-10-28T19:10:47.0", "startLatitude": 45.7122393976897, "startLongitude":
+        9.714451432228088, "distance": 16.28, "duration": 20.0, "movingDuration":
+        17.0, "elapsedDuration": 20.0, "elevationGain": 0.0, "elevationLoss": 0.0,
+        "averageSpeed": 0.8140000104904175, "averageMovingSpeed": 0.9576470992144417,
+        "maxSpeed": 1.3339999914169312, "calories": 6.0, "bmrCalories": 0.0, "averageHR":
+        142.0, "maxHR": 148.0, "averageRunCadence": 71.5, "maxRunCadence": 106.0,
+        "averagePower": 67.0, "maxPower": 117.0, "normalizedPower": 276.0, "strideLength":
+        75.5, "verticalOscillation": 5.640000152587891, "verticalRatio": 7.690000057220459,
+        "totalExerciseReps": 0, "endLatitude": 45.71237702853978, "endLongitude":
+        9.71444665454328, "avgVerticalSpeed": 0.0, "avgElapsedDurationVerticalSpeed":
+        0.0, "type": "RWD_WALK", "messageIndex": 62, "endTimeGMT": "2026-10-28T19:11:06.0",
+        "startElevation": 279.0, "avgStepLength": 0.755}, {"startTimeLocal": "2026-10-28T20:11:07.0",
+        "startTimeGMT": "2026-10-28T19:11:07.0", "startLatitude": 45.7123895175755,
+        "startLongitude": 9.714446235448122, "distance": 3.02, "duration": 3.0, "movingDuration":
+        0.0, "elapsedDuration": 3.0, "elevationGain": 0.0, "elevationLoss": 0.0, "averageSpeed":
+        1.0069999694824219, "maxSpeed": 0.0, "calories": 1.0, "bmrCalories": 0.0,
+        "averageHR": 134.0, "maxHR": 136.0, "averageRunCadence": 0.0, "maxRunCadence":
+        0.0, "averagePower": 0.0, "maxPower": 0.0, "normalizedPower": 86.0, "totalExerciseReps":
+        0, "endLatitude": 45.712392535060644, "endLongitude": 9.71444615162909, "avgVerticalSpeed":
+        0.0, "avgElapsedDurationVerticalSpeed": 0.0, "type": "RWD_STAND", "messageIndex":
+        63, "endTimeGMT": "2026-10-28T19:11:09.0", "startElevation": 279.0}, {"startTimeLocal":
+        "2026-10-28T20:11:10.0", "startTimeGMT": "2026-10-28T19:11:10.0", "startLatitude":
+        45.71238884702325, "startLongitude": 9.714446235448122, "distance": 5.13,
+        "duration": 7.0, "movingDuration": 6.0, "elapsedDuration": 7.0, "elevationGain":
+        0.0, "elevationLoss": 0.0, "averageSpeed": 0.7329999804496765, "averageMovingSpeed":
+        0.8550000190734863, "maxSpeed": 0.7739999890327454, "calories": 2.0, "bmrCalories":
+        0.0, "averageHR": 129.0, "maxHR": 132.0, "averageRunCadence": 51.28125, "maxRunCadence":
+        91.0, "averagePower": 41.0, "maxPower": 74.0, "normalizedPower": 63.0, "strideLength":
+        85.74562740251208, "verticalOscillation": 5.190000152587891, "totalExerciseReps":
+        0, "endLatitude": 45.7123464345932, "endLongitude": 9.714447744190693, "avgVerticalSpeed":
+        0.0, "avgElapsedDurationVerticalSpeed": 0.0, "type": "RWD_WALK", "messageIndex":
+        64, "endTimeGMT": "2026-10-28T19:11:16.0", "startElevation": 279.0}, {"startTimeLocal":
+        "2026-10-28T20:11:17.0", "startTimeGMT": "2026-10-28T19:11:17.0", "startLatitude":
+        45.712330089882016, "startLongitude": 9.714448330923915, "distance": 6.96,
+        "duration": 8.0, "movingDuration": 7.0, "elapsedDuration": 8.0, "elevationGain":
+        0.0, "elevationLoss": 0.0, "averageSpeed": 0.8700000047683716, "averageMovingSpeed":
+        0.9942857197352818, "maxSpeed": 0.8859999775886536, "calories": 2.0, "bmrCalories":
+        0.0, "averageHR": 126.0, "maxHR": 127.0, "averageRunCadence": 72.125, "maxRunCadence":
+        158.0, "averagePower": 60.0, "maxPower": 132.0, "normalizedPower": 53.0, "groundContactTime":
+        328.0, "strideLength": 72.37435048333073, "verticalOscillation": 5.45, "totalExerciseReps":
+        0, "endLatitude": 45.71230209432542, "endLongitude": 9.714449252933264, "avgVerticalSpeed":
+        0.0, "avgElapsedDurationVerticalSpeed": 0.0, "type": "RWD_RUN", "messageIndex":
+        65, "endTimeGMT": "2026-10-28T19:11:24.0", "startElevation": 279.0}, {"startTimeLocal":
+        "2026-10-28T20:11:25.0", "startTimeGMT": "2026-10-28T19:11:25.0", "startLatitude":
+        45.712287509813905, "startLongitude": 9.714449755847454, "distance": 3.22,
+        "duration": 7.0, "movingDuration": 4.0, "elapsedDuration": 7.0, "elevationGain":
+        0.0, "elevationLoss": 0.0, "averageSpeed": 0.46000000834465027, "averageMovingSpeed":
+        0.8050000071525574, "maxSpeed": 0.8489999771118164, "calories": 2.0, "bmrCalories":
+        0.0, "averageHR": 121.0, "maxHR": 126.0, "averageRunCadence": 0.0, "maxRunCadence":
+        0.0, "averagePower": 0.0, "maxPower": 0.0, "normalizedPower": 38.0, "totalExerciseReps":
+        0, "endLatitude": 45.71227351203561, "endLongitude": 9.714450258761644, "avgVerticalSpeed":
+        0.0, "avgElapsedDurationVerticalSpeed": 0.0, "type": "RWD_WALK", "messageIndex":
+        66, "endTimeGMT": "2026-10-28T19:11:31.0", "startElevation": 279.0}, {"startTimeLocal":
+        "2026-10-28T20:11:32.0", "startTimeGMT": "2026-10-28T19:11:32.0", "startLatitude":
+        45.712259178981185, "startLongitude": 9.714450761675835, "distance": 1.6,
+        "duration": 1.0, "elapsedDuration": 1.0, "elevationGain": 0.0, "elevationLoss":
+        0.0, "averageSpeed": 1.600000023841858, "maxSpeed": 0.0, "calories": 0.0,
+        "bmrCalories": 0.0, "averageHR": 115.0, "maxHR": 115.0, "averageRunCadence":
+        0.0, "maxRunCadence": 0.0, "averagePower": 0.0, "maxPower": 0.0, "normalizedPower":
+        30.0, "totalExerciseReps": 0, "endLatitude": 45.712259178981185, "endLongitude":
+        9.714450761675835, "avgVerticalSpeed": 0.0, "type": "RWD_STAND", "messageIndex":
+        67, "endTimeGMT": "2026-10-28T19:11:32.0", "startElevation": 279.0}, {"startTimeLocal":
+        "2026-10-28T20:11:33.0", "startTimeGMT": "2026-10-28T19:11:33.0", "startLatitude":
+        45.71226093918085, "startLongitude": 9.714450677856803, "distance": 4.18,
+        "duration": 10.001, "movingDuration": 7.0, "elapsedDuration": 10.001, "elevationGain":
+        0.0, "elevationLoss": 0.0, "averageSpeed": 0.4180000126361847, "averageMovingSpeed":
+        0.5971428326198033, "maxSpeed": 1.2130000591278076, "calories": 2.0, "bmrCalories":
+        0.0, "averageHR": 115.0, "maxHR": 117.0, "averageRunCadence": 20.796875, "maxRunCadence":
+        104.0, "averagePower": 21.0, "maxPower": 106.0, "normalizedPower": 35.0, "strideLength":
+        120.58297319661193, "verticalOscillation": 5.65, "totalExerciseReps": 0, "endLatitude":
+        45.712251383811235, "endLongitude": 9.71445101313293, "avgVerticalSpeed":
+        0.0, "avgElapsedDurationVerticalSpeed": 0.0, "type": "RWD_WALK", "messageIndex":
+        68, "endTimeGMT": "2026-10-28T19:11:42.0", "startElevation": 279.0}, {"startTimeLocal":
+        "2026-10-28T20:11:43.0", "startTimeGMT": "2026-10-28T19:11:43.0", "startLatitude":
+        45.71225079707801, "startLongitude": 9.71445101313293, "distance": 2.71, "duration":
+        8.999, "movingDuration": 0.0, "elapsedDuration": 8.999, "elevationGain": 0.0,
+        "elevationLoss": 0.0, "averageSpeed": 0.3009999990463257, "maxSpeed": 0.0,
+        "calories": 1.0, "bmrCalories": 0.0, "averageHR": 115.0, "maxHR": 119.0, "averageRunCadence":
+        0.0, "maxRunCadence": 0.0, "averagePower": 0.0, "maxPower": 0.0, "normalizedPower":
+        25.0, "totalExerciseReps": 0, "endLatitude": 45.71226881816983, "endLongitude":
+        9.714450426399708, "avgVerticalSpeed": 0.0, "avgElapsedDurationVerticalSpeed":
+        0.0, "type": "RWD_STAND", "messageIndex": 69, "endTimeGMT": "2026-10-28T19:11:51.0",
+        "startElevation": 279.0}, {"startTimeLocal": "2026-10-28T20:11:52.0", "startTimeGMT":
+        "2026-10-28T19:11:52.0", "startLatitude": 45.7122671417892, "startLongitude":
+        9.71445051021874, "distance": 4.75, "duration": 14.0, "movingDuration": 11.0,
+        "elapsedDuration": 14.0, "elevationGain": 0.0, "elevationLoss": 0.0, "averageSpeed":
+        0.3389999866485595, "averageMovingSpeed": 0.4318181818181818, "maxSpeed":
+        1.5399999618530273, "calories": 1.0, "bmrCalories": 0.0, "averageHR": 108.0,
+        "maxHR": 115.0, "averageRunCadence": 0.0, "maxRunCadence": 0.0, "averagePower":
+        0.0, "maxPower": 0.0, "normalizedPower": 6.0, "totalExerciseReps": 0, "endLatitude":
+        45.7122790440917, "endLongitude": 9.714450091123581, "avgVerticalSpeed": 0.0,
+        "avgElapsedDurationVerticalSpeed": 0.0, "type": "RWD_WALK", "messageIndex":
+        70, "endTimeGMT": "2026-10-28T19:12:05.0", "startElevation": 279.0}, {"startTimeLocal":
+        "2026-10-28T20:12:06.0", "startTimeGMT": "2026-10-28T19:12:06.0", "startLatitude":
+        45.71228826418519, "startLongitude": 9.714449755847454, "distance": 1.02,
+        "duration": 1.0, "elapsedDuration": 1.0, "elevationGain": 0.0, "elevationLoss":
+        0.0, "averageSpeed": 1.0199999809265137, "maxSpeed": 0.0, "calories": 0.0,
+        "bmrCalories": 0.0, "averageHR": 107.0, "maxHR": 107.0, "averageRunCadence":
+        0.0, "maxRunCadence": 0.0, "averagePower": 0.0, "maxPower": 0.0, "normalizedPower":
+        0.0, "totalExerciseReps": 0, "endLatitude": 45.71228826418519, "endLongitude":
+        9.714449755847454, "avgVerticalSpeed": 0.0, "type": "RWD_STAND", "messageIndex":
+        71, "endTimeGMT": "2026-10-28T19:12:06.0", "startElevation": 279.0}, {"startTimeLocal":
+        "2026-10-28T20:12:07.0", "startTimeGMT": "2026-10-28T19:12:07.0", "startLatitude":
+        45.71229564025998, "startLongitude": 9.714449504390359, "distance": 2.23,
+        "duration": 9.001, "movingDuration": 6.0, "elapsedDuration": 9.001, "elevationGain":
+        0.0, "elevationLoss": 0.0, "averageSpeed": 0.24799999594688416, "averageMovingSpeed":
+        0.37166666984558105, "maxSpeed": 0.9139999747276306, "calories": 1.0, "bmrCalories":
+        0.0, "averageHR": 97.0, "maxHR": 106.0, "averageRunCadence": 0.0, "maxRunCadence":
+        0.0, "averagePower": 0.0, "maxPower": 0.0, "normalizedPower": 0.0, "totalExerciseReps":
+        0, "endLatitude": 45.71230737492442, "endLongitude": 9.7144490852952, "avgVerticalSpeed":
+        0.0, "avgElapsedDurationVerticalSpeed": 0.0, "type": "RWD_WALK", "messageIndex":
+        72, "endTimeGMT": "2026-10-28T19:12:15.0", "startElevation": 279.0}, {"startTimeLocal":
+        "2026-10-28T20:12:16.0", "startTimeGMT": "2026-10-28T19:12:16.0", "startLatitude":
+        45.71229446679354, "startLongitude": 9.714449504390359, "distance": 7.09,
+        "duration": 13.998, "movingDuration": 0.0, "elapsedDuration": 13.998, "elevationGain":
+        0.0, "elevationLoss": 0.0, "averageSpeed": 0.5070000290870667, "maxSpeed":
+        0.0, "calories": 1.0, "bmrCalories": 0.0, "averageHR": 104.0, "maxHR": 106.0,
+        "averageRunCadence": 0.0, "maxRunCadence": 0.0, "averagePower": 0.0, "maxPower":
+        0.0, "normalizedPower": 0.0, "totalExerciseReps": 0, "endLatitude": 45.71232589893043,
+        "endLongitude": 9.714448414742947, "avgVerticalSpeed": 0.0, "avgElapsedDurationVerticalSpeed":
+        0.0, "type": "RWD_STAND", "messageIndex": 73, "endTimeGMT": "2026-10-28T19:12:29.0",
+        "startElevation": 279.0}, {"startTimeLocal": "2026-10-28T20:12:30.0", "startTimeGMT":
+        "2026-10-28T19:12:30.0", "startLatitude": 45.71232522837818, "startLongitude":
+        9.714448498561978, "distance": 1.16, "duration": 4.0, "movingDuration": 1.0,
+        "elapsedDuration": 4.0, "elevationGain": 0.0, "elevationLoss": 0.0, "averageSpeed":
+        0.28999999165534973, "averageMovingSpeed": 1.159999966621399, "maxSpeed":
+        0.5789999961853027, "calories": 0.0, "bmrCalories": 0.0, "averageHR": 97.0,
+        "maxHR": 97.0, "averageRunCadence": 0.0, "maxRunCadence": 0.0, "averagePower":
+        0.0, "maxPower": 0.0, "normalizedPower": 0.0, "totalExerciseReps": 0, "endLatitude":
+        45.712315421551466, "endLongitude": 9.714448833838105, "avgVerticalSpeed":
+        0.0, "avgElapsedDurationVerticalSpeed": 0.0, "type": "RWD_WALK", "messageIndex":
+        74, "endTimeGMT": "2026-10-28T19:12:33.0", "startElevation": 279.0}, {"startTimeLocal":
+        "2026-10-28T20:12:34.0", "startTimeGMT": "2026-10-28T19:12:34.0", "startLatitude":
+        45.71228876709938, "startLongitude": 9.714449755847454, "distance": 5.04,
+        "duration": 2.001, "movingDuration": 0.0, "elapsedDuration": 2.001, "elevationGain":
+        0.0, "elevationLoss": 0.0, "averageSpeed": 2.5190000534057613, "maxSpeed":
+        0.0, "calories": 0.0, "bmrCalories": 0.0, "averageHR": 102.0, "maxHR": 102.0,
+        "averageRunCadence": 0.0, "maxRunCadence": 0.0, "averagePower": 0.0, "maxPower":
+        0.0, "normalizedPower": 0.0, "totalExerciseReps": 0, "endLatitude": 45.71227024309337,
+        "endLongitude": 9.714450342580676, "avgVerticalSpeed": 0.0, "avgElapsedDurationVerticalSpeed":
+        0.0, "type": "RWD_STAND", "messageIndex": 75, "endTimeGMT": "2026-10-28T19:12:35.0",
+        "startElevation": 279.0}, {"startTimeLocal": "2026-10-28T20:12:36.0", "startTimeGMT":
+        "2026-10-28T19:12:36.0", "startLatitude": 45.7122568320483, "startLongitude":
+        9.714450845494866, "distance": 16.68, "duration": 6.999, "movingDuration":
+        6.0, "elapsedDuration": 6.999, "elevationGain": 0.0, "elevationLoss": 0.0,
+        "averageSpeed": 2.382999897003174, "averageMovingSpeed": 2.7800000508626304,
+        "maxSpeed": 2.071000099182129, "calories": 1.0, "bmrCalories": 0.0, "averageHR":
+        108.0, "maxHR": 111.0, "averageRunCadence": 63.28125, "maxRunCadence": 111.0,
+        "averagePower": 78.0, "maxPower": 177.0, "normalizedPower": 12.0, "strideLength":
+        83.92999877929688, "verticalOscillation": 5.990000152587891, "verticalRatio":
+        7.300000190734863, "totalExerciseReps": 0, "endLatitude": 45.71212213486433,
+        "endLongitude": 9.714475739747286, "avgVerticalSpeed": 0.0, "avgElapsedDurationVerticalSpeed":
+        0.0, "type": "RWD_WALK", "messageIndex": 76, "endTimeGMT": "2026-10-28T19:12:42.0",
+        "startElevation": 279.0, "avgStepLength": 0.8392999877929688}, {"startTimeLocal":
+        "2026-10-28T20:12:39.0", "startTimeGMT": "2026-10-28T19:12:39.0", "startLatitude":
+        45.71222070604563, "startLongitude": 9.714452102780342, "distance": 400.0,
+        "duration": 90.622, "movingDuration": 90.622, "elapsedDuration": 90.622, "elevationGain":
+        0.0, "elevationLoss": 0.0, "averageSpeed": 4.414000034332275, "averageMovingSpeed":
+        4.413939139790034, "maxSpeed": 5.235000133514404, "calories": 25.0, "bmrCalories":
+        2.0, "averageHR": 137.0, "maxHR": 152.0, "averageRunCadence": 178.890625,
+        "maxRunCadence": 200.0, "averagePower": 493.0, "maxPower": 606.0, "normalizedPower":
+        468.0, "groundContactTime": 215.10000610351562, "strideLength": 140.4300048828125,
+        "verticalOscillation": 9.040000152587892, "verticalRatio": 6.46999979019165,
+        "totalExerciseReps": 0, "endLatitude": 45.71219966746867, "endLongitude":
+        9.71445444971323, "avgVerticalSpeed": 0.0, "avgElapsedDurationVerticalSpeed":
+        0.0, "type": "INTERVAL_ACTIVE", "messageIndex": 77, "lapIndexes": [12], "endTimeGMT":
+        "2026-10-28T19:14:10.0", "startElevation": 279.0, "avgStepLength": 1.4043000488281252},
+        {"startTimeLocal": "2026-10-28T20:12:43.0", "startTimeGMT": "2026-10-28T19:12:43.0",
+        "startLatitude": 45.71207863278687, "startLongitude": 9.714501220732927, "distance":
+        809.1, "duration": 184.0, "movingDuration": 183.0, "elapsedDuration": 184.0,
+        "elevationGain": 0.0, "elevationLoss": 0.0, "averageSpeed": 4.396999835968018,
+        "averageMovingSpeed": 4.421311341999658, "maxSpeed": 5.458000183105469, "calories":
+        55.0, "bmrCalories": 5.0, "averageHR": 149.0, "maxHR": 163.0, "averageRunCadence":
+        183.53125, "maxRunCadence": 200.0, "averagePower": 511.0, "maxPower": 606.0,
+        "normalizedPower": 515.0, "groundContactTime": 205.39999389648438, "strideLength":
+        148.34000244140626, "verticalOscillation": 8.85999984741211, "verticalRatio":
+        6.159999847412109, "totalExerciseReps": 0, "endLatitude": 45.71226093918085,
+        "endLongitude": 9.714450677856803, "avgVerticalSpeed": 0.0, "avgElapsedDurationVerticalSpeed":
+        0.0, "type": "RWD_RUN", "messageIndex": 78, "endTimeGMT": "2026-10-28T19:15:46.0",
+        "startElevation": 279.0, "avgStepLength": 1.4834000244140626}, {"startTimeLocal":
+        "2026-10-28T20:14:11.0", "startTimeGMT": "2026-10-28T19:14:11.0", "startLatitude":
+        45.71217343211174, "startLongitude": 9.71445788629353, "distance": 400.0,
+        "duration": 78.064, "movingDuration": 77.0, "elapsedDuration": 78.064, "elevationGain":
+        0.0, "elevationLoss": 0.0, "averageSpeed": 5.124000072479247, "averageMovingSpeed":
+        5.194805194805195, "maxSpeed": 5.458000183105469, "calories": 25.0, "bmrCalories":
+        2.0, "averageHR": 159.0, "maxHR": 163.0, "averageRunCadence": 190.015625,
+        "maxRunCadence": 196.0, "averagePower": 560.0, "maxPower": 594.0, "normalizedPower":
+        548.0, "groundContactTime": 191.3000030517578, "strideLength": 161.4, "verticalOscillation":
+        8.980000305175782, "verticalRatio": 5.570000171661377, "totalExerciseReps":
+        0, "endLatitude": 45.71222732774913, "endLongitude": 9.714451851323247, "avgVerticalSpeed":
+        0.0, "avgElapsedDurationVerticalSpeed": 0.0, "type": "INTERVAL_ACTIVE", "messageIndex":
+        79, "lapIndexes": [13], "endTimeGMT": "2026-10-28T19:15:28.0", "startElevation":
+        279.0, "avgStepLength": 1.614}, {"startTimeLocal": "2026-10-28T20:15:29.0",
+        "startTimeGMT": "2026-10-28T19:15:29.0", "startLatitude": 45.71217586286366,
+        "startLongitude": 9.714457634836435, "distance": 100.0, "duration": 144.892,
+        "movingDuration": 95.0, "elapsedDuration": 144.892, "elevationGain": 0.0,
+        "elevationLoss": 0.0, "averageSpeed": 0.6899999976158142, "averageMovingSpeed":
+        1.0526315789473684, "maxSpeed": 5.429999828338623, "calories": 25.0, "bmrCalories":
+        4.0, "averageHR": 124.0, "maxHR": 163.0, "averageRunCadence": 61.0, "maxRunCadence":
+        193.0, "averagePower": 71.0, "maxPower": 583.0, "normalizedPower": 326.0,
+        "groundContactTime": 298.5, "strideLength": 97.97999877929688, "verticalOscillation":
+        5.800000000000001, "verticalRatio": 7.670000076293945, "totalExerciseReps":
+        0, "endLatitude": 45.712244091555476, "endLongitude": 9.714451264590025, "avgVerticalSpeed":
+        0.0, "avgElapsedDurationVerticalSpeed": 0.0, "type": "INTERVAL_RECOVERY",
+        "messageIndex": 80, "lapIndexes": [14], "endTimeGMT": "2026-10-28T19:17:52.0",
+        "startElevation": 279.0, "avgStepLength": 0.9797999877929687}, {"startTimeLocal":
+        "2026-10-28T20:15:47.0", "startTimeGMT": "2026-10-28T19:15:47.0", "startLatitude":
+        45.71226496249437, "startLongitude": 9.714450594037771, "distance": 20.15,
+        "duration": 27.0, "movingDuration": 24.0, "elapsedDuration": 27.0, "elevationGain":
+        0.0, "elevationLoss": 0.0, "averageSpeed": 0.7459999918937683, "averageMovingSpeed":
+        0.8395833174387614, "maxSpeed": 1.3250000476837158, "calories": 8.0, "bmrCalories":
+        1.0, "averageHR": 143.0, "maxHR": 153.0, "averageRunCadence": 81.46875, "maxRunCadence":
+        102.0, "averagePower": 79.0, "maxPower": 111.0, "normalizedPower": 268.0,
+        "strideLength": 75.60000000000001, "verticalOscillation": 5.6200000762939455,
+        "verticalRatio": 7.630000114440918, "totalExerciseReps": 0, "endLatitude":
+        45.71230729110539, "endLongitude": 9.7144490852952, "avgVerticalSpeed": 0.0,
+        "avgElapsedDurationVerticalSpeed": 0.0, "type": "RWD_WALK", "messageIndex":
+        81, "endTimeGMT": "2026-10-28T19:16:13.0", "startElevation": 279.0, "avgStepLength":
+        0.7560000000000001}, {"startTimeLocal": "2026-10-28T20:16:14.0", "startTimeGMT":
+        "2026-10-28T19:16:14.0", "startLatitude": 45.71230729110539, "startLongitude":
+        9.7144490852952, "distance": 8.01, "duration": 18.0, "movingDuration": 0.0,
+        "elapsedDuration": 18.0, "elevationGain": 0.0, "elevationLoss": 0.0, "averageSpeed":
+        0.4449999928474427, "maxSpeed": 0.0, "calories": 4.0, "bmrCalories": 0.0,
+        "averageHR": 130.0, "maxHR": 133.0, "averageRunCadence": 0.0, "maxRunCadence":
+        0.0, "averagePower": 0.0, "maxPower": 0.0, "normalizedPower": 60.0, "totalExerciseReps":
+        0, "endLatitude": 45.71234308183193, "endLongitude": 9.714447828009725, "avgVerticalSpeed":
+        0.0, "avgElapsedDurationVerticalSpeed": 0.0, "type": "RWD_STAND", "messageIndex":
+        82, "endTimeGMT": "2026-10-28T19:16:31.0", "startElevation": 279.0}, {"startTimeLocal":
+        "2026-10-28T20:16:32.0", "startTimeGMT": "2026-10-28T19:16:32.0", "startLatitude":
+        45.712349032983184, "startLongitude": 9.714447660371661, "distance": 31.59,
+        "duration": 40.0, "movingDuration": 35.0, "elapsedDuration": 40.0, "elevationGain":
+        0.0, "elevationLoss": 0.0, "averageSpeed": 0.7900000214576721, "averageMovingSpeed":
+        0.9025714329310826, "maxSpeed": 1.0169999599456787, "calories": 5.0, "bmrCalories":
+        1.0, "averageHR": 113.0, "maxHR": 125.0, "averageRunCadence": 48.015625, "maxRunCadence":
+        98.0, "averagePower": 33.0, "maxPower": 95.0, "normalizedPower": 37.0, "strideLength":
+        98.6866259241275, "verticalOscillation": 5.470000076293946, "totalExerciseReps":
+        0, "endLatitude": 45.7122637052089, "endLongitude": 9.714450594037771, "avgVerticalSpeed":
+        0.0, "avgElapsedDurationVerticalSpeed": 0.0, "type": "RWD_WALK", "messageIndex":
+        83, "endTimeGMT": "2026-10-28T19:17:11.0", "startElevation": 279.0}, {"startTimeLocal":
+        "2026-10-28T20:17:12.0", "startTimeGMT": "2026-10-28T19:17:12.0", "startLatitude":
+        45.71226965636015, "startLongitude": 9.714450426399708, "distance": 8.63,
+        "duration": 20.001, "movingDuration": 17.0, "elapsedDuration": 20.001, "elevationGain":
+        0.0, "elevationLoss": 0.0, "averageSpeed": 0.4309999942779541, "averageMovingSpeed":
+        0.5076470655553481, "maxSpeed": 0.7369999885559082, "calories": 1.0, "bmrCalories":
+        0.0, "averageHR": 106.0, "maxHR": 107.0, "averageRunCadence": 86.4375, "maxRunCadence":
+        150.0, "averagePower": 65.0, "maxPower": 119.0, "normalizedPower": 46.0, "groundContactTime":
+        371.70001220703125, "strideLength": 29.950781338014597, "verticalOscillation":
+        5.140000152587891, "totalExerciseReps": 0, "endLatitude": 45.71227007545531,
+        "endLongitude": 9.714450342580676, "avgVerticalSpeed": 0.0, "avgElapsedDurationVerticalSpeed":
+        0.0, "type": "RWD_RUN", "messageIndex": 84, "endTimeGMT": "2026-10-28T19:17:31.0",
+        "startElevation": 279.0}, {"startTimeLocal": "2026-10-28T20:17:32.0", "startTimeGMT":
+        "2026-10-28T19:17:32.0", "startLatitude": 45.71227007545531, "startLongitude":
+        9.714450342580676, "distance": 23.83, "duration": 25.0, "movingDuration":
+        0.0, "elapsedDuration": 25.0, "elevationGain": 0.0, "elevationLoss": 0.0,
+        "averageSpeed": 0.9530000090599061, "maxSpeed": 0.0, "calories": 2.0, "bmrCalories":
+        1.0, "averageHR": 103.0, "maxHR": 110.0, "averageRunCadence": 0.0, "maxRunCadence":
+        0.0, "averagePower": 0.0, "maxPower": 0.0, "normalizedPower": 40.0, "totalExerciseReps":
+        0, "endLatitude": 45.7120890263468, "endLongitude": 9.714493928477168, "avgVerticalSpeed":
+        0.0, "avgElapsedDurationVerticalSpeed": 0.0, "type": "RWD_STAND", "messageIndex":
+        85, "endTimeGMT": "2026-10-28T19:17:56.0", "startElevation": 279.0}, {"startTimeLocal":
+        "2026-10-28T20:17:53.0", "startTimeGMT": "2026-10-28T19:17:53.0", "startLatitude":
+        45.71223386563361, "startLongitude": 9.714451599866152, "distance": 400.0,
+        "duration": 92.528, "movingDuration": 88.0, "elapsedDuration": 92.528, "elevationGain":
+        0.0, "elevationLoss": 0.0, "averageSpeed": 4.322999954223633, "averageMovingSpeed":
+        4.545454545454546, "maxSpeed": 4.76800012588501, "calories": 24.0, "bmrCalories":
+        2.0, "averageHR": 138.0, "maxHR": 150.0, "averageRunCadence": 169.15625, "maxRunCadence":
+        187.0, "averagePower": 473.0, "maxPower": 578.0, "normalizedPower": 459.0,
+        "groundContactTime": 216.60000610351562, "strideLength": 143.81999511718752,
+        "verticalOscillation": 9.3, "verticalRatio": 6.460000038146973, "totalExerciseReps":
+        0, "endLatitude": 45.712236212566495, "endLongitude": 9.71445151604712, "avgVerticalSpeed":
+        0.0, "avgElapsedDurationVerticalSpeed": 0.0, "type": "INTERVAL_ACTIVE", "messageIndex":
+        86, "lapIndexes": [15], "endTimeGMT": "2026-10-28T19:19:25.0", "startElevation":
+        279.0, "avgStepLength": 1.4381999511718753}, {"startTimeLocal": "2026-10-28T20:17:57.0",
+        "startTimeGMT": "2026-10-28T19:17:57.0", "startLatitude": 45.71207192726433,
+        "startLongitude": 9.714506585150957, "distance": 801.28, "duration": 178.999,
+        "movingDuration": 178.0, "elapsedDuration": 178.999, "elevationGain": 0.0,
+        "elevationLoss": 0.0, "averageSpeed": 4.47599983215332, "averageMovingSpeed":
+        4.50157319829705, "maxSpeed": 5.364999771118164, "calories": 53.0, "bmrCalories":
+        4.0, "averageHR": 149.0, "maxHR": 163.0, "averageRunCadence": 174.953125,
+        "maxRunCadence": 195.0, "averagePower": 503.0, "maxPower": 586.0, "normalizedPower":
+        511.0, "groundContactTime": 205.0, "strideLength": 151.6, "verticalOscillation":
+        9.140000152587891, "verticalRatio": 6.059999942779541, "totalExerciseReps":
+        0, "endLatitude": 45.71219782344997, "endLongitude": 9.714454701170325, "avgVerticalSpeed":
+        0.0, "avgElapsedDurationVerticalSpeed": 0.0, "type": "RWD_RUN", "messageIndex":
+        87, "endTimeGMT": "2026-10-28T19:20:55.0", "startElevation": 279.0, "avgStepLength":
+        1.516}, {"startTimeLocal": "2026-10-28T20:19:26.0", "startTimeGMT": "2026-10-28T19:19:26.0",
+        "startLatitude": 45.71220553480089, "startLongitude": 9.714453611522913, "distance":
+        410.0, "duration": 78.36, "movingDuration": 78.0, "elapsedDuration": 78.36,
+        "elevationGain": 0.0, "elevationLoss": 0.0, "averageSpeed": 5.23199987411499,
+        "averageMovingSpeed": 5.256410256410256, "maxSpeed": 5.364999771118164, "calories":
+        25.0, "bmrCalories": 2.0, "averageHR": 158.0, "maxHR": 163.0, "averageRunCadence":
+        189.921875, "maxRunCadence": 195.0, "averagePower": 560.0, "maxPower": 586.0,
+        "normalizedPower": 547.0, "groundContactTime": 193.10000610351562, "strideLength":
+        159.6300048828125, "verticalOscillation": 8.980000305175782, "verticalRatio":
+        5.639999866485596, "totalExerciseReps": 0, "endLatitude": 45.71219405159354,
+        "endLongitude": 9.714455204084516, "avgVerticalSpeed": 0.0, "avgElapsedDurationVerticalSpeed":
+        0.0, "type": "INTERVAL_ACTIVE", "messageIndex": 88, "lapIndexes": [16], "endTimeGMT":
+        "2026-10-28T19:20:44.0", "startElevation": 279.0, "avgStepLength": 1.596300048828125},
+        {"startTimeLocal": "2026-10-28T20:20:45.0", "startTimeGMT": "2026-10-28T19:20:45.0",
+        "startLatitude": 45.71218080818653, "startLongitude": 9.714456964284182, "distance":
+        120.0, "duration": 139.113, "movingDuration": 109.0, "elapsedDuration": 139.113,
+        "elevationGain": 0.0, "elevationLoss": 0.0, "averageSpeed": 0.862999975681305,
+        "averageMovingSpeed": 1.1009174311926606, "maxSpeed": 5.364999771118164, "calories":
+        23.0, "bmrCalories": 3.0, "averageHR": 125.0, "maxHR": 163.0, "averageRunCadence":
+        21.734375, "maxRunCadence": 194.0, "averagePower": 24.0, "maxPower": 570.0,
+        "normalizedPower": 299.0, "groundContactTime": 310.3999938964844, "strideLength":
+        121.5800048828125, "verticalOscillation": 5.6200000762939455, "verticalRatio":
+        6.329999923706055, "totalExerciseReps": 0, "endLatitude": 45.71224333718419,
+        "endLongitude": 9.714451264590025, "avgVerticalSpeed": 0.0, "avgElapsedDurationVerticalSpeed":
+        0.0, "type": "INTERVAL_RECOVERY", "messageIndex": 89, "lapIndexes": [17],
+        "endTimeGMT": "2026-10-28T19:23:02.0", "startElevation": 279.0, "avgStepLength":
+        1.215800048828125}, {"startTimeLocal": "2026-10-28T20:20:56.0", "startTimeGMT":
+        "2026-10-28T19:20:56.0", "startLatitude": 45.712203439325094, "startLongitude":
+        9.71445394679904, "distance": 64.22, "duration": 70.0, "movingDuration": 61.0,
+        "elapsedDuration": 70.0, "elevationGain": 0.0, "elevationLoss": 0.0, "averageSpeed":
+        0.9169999957084657, "averageMovingSpeed": 1.0527869052574284, "maxSpeed":
+        1.343999981880188, "calories": 15.0, "bmrCalories": 2.0, "averageHR": 135.0,
+        "maxHR": 159.0, "averageRunCadence": 7.09375, "maxRunCadence": 101.0, "averagePower":
+        7.0, "maxPower": 105.0, "normalizedPower": 214.0, "strideLength": 77.47000122070312,
+        "verticalOscillation": 5.720000076293946, "verticalRatio": 7.420000076293945,
+        "totalExerciseReps": 0, "endLatitude": 45.71227912791073, "endLongitude":
+        9.714450091123581, "avgVerticalSpeed": 0.0, "avgElapsedDurationVerticalSpeed":
+        0.0, "type": "RWD_WALK", "messageIndex": 90, "endTimeGMT": "2026-10-28T19:22:05.0",
+        "startElevation": 279.0, "avgStepLength": 0.7747000122070312}, {"startTimeLocal":
+        "2026-10-28T20:22:06.0", "startTimeGMT": "2026-10-28T19:22:06.0", "startLatitude":
+        45.71227912791073, "startLongitude": 9.714450091123581, "distance": 2.12,
+        "duration": 7.0, "movingDuration": 4.0, "elapsedDuration": 7.0, "elevationGain":
+        0.0, "elevationLoss": 0.0, "averageSpeed": 0.30300000309944153, "averageMovingSpeed":
+        0.5299999713897705, "maxSpeed": 0.5230000019073486, "calories": 1.0, "bmrCalories":
+        0.0, "averageHR": 112.0, "maxHR": 113.0, "averageRunCadence": 40.0, "maxRunCadence":
+        140.0, "averagePower": 23.0, "maxPower": 81.0, "normalizedPower": 10.0, "groundContactTime":
+        447.0, "strideLength": 45.42856897626604, "verticalOscillation": 3.729999923706055,
+        "totalExerciseReps": 0, "endLatitude": 45.7122980710119, "endLongitude": 9.714449420571327,
+        "avgVerticalSpeed": 0.0, "avgElapsedDurationVerticalSpeed": 0.0, "type": "RWD_RUN",
+        "messageIndex": 91, "endTimeGMT": "2026-10-28T19:22:12.0", "startElevation":
+        279.0}, {"startTimeLocal": "2026-10-28T20:22:13.0", "startTimeGMT": "2026-10-28T19:22:13.0",
+        "startLatitude": 45.712297735735774, "startLongitude": 9.714449420571327,
+        "distance": 8.11, "duration": 8.0, "movingDuration": 0.0, "elapsedDuration":
+        8.0, "elevationGain": 0.0, "elevationLoss": 0.0, "averageSpeed": 1.0140000581741333,
+        "maxSpeed": 0.0, "calories": 1.0, "bmrCalories": 0.0, "averageHR": 110.0,
+        "maxHR": 112.0, "averageRunCadence": 0.0, "maxRunCadence": 0.0, "averagePower":
+        0.0, "maxPower": 0.0, "normalizedPower": 10.0, "totalExerciseReps": 0, "endLatitude":
+        45.712307123467326, "endLongitude": 9.7144490852952, "avgVerticalSpeed": 0.0,
+        "avgElapsedDurationVerticalSpeed": 0.0, "type": "RWD_STAND", "messageIndex":
+        92, "endTimeGMT": "2026-10-28T19:22:20.0", "startElevation": 279.0}, {"startTimeLocal":
+        "2026-10-28T20:22:21.0", "startTimeGMT": "2026-10-28T19:22:21.0", "startLatitude":
+        45.71231114678085, "startLongitude": 9.714448917657137, "distance": 1.51,
+        "duration": 3.0, "movingDuration": 0.0, "elapsedDuration": 3.0, "elevationGain":
+        0.0, "elevationLoss": 0.0, "averageSpeed": 0.503000020980835, "maxSpeed":
+        0.3269999921321869, "calories": 0.0, "bmrCalories": 0.0, "averageHR": 109.0,
+        "maxHR": 110.0, "averageRunCadence": 127.0, "maxRunCadence": 127.0, "averagePower":
+        29.0, "maxPower": 87.0, "normalizedPower": 6.0, "strideLength": 23.779527408870187,
+        "verticalOscillation": 4.990000152587891, "totalExerciseReps": 0, "endLatitude":
+        45.712301675230265, "endLongitude": 9.714449252933264, "avgVerticalSpeed":
+        0.0, "avgElapsedDurationVerticalSpeed": 0.0, "type": "RWD_WALK", "messageIndex":
+        93, "endTimeGMT": "2026-10-28T19:22:23.0", "startElevation": 279.0}, {"startTimeLocal":
+        "2026-10-28T20:22:24.0", "startTimeGMT": "2026-10-28T19:22:24.0", "startLatitude":
+        45.71229505352676, "startLongitude": 9.714449504390359, "distance": 4.58,
+        "duration": 9.0, "movingDuration": 8.0, "elapsedDuration": 9.0, "elevationGain":
+        0.0, "elevationLoss": 0.0, "averageSpeed": 0.5090000033378601, "averageMovingSpeed":
+        0.5724999904632568, "maxSpeed": 1.0169999599456787, "calories": 1.0, "bmrCalories":
+        0.0, "averageHR": 105.0, "maxHR": 109.0, "averageRunCadence": 71.4375, "maxRunCadence":
+        143.0, "averagePower": 57.0, "maxPower": 136.0, "normalizedPower": 22.0, "groundContactTime":
+        368.0, "strideLength": 42.7413232891787, "verticalOscillation": 5.409999847412109,
+        "totalExerciseReps": 0, "endLatitude": 45.71226043626666, "endLongitude":
+        9.714450677856803, "avgVerticalSpeed": 0.0, "avgElapsedDurationVerticalSpeed":
+        0.0, "type": "RWD_RUN", "messageIndex": 94, "endTimeGMT": "2026-10-28T19:22:32.0",
+        "startElevation": 279.0}, {"startTimeLocal": "2026-10-28T20:22:33.0", "startTimeGMT":
+        "2026-10-28T19:22:33.0", "startLatitude": 45.712253814563155, "startLongitude":
+        9.714450929313898, "distance": 0.74, "duration": 1.0, "elapsedDuration": 1.0,
+        "elevationGain": 0.0, "elevationLoss": 0.0, "averageSpeed": 0.7400000095367432,
+        "maxSpeed": 0.6529999971389769, "calories": 0.0, "bmrCalories": 0.0, "averageHR":
+        100.0, "maxHR": 100.0, "averageRunCadence": 36.0, "maxRunCadence": 36.0, "averagePower":
+        24.0, "maxPower": 24.0, "normalizedPower": 26.0, "strideLength": 123.33333492279053,
+        "verticalOscillation": 5.25999984741211, "totalExerciseReps": 0, "endLatitude":
+        45.712253814563155, "endLongitude": 9.714450929313898, "avgVerticalSpeed":
+        0.0, "type": "RWD_WALK", "messageIndex": 95, "endTimeGMT": "2026-10-28T19:22:33.0",
+        "startElevation": 279.0}, {"startTimeLocal": "2026-10-28T20:22:34.0", "startTimeGMT":
+        "2026-10-28T19:22:34.0", "startLatitude": 45.712248869240284, "startLongitude":
+        9.714451096951962, "distance": 2.77, "duration": 8.0, "movingDuration": 5.0,
+        "elapsedDuration": 8.0, "elevationGain": 0.0, "elevationLoss": 0.0, "averageSpeed":
+        0.34599998593330383, "averageMovingSpeed": 0.5539999961853027, "maxSpeed":
+        0.6809999942779541, "calories": 0.0, "bmrCalories": 0.0, "averageHR": 98.0,
+        "maxHR": 99.0, "averageRunCadence": 72.75, "maxRunCadence": 194.0, "averagePower":
+        48.0, "maxPower": 129.0, "normalizedPower": 39.0, "groundContactTime": 285.0,
+        "strideLength": 28.556700834293956, "verticalOscillation": 4.6099998474121096,
+        "totalExerciseReps": 0, "endLatitude": 45.71223462000489, "endLongitude":
+        9.714451599866152, "avgVerticalSpeed": 0.0, "avgElapsedDurationVerticalSpeed":
+        0.0, "type": "RWD_RUN", "messageIndex": 96, "endTimeGMT": "2026-10-28T19:22:41.0",
+        "startElevation": 279.0}, {"startTimeLocal": "2026-10-28T20:22:42.0", "startTimeGMT":
+        "2026-10-28T19:22:42.0", "startLatitude": 45.71223462000489, "startLongitude":
+        9.714451599866152, "distance": 1.97, "duration": 4.0, "movingDuration": 0.0,
+        "elapsedDuration": 4.0, "elevationGain": 0.0, "elevationLoss": 0.0, "averageSpeed":
+        0.49300000071525574, "maxSpeed": 0.0, "calories": 0.0, "bmrCalories": 0.0,
+        "averageHR": 100.0, "maxHR": 101.0, "averageRunCadence": 0.0, "maxRunCadence":
+        0.0, "averagePower": 0.0, "maxPower": 0.0, "normalizedPower": 42.0, "totalExerciseReps":
+        0, "endLatitude": 45.712252305820584, "endLongitude": 9.71445101313293, "avgVerticalSpeed":
+        0.0, "avgElapsedDurationVerticalSpeed": 0.0, "type": "RWD_STAND", "messageIndex":
+        97, "endTimeGMT": "2026-10-28T19:22:45.0", "startElevation": 279.0}, {"startTimeLocal":
+        "2026-10-28T20:22:46.0", "startTimeGMT": "2026-10-28T19:22:46.0", "startLatitude":
+        45.71225414983928, "startLongitude": 9.714450929313898, "distance": 24.52,
+        "duration": 20.0, "movingDuration": 19.0, "elapsedDuration": 20.0, "elevationGain":
+        0.0, "elevationLoss": 0.0, "averageSpeed": 1.2259999513626099, "averageMovingSpeed":
+        1.2905263398822986, "maxSpeed": 1.1759999990463257, "calories": 1.0, "bmrCalories":
+        0.0, "averageHR": 104.0, "maxHR": 109.0, "averageRunCadence": 0.0, "maxRunCadence":
+        0.0, "averagePower": 0.0, "maxPower": 0.0, "normalizedPower": 29.0, "totalExerciseReps":
+        0, "endLatitude": 45.712148286402225, "endLongitude": 9.714465849101543, "avgVerticalSpeed":
+        0.0, "avgElapsedDurationVerticalSpeed": 0.0, "type": "RWD_WALK", "messageIndex":
+        98, "endTimeGMT": "2026-10-28T19:23:05.0", "startElevation": 279.0}, {"startTimeLocal":
+        "2026-10-28T20:23:03.0", "startTimeGMT": "2026-10-28T19:23:03.0", "startLatitude":
+        45.712240654975176, "startLongitude": 9.714451432228088, "distance": 400.0,
+        "duration": 89.389, "movingDuration": 89.0, "elapsedDuration": 89.389, "elevationGain":
+        0.0, "elevationLoss": 0.0, "averageSpeed": 4.474999904632568, "averageMovingSpeed":
+        4.49438202247191, "maxSpeed": 4.927000045776367, "calories": 26.0, "bmrCalories":
+        2.0, "averageHR": 140.0, "maxHR": 154.0, "averageRunCadence": 169.34375, "maxRunCadence":
+        188.0, "averagePower": 486.0, "maxPower": 581.0, "normalizedPower": 478.0,
+        "groundContactTime": 207.6999969482422, "strideLength": 148.4199951171875,
+        "verticalOscillation": 9.219999694824219, "verticalRatio": 6.210000038146973,
+        "totalExerciseReps": 0, "endLatitude": 45.71222456172109, "endLongitude":
+        9.714451935142279, "avgVerticalSpeed": 0.0, "avgElapsedDurationVerticalSpeed":
+        0.0, "type": "INTERVAL_ACTIVE", "messageIndex": 99, "lapIndexes": [18], "endTimeGMT":
+        "2026-10-28T19:24:32.0", "startElevation": 279.0, "avgStepLength": 1.484199951171875},
+        {"startTimeLocal": "2026-10-28T20:23:06.0", "startTimeGMT": "2026-10-28T19:23:06.0",
+        "startLatitude": 45.71210210211575, "startLongitude": 9.714486803859472, "distance":
+        810.36, "duration": 183.0, "movingDuration": 182.0, "elapsedDuration": 183.0,
+        "elevationGain": 0.0, "elevationLoss": 0.0, "averageSpeed": 4.427999973297119,
+        "averageMovingSpeed": 4.452527392041552, "maxSpeed": 5.057000160217285, "calories":
+        57.0, "bmrCalories": 4.0, "averageHR": 150.0, "maxHR": 163.0, "averageRunCadence":
+        176.4375, "maxRunCadence": 190.0, "averagePower": 505.0, "maxPower": 581.0,
+        "normalizedPower": 514.0, "groundContactTime": 202.89999389648438, "strideLength":
+        151.44000244140625, "verticalOscillation": 9.1, "verticalRatio": 6.150000095367432,
+        "totalExerciseReps": 0, "endLatitude": 45.71226957254112, "endLongitude":
+        9.714450426399708, "avgVerticalSpeed": 0.0, "avgElapsedDurationVerticalSpeed":
+        0.0, "type": "RWD_RUN", "messageIndex": 100, "endTimeGMT": "2026-10-28T19:26:08.0",
+        "startElevation": 279.0, "avgStepLength": 1.5144000244140625}, {"startTimeLocal":
+        "2026-10-28T20:24:33.0", "startTimeGMT": "2026-10-28T19:24:33.0", "startLatitude":
+        45.71218726225197, "startLongitude": 9.714456042274833, "distance": 400.0,
+        "duration": 80.743, "movingDuration": 80.0, "elapsedDuration": 80.743, "elevationGain":
+        0.0, "elevationLoss": 0.0, "averageSpeed": 4.953999996185303, "averageMovingSpeed":
+        5.0, "maxSpeed": 5.057000160217285, "calories": 26.0, "bmrCalories": 2.0,
+        "averageHR": 159.0, "maxHR": 163.0, "averageRunCadence": 187.6875, "maxRunCadence":
+        190.0, "averagePower": 550.0, "maxPower": 571.0, "normalizedPower": 543.0,
+        "groundContactTime": 194.10000610351562, "strideLength": 157.2699951171875,
+        "verticalOscillation": 9.180000305175781, "verticalRatio": 5.840000152587891,
+        "totalExerciseReps": 0, "endLatitude": 45.71221752092242, "endLongitude":
+        9.714452186599374, "avgVerticalSpeed": 0.0, "avgElapsedDurationVerticalSpeed":
+        0.0, "type": "INTERVAL_ACTIVE", "messageIndex": 101, "lapIndexes": [19], "endTimeGMT":
+        "2026-10-28T19:25:53.0", "startElevation": 279.0, "avgStepLength": 1.572699951171875},
+        {"startTimeLocal": "2026-10-28T20:25:54.0", "startTimeGMT": "2026-10-28T19:25:54.0",
+        "startLatitude": 45.71219053119421, "startLongitude": 9.714455623179674, "distance":
+        110.0, "duration": 141.282, "movingDuration": 92.0, "elapsedDuration": 141.282,
+        "elevationGain": 0.0, "elevationLoss": 0.0, "averageSpeed": 0.7789999842643738,
+        "averageMovingSpeed": 1.1956521739130435, "maxSpeed": 5.039000034332275, "calories":
+        22.0, "bmrCalories": 3.0, "averageHR": 124.0, "maxHR": 163.0, "averageRunCadence":
+        33.015625, "maxRunCadence": 185.0, "averagePower": 45.0, "maxPower": 565.0,
+        "normalizedPower": 306.0, "groundContactTime": 238.10000610351562, "strideLength":
+        110.94000244140625, "verticalOscillation": 6.300000000000001, "verticalRatio":
+        8.140000343322754, "totalExerciseReps": 0, "endLatitude": 45.712250880897045,
+        "endLongitude": 9.71445101313293, "avgVerticalSpeed": 0.0, "avgElapsedDurationVerticalSpeed":
+        0.0, "type": "INTERVAL_RECOVERY", "messageIndex": 102, "lapIndexes": [20],
+        "endTimeGMT": "2026-10-28T19:28:13.0", "startElevation": 279.0, "avgStepLength":
+        1.1094000244140625}, {"startTimeLocal": "2026-10-28T20:26:09.0", "startTimeGMT":
+        "2026-10-28T19:26:09.0", "startLatitude": 45.71228675544262, "startLongitude":
+        9.714449755847454, "distance": 28.22, "duration": 35.0, "movingDuration":
+        27.0, "elapsedDuration": 35.0, "elevationGain": 0.0, "elevationLoss": 0.0,
+        "averageSpeed": 0.8059999942779541, "averageMovingSpeed": 1.0451851597538702,
+        "maxSpeed": 1.3619999885559082, "calories": 9.0, "bmrCalories": 1.0, "averageHR":
+        143.0, "maxHR": 153.0, "averageRunCadence": 67.390625, "maxRunCadence": 105.0,
+        "averagePower": 56.0, "maxPower": 115.0, "normalizedPower": 254.0, "strideLength":
+        75.05, "verticalOscillation": 5.6000000000000005, "verticalRatio": 7.710000038146973,
+        "totalExerciseReps": 0, "endLatitude": 45.712341321632266, "endLongitude":
+        9.714447911828756, "avgVerticalSpeed": 0.0, "avgElapsedDurationVerticalSpeed":
+        0.0, "type": "RWD_WALK", "messageIndex": 103, "endTimeGMT": "2026-10-28T19:26:43.0",
+        "startElevation": 279.0, "avgStepLength": 0.7505}, {"startTimeLocal": "2026-10-28T20:26:44.0",
+        "startTimeGMT": "2026-10-28T19:26:44.0", "startLatitude": 45.71232598274946,
+        "startLongitude": 9.714448414742947, "distance": 11.58, "duration": 12.0,
+        "movingDuration": 0.0, "elapsedDuration": 12.0, "elevationGain": 0.0, "elevationLoss":
+        0.0, "averageSpeed": 0.9649999737739563, "maxSpeed": 0.0, "calories": 3.0,
+        "bmrCalories": 0.0, "averageHR": 128.0, "maxHR": 133.0, "averageRunCadence":
+        0.0, "maxRunCadence": 0.0, "averagePower": 0.0, "maxPower": 0.0, "normalizedPower":
+        37.0, "totalExerciseReps": 0, "endLatitude": 45.712246522307396, "endLongitude":
+        9.714451180770993, "avgVerticalSpeed": 0.0, "avgElapsedDurationVerticalSpeed":
+        0.0, "type": "RWD_STAND", "messageIndex": 104, "endTimeGMT": "2026-10-28T19:26:55.0",
+        "startElevation": 279.0}, {"startTimeLocal": "2026-10-28T20:26:56.0", "startTimeGMT":
+        "2026-10-28T19:26:56.0", "startLatitude": 45.71224677376449, "startLongitude":
+        9.714451180770993, "distance": 3.71, "duration": 7.0, "movingDuration": 4.0,
+        "elapsedDuration": 7.0, "elevationGain": 0.0, "elevationLoss": 0.0, "averageSpeed":
+        0.5299999713897705, "averageMovingSpeed": 0.9275000095367432, "maxSpeed":
+        0.7839999794960023, "calories": 1.0, "bmrCalories": 0.0, "averageHR": 117.0,
+        "maxHR": 121.0, "averageRunCadence": 0.0, "maxRunCadence": 0.0, "averagePower":
+        0.0, "maxPower": 0.0, "normalizedPower": 12.0, "totalExerciseReps": 0, "endLatitude":
+        45.71227988228202, "endLongitude": 9.71445000730455, "avgVerticalSpeed": 0.0,
+        "avgElapsedDurationVerticalSpeed": 0.0, "type": "RWD_WALK", "messageIndex":
+        105, "endTimeGMT": "2026-10-28T19:27:02.0", "startElevation": 279.0}, {"startTimeLocal":
+        "2026-10-28T20:27:03.0", "startTimeGMT": "2026-10-28T19:27:03.0", "startLatitude":
+        45.712296310812235, "startLongitude": 9.714449504390359, "distance": 1.83,
+        "duration": 1.0, "elapsedDuration": 1.0, "elevationGain": 0.0, "elevationLoss":
+        0.0, "averageSpeed": 1.8300000429153442, "maxSpeed": 0.0, "calories": 0.0,
+        "bmrCalories": 0.0, "averageHR": 115.0, "maxHR": 115.0, "averageRunCadence":
+        0.0, "maxRunCadence": 0.0, "averagePower": 0.0, "maxPower": 0.0, "normalizedPower":
+        11.0, "totalExerciseReps": 0, "endLatitude": 45.712296310812235, "endLongitude":
+        9.714449504390359, "avgVerticalSpeed": 0.0, "type": "RWD_STAND", "messageIndex":
+        106, "endTimeGMT": "2026-10-28T19:27:03.0", "startElevation": 279.0}, {"startTimeLocal":
+        "2026-10-28T20:27:04.0", "startTimeGMT": "2026-10-28T19:27:04.0", "startLatitude":
+        45.71230351924896, "startLongitude": 9.714449252933264, "distance": 34.16,
+        "duration": 49.0, "movingDuration": 46.0, "elapsedDuration": 49.0, "elevationGain":
+        0.0, "elevationLoss": 0.0, "averageSpeed": 0.6970000267028809, "averageMovingSpeed":
+        0.7426086923350459, "maxSpeed": 0.9419999718666078, "calories": 3.0, "bmrCalories":
+        1.0, "averageHR": 108.0, "maxHR": 115.0, "averageRunCadence": 8.5625, "maxRunCadence":
+        84.0, "averagePower": 7.0, "maxPower": 68.0, "normalizedPower": 12.0, "strideLength":
+        488.50886121727433, "verticalOscillation": 5.340000152587891, "totalExerciseReps":
+        0, "endLatitude": 45.71224903687835, "endLongitude": 9.714451096951962, "avgVerticalSpeed":
+        0.0, "avgElapsedDurationVerticalSpeed": 0.0, "type": "RWD_WALK", "messageIndex":
+        107, "endTimeGMT": "2026-10-28T19:27:52.0", "startElevation": 279.0}, {"startTimeLocal":
+        "2026-10-28T20:27:53.0", "startTimeGMT": "2026-10-28T19:27:53.0", "startLatitude":
+        45.71226219646633, "startLongitude": 9.714450677856803, "distance": 9.64,
+        "duration": 21.0, "movingDuration": 0.0, "elapsedDuration": 21.0, "elevationGain":
+        0.0, "elevationLoss": 0.0, "averageSpeed": 0.45899999141693115, "maxSpeed":
+        0.0, "calories": 1.0, "bmrCalories": 1.0, "averageHR": 107.0, "maxHR": 109.0,
+        "averageRunCadence": 0.0, "maxRunCadence": 0.0, "averagePower": 0.0, "maxPower":
+        0.0, "normalizedPower": 0.0, "totalExerciseReps": 0, "endLatitude": 45.712250880897045,
+        "endLongitude": 9.71445101313293, "avgVerticalSpeed": 0.0, "avgElapsedDurationVerticalSpeed":
+        0.0, "type": "RWD_STAND", "messageIndex": 108, "endTimeGMT": "2026-10-28T19:28:13.0",
+        "startElevation": 279.0}, {"startTimeLocal": "2026-10-28T20:28:14.0", "startTimeGMT":
+        "2026-10-28T19:28:14.0", "startLatitude": 45.71223445236683, "startLongitude":
+        9.714451599866152, "distance": 11.55, "duration": 3.0, "movingDuration": 2.0,
+        "elapsedDuration": 3.0, "elevationGain": 0.0, "elevationLoss": 0.0, "averageSpeed":
+        3.8499999046325684, "averageMovingSpeed": 5.775000095367432, "maxSpeed": 1.2970000505447388,
+        "calories": 0.0, "bmrCalories": 0.0, "averageHR": 109.0, "maxHR": 111.0, "averageRunCadence":
+        45.328125, "maxRunCadence": 136.0, "averagePower": 49.0, "maxPower": 146.0,
+        "normalizedPower": 4.0, "groundContactTime": 431.0, "strideLength": 57.2,
+        "verticalOscillation": 5.729999923706055, "verticalRatio": 10.010000228881836,
+        "totalExerciseReps": 0, "endLatitude": 45.71214803494513, "endLongitude":
+        9.714465932920575, "avgVerticalSpeed": 0.0, "avgElapsedDurationVerticalSpeed":
+        0.0, "type": "RWD_WALK", "messageIndex": 109, "endTimeGMT": "2026-10-28T19:28:16.0",
+        "startElevation": 279.0, "avgStepLength": 0.5720000000000001}, {"startTimeLocal":
+        "2026-10-28T20:28:14.0", "startTimeGMT": "2026-10-28T19:28:14.0", "startLatitude":
+        45.71223445236683, "startLongitude": 9.714451599866152, "distance": 400.0,
+        "duration": 92.181, "movingDuration": 92.0, "elapsedDuration": 92.181, "elevationGain":
+        0.0, "elevationLoss": 0.0, "averageSpeed": 4.339000225067139, "averageMovingSpeed":
+        4.3478260869565215, "maxSpeed": 4.656000137329102, "calories": 25.0, "bmrCalories":
+        2.0, "averageHR": 139.0, "maxHR": 151.0, "averageRunCadence": 174.78125, "maxRunCadence":
+        184.0, "averagePower": 490.0, "maxPower": 580.0, "normalizedPower": 467.0,
+        "groundContactTime": 223.8000030517578, "strideLength": 142.59000244140626,
+        "verticalOscillation": 9.290000152587892, "verticalRatio": 6.539999961853027,
+        "totalExerciseReps": 0, "endLatitude": 45.712247025221586, "endLongitude":
+        9.714451180770993, "avgVerticalSpeed": 0.0, "avgElapsedDurationVerticalSpeed":
+        0.0, "type": "INTERVAL_ACTIVE", "messageIndex": 110, "lapIndexes": [21], "endTimeGMT":
+        "2026-10-28T19:29:46.0", "startElevation": 279.0, "avgStepLength": 1.4259000244140625},
+        {"startTimeLocal": "2026-10-28T20:28:17.0", "startTimeGMT": "2026-10-28T19:28:17.0",
+        "startLatitude": 45.712117943912745, "startLongitude": 9.714478086680174,
+        "distance": 817.77, "duration": 182.0, "movingDuration": 181.0, "elapsedDuration":
+        182.0, "elevationGain": 0.0, "elevationLoss": 0.0, "averageSpeed": 4.493000030517578,
+        "averageMovingSpeed": 4.51806640625, "maxSpeed": 5.636000156402588, "calories":
+        55.0, "bmrCalories": 4.0, "averageHR": 150.0, "maxHR": 166.0, "averageRunCadence":
+        182.65625, "maxRunCadence": 197.0, "averagePower": 517.0, "maxPower": 625.0,
+        "normalizedPower": 522.0, "groundContactTime": 208.39999389648438, "strideLength":
+        149.5300048828125, "verticalOscillation": 8.86999969482422, "verticalRatio":
+        6.099999904632568, "totalExerciseReps": 0, "endLatitude": 45.71221316233277,
+        "endLongitude": 9.714452605694532, "avgVerticalSpeed": 0.0, "avgElapsedDurationVerticalSpeed":
+        0.0, "type": "RWD_RUN", "messageIndex": 111, "endTimeGMT": "2026-10-28T19:31:18.0",
+        "startElevation": 279.0, "avgStepLength": 1.495300048828125}, {"startTimeLocal":
+        "2026-10-28T20:29:47.0", "startTimeGMT": "2026-10-28T19:29:47.0", "startLatitude":
+        45.71222481317818, "startLongitude": 9.714451935142279, "distance": 400.0,
+        "duration": 74.608, "movingDuration": 74.0, "elapsedDuration": 74.608, "elevationGain":
+        0.0, "elevationLoss": 0.0, "averageSpeed": 5.361000061035155, "averageMovingSpeed":
+        5.405405405405405, "maxSpeed": 5.636000156402588, "calories": 24.0, "bmrCalories":
+        2.0, "averageHR": 159.0, "maxHR": 166.0, "averageRunCadence": 193.203125,
+        "maxRunCadence": 197.0, "averagePower": 579.0, "maxPower": 625.0, "normalizedPower":
+        562.0, "groundContactTime": 188.60000610351562, "strideLength": 164.39000244140627,
+        "verticalOscillation": 8.680000305175781, "verticalRatio": 5.289999961853027,
+        "totalExerciseReps": 0, "endLatitude": 45.71222238242626, "endLongitude":
+        9.71445201896131, "avgVerticalSpeed": 0.0, "avgElapsedDurationVerticalSpeed":
+        0.0, "type": "INTERVAL_ACTIVE", "messageIndex": 112, "lapIndexes": [22], "endTimeGMT":
+        "2026-10-28T19:31:01.0", "startElevation": 279.0, "avgStepLength": 1.6439000244140627},
+        {"startTimeLocal": "2026-10-28T20:31:02.0", "startTimeGMT": "2026-10-28T19:31:02.0",
+        "startLatitude": 45.712203020229936, "startLongitude": 9.71445394679904, "distance":
+        130.0, "duration": 172.585, "movingDuration": 116.0, "elapsedDuration": 172.585,
+        "elevationGain": 0.0, "elevationLoss": 0.0, "averageSpeed": 0.753000020980835,
+        "averageMovingSpeed": 1.1206896551724137, "maxSpeed": 5.552000045776367, "calories":
+        26.0, "bmrCalories": 4.0, "averageHR": 124.0, "maxHR": 165.0, "averageRunCadence":
+        36.515625, "maxRunCadence": 196.0, "averagePower": 49.0, "maxPower": 602.0,
+        "normalizedPower": 320.0, "groundContactTime": 234.89999389648438, "strideLength":
+        113.6300048828125, "verticalOscillation": 6.079999923706055, "verticalRatio":
+        7.559999942779541, "totalExerciseReps": 0, "endLatitude": 45.712235290557146,
+        "endLongitude": 9.714451599866152, "avgVerticalSpeed": 0.0, "avgElapsedDurationVerticalSpeed":
+        0.0, "type": "INTERVAL_RECOVERY", "messageIndex": 113, "lapIndexes": [23],
+        "endTimeGMT": "2026-10-28T19:33:53.0", "startElevation": 279.0, "avgStepLength":
+        1.136300048828125}, {"startTimeLocal": "2026-10-28T20:31:19.0", "startTimeGMT":
+        "2026-10-28T19:31:19.0", "startLatitude": 45.71223453618586, "startLongitude":
+        9.714451599866152, "distance": 81.14, "duration": 99.0, "movingDuration":
+        90.0, "elapsedDuration": 99.0, "elevationGain": 0.0, "elevationLoss": 0.0,
+        "averageSpeed": 0.8199999928474427, "averageMovingSpeed": 0.9015555487738716,
+        "maxSpeed": 1.2039999961853027, "calories": 17.0, "bmrCalories": 2.0, "averageHR":
+        127.0, "maxHR": 156.0, "averageRunCadence": 33.40625, "maxRunCadence": 106.0,
+        "averagePower": 28.0, "maxPower": 102.0, "normalizedPower": 205.0, "strideLength":
+        147.2052601110497, "verticalOscillation": 5.490000152587891, "totalExerciseReps":
+        0, "endLatitude": 45.71228147484362, "endLongitude": 9.71445000730455, "avgVerticalSpeed":
+        0.0, "avgElapsedDurationVerticalSpeed": 0.0, "type": "RWD_WALK", "messageIndex":
+        114, "endTimeGMT": "2026-10-28T19:32:57.0", "startElevation": 279.0}, {"startTimeLocal":
+        "2026-10-28T20:32:58.0", "startTimeGMT": "2026-10-28T19:32:58.0", "startLatitude":
+        45.71228147484362, "startLongitude": 9.71445000730455, "distance": 6.01, "duration":
+        26.001, "movingDuration": 0.0, "elapsedDuration": 26.001, "elevationGain":
+        0.0, "elevationLoss": 0.0, "averageSpeed": 0.23100000619888306, "maxSpeed":
+        0.0, "calories": 1.0, "bmrCalories": 1.0, "averageHR": 106.0, "maxHR": 111.0,
+        "averageRunCadence": 0.0, "maxRunCadence": 0.0, "averagePower": 0.0, "maxPower":
+        0.0, "normalizedPower": 8.0, "totalExerciseReps": 0, "endLatitude": 45.71229941211641,
+        "endLongitude": 9.714449336752295, "avgVerticalSpeed": 0.0, "avgElapsedDurationVerticalSpeed":
+        0.0, "type": "RWD_STAND", "messageIndex": 115, "endTimeGMT": "2026-10-28T19:33:23.0",
+        "startElevation": 279.0}, {"startTimeLocal": "2026-10-28T20:33:24.0", "startTimeGMT":
+        "2026-10-28T19:33:24.0", "startLatitude": 45.71229086257517, "startLongitude":
+        9.714449672028422, "distance": 5.27, "duration": 8.999, "movingDuration":
+        6.0, "elapsedDuration": 8.999, "elevationGain": 0.0, "elevationLoss": 0.0,
+        "averageSpeed": 0.5860000252723694, "averageMovingSpeed": 0.878333330154419,
+        "maxSpeed": 1.8289999961853027, "calories": 1.0, "bmrCalories": 0.0, "averageHR":
+        109.0, "maxHR": 111.0, "averageRunCadence": 11.328125, "maxRunCadence": 34.0,
+        "averagePower": 16.0, "maxPower": 56.0, "normalizedPower": 8.0, "strideLength":
+        310.17700566072284, "verticalOscillation": 6.079999923706055, "totalExerciseReps":
+        0, "endLatitude": 45.712272422388196, "endLongitude": 9.714450258761644, "avgVerticalSpeed":
+        0.0, "avgElapsedDurationVerticalSpeed": 0.0, "type": "RWD_WALK", "messageIndex":
+        116, "endTimeGMT": "2026-10-28T19:33:32.0", "startElevation": 279.0}, {"startTimeLocal":
+        "2026-10-28T20:33:33.0", "startTimeGMT": "2026-10-28T19:33:33.0", "startLatitude":
+        45.712272422388196, "startLongitude": 9.714450258761644, "distance": 2.47,
+        "duration": 7.0, "movingDuration": 0.0, "elapsedDuration": 7.0, "elevationGain":
+        0.0, "elevationLoss": 0.0, "averageSpeed": 0.3529999852180481, "maxSpeed":
+        0.0, "calories": 0.0, "bmrCalories": 0.0, "averageHR": 108.0, "maxHR": 110.0,
+        "averageRunCadence": 0.0, "maxRunCadence": 0.0, "averagePower": 0.0, "maxPower":
+        0.0, "normalizedPower": 8.0, "totalExerciseReps": 0, "endLatitude": 45.712264543399215,
+        "endLongitude": 9.714450594037771, "avgVerticalSpeed": 0.0, "avgElapsedDurationVerticalSpeed":
+        0.0, "type": "RWD_STAND", "messageIndex": 117, "endTimeGMT": "2026-10-28T19:33:39.0",
+        "startElevation": 279.0}, {"startTimeLocal": "2026-10-28T20:33:40.0", "startTimeGMT":
+        "2026-10-28T19:33:40.0", "startLatitude": 45.71226638741791, "startLongitude":
+        9.71445051021874, "distance": 1.1, "duration": 8.0, "movingDuration": 3.0,
+        "elapsedDuration": 8.0, "elevationGain": 0.0, "elevationLoss": 0.0, "averageSpeed":
+        0.1379999965429306, "averageMovingSpeed": 0.3666666746139526, "maxSpeed":
+        0.38299998641014105, "calories": 0.0, "bmrCalories": 0.0, "averageHR": 110.0,
+        "maxHR": 111.0, "averageRunCadence": 29.625, "maxRunCadence": 100.0, "averagePower":
+        9.0, "maxPower": 68.0, "normalizedPower": 10.0, "strideLength": 27.848101869414123,
+        "verticalOscillation": 5.040000152587891, "totalExerciseReps": 0, "endLatitude":
+        45.71225926280022, "endLongitude": 9.714450761675835, "avgVerticalSpeed":
+        0.0, "avgElapsedDurationVerticalSpeed": 0.0, "type": "RWD_WALK", "messageIndex":
+        118, "endTimeGMT": "2026-10-28T19:33:47.0", "startElevation": 279.0}, {"startTimeLocal":
+        "2026-10-28T20:33:48.0", "startTimeGMT": "2026-10-28T19:33:48.0", "startLatitude":
+        45.712255323305726, "startLongitude": 9.714450929313898, "distance": 13.29,
+        "duration": 8.0, "movingDuration": 0.0, "elapsedDuration": 8.0, "elevationGain":
+        0.0, "elevationLoss": 0.0, "averageSpeed": 1.6610000133514404, "maxSpeed":
+        0.0, "calories": 0.0, "bmrCalories": 0.0, "averageHR": 109.0, "maxHR": 109.0,
+        "averageRunCadence": 0.0, "maxRunCadence": 0.0, "averagePower": 0.0, "maxPower":
+        0.0, "normalizedPower": 11.0, "totalExerciseReps": 0, "endLatitude": 45.7121410779655,
+        "endLongitude": 9.714468279853463, "avgVerticalSpeed": 0.0, "avgElapsedDurationVerticalSpeed":
+        0.0, "type": "RWD_STAND", "messageIndex": 119, "endTimeGMT": "2026-10-28T19:33:55.0",
+        "startElevation": 279.0}, {"startTimeLocal": "2026-10-28T20:33:54.0", "startTimeGMT":
+        "2026-10-28T19:33:54.0", "startLatitude": 45.71220017038286, "startLongitude":
+        9.714454365894198, "distance": 400.0, "duration": 91.065, "movingDuration":
+        89.0, "elapsedDuration": 91.065, "elevationGain": 0.0, "elevationLoss": 0.0,
+        "averageSpeed": 4.392000198364258, "averageMovingSpeed": 4.49438202247191,
+        "maxSpeed": 4.63700008392334, "calories": 25.0, "bmrCalories": 2.0, "averageHR":
+        138.0, "maxHR": 153.0, "averageRunCadence": 172.21875, "maxRunCadence": 187.0,
+        "averagePower": 495.0, "maxPower": 566.0, "normalizedPower": 481.0, "groundContactTime":
+        211.89999389648438, "strideLength": 147.5, "verticalOscillation": 9.330000305175782,
+        "verticalRatio": 6.320000171661377, "totalExerciseReps": 0, "endLatitude":
+        45.712191285565495, "endLongitude": 9.714455539360642, "avgVerticalSpeed":
+        0.0, "avgElapsedDurationVerticalSpeed": 0.0, "type": "INTERVAL_ACTIVE", "messageIndex":
+        120, "lapIndexes": [24], "endTimeGMT": "2026-10-28T19:35:25.0", "startElevation":
+        279.0, "avgStepLength": 1.475}, {"startTimeLocal": "2026-10-28T20:33:56.0",
+        "startTimeGMT": "2026-10-28T19:33:56.0", "startLatitude": 45.71211618371308,
+        "startLongitude": 9.714479008689523, "distance": 2.9, "duration": 1.0, "elapsedDuration":
+        1.0, "elevationGain": 0.0, "elevationLoss": 0.0, "averageSpeed": 2.900000095367431,
+        "maxSpeed": 0.9520000219345093, "calories": 0.0, "bmrCalories": 0.0, "averageHR":
+        113.0, "maxHR": 113.0, "averageRunCadence": 0.0, "maxRunCadence": 0.0, "averagePower":
+        0.0, "maxPower": 0.0, "normalizedPower": 4.0, "totalExerciseReps": 0, "endLatitude":
+        45.71211618371308, "endLongitude": 9.714479008689523, "avgVerticalSpeed":
+        0.0, "type": "RWD_WALK", "messageIndex": 121, "endTimeGMT": "2026-10-28T19:33:56.0",
+        "startElevation": 279.0}, {"startTimeLocal": "2026-10-28T20:33:57.0", "startTimeGMT":
+        "2026-10-28T19:33:57.0", "startLatitude": 45.71206790395081, "startLongitude":
+        9.714509770274162, "distance": 800.16, "duration": 182.0, "movingDuration":
+        180.0, "elapsedDuration": 182.0, "elevationGain": 0.0, "elevationLoss": 0.0,
+        "averageSpeed": 4.395999908447266, "averageMovingSpeed": 4.445333184136285,
+        "maxSpeed": 5.309000015258789, "calories": 55.0, "bmrCalories": 4.0, "averageHR":
+        149.0, "maxHR": 163.0, "averageRunCadence": 176.703125, "maxRunCadence": 192.0,
+        "averagePower": 514.0, "maxPower": 602.0, "normalizedPower": 519.0, "groundContactTime":
+        204.3000030517578, "strideLength": 152.69000244140625, "verticalOscillation":
+        9.20999984741211, "verticalRatio": 6.050000190734863, "totalExerciseReps":
+        0, "endLatitude": 45.712135545909405, "endLongitude": 9.714470123872161, "avgVerticalSpeed":
+        0.0, "avgElapsedDurationVerticalSpeed": 0.0, "type": "RWD_RUN", "messageIndex":
+        122, "endTimeGMT": "2026-10-28T19:36:58.0", "startElevation": 279.0, "avgStepLength":
+        1.5269000244140625}, {"startTimeLocal": "2026-10-28T20:35:26.0", "startTimeGMT":
+        "2026-10-28T19:35:26.0", "startLatitude": 45.71216949261725, "startLongitude":
+        9.71445880830288, "distance": 400.0, "duration": 78.716, "movingDuration":
+        77.0, "elapsedDuration": 78.716, "elevationGain": 0.0, "elevationLoss": 0.0,
+        "averageSpeed": 5.081999778747559, "averageMovingSpeed": 5.194805194805195,
+        "maxSpeed": 5.309000015258789, "calories": 25.0, "bmrCalories": 2.0, "averageHR":
+        159.0, "maxHR": 163.0, "averageRunCadence": 187.734375, "maxRunCadence": 192.0,
+        "averagePower": 555.0, "maxPower": 602.0, "normalizedPower": 545.0, "groundContactTime":
+        195.6999969482422, "strideLength": 158.69000244140625, "verticalOscillation":
+        9.1, "verticalRatio": 5.75, "totalExerciseReps": 0, "endLatitude": 45.71223118342459,
+        "endLongitude": 9.714451767504215, "avgVerticalSpeed": 0.0, "avgElapsedDurationVerticalSpeed":
+        0.0, "type": "INTERVAL_ACTIVE", "messageIndex": 123, "lapIndexes": [25], "endTimeGMT":
+        "2026-10-28T19:36:43.0", "startElevation": 279.0, "avgStepLength": 1.5869000244140625},
+        {"startTimeLocal": "2026-10-28T20:36:44.0", "startTimeGMT": "2026-10-28T19:36:44.0",
+        "startLatitude": 45.712208384647965, "startLongitude": 9.714453276246786,
+        "distance": 790.0, "duration": 342.147, "movingDuration": 334.0, "elapsedDuration":
+        378.921, "elevationGain": 0.0, "elevationLoss": 0.0, "averageSpeed": 2.309000015258789,
+        "averageMovingSpeed": 2.3652694610778444, "maxSpeed": 5.24399995803833, "calories":
+        73.0, "bmrCalories": 8.0, "averageHR": 123.0, "maxHR": 163.0, "averageRunCadence":
+        157.71875, "maxRunCadence": 188.0, "averagePower": 282.0, "maxPower": 573.0,
+        "normalizedPower": 321.0, "groundContactTime": 283.20001220703125, "strideLength":
+        91.50999755859375, "verticalOscillation": 8.380000305175782, "verticalRatio":
+        9.220000267028809, "totalExerciseReps": 0, "endLatitude": 45.71225741878152,
+        "endLongitude": 9.714450845494866, "avgVerticalSpeed": 0.0, "avgElapsedDurationVerticalSpeed":
+        0.0, "type": "INTERVAL_COOLDOWN", "messageIndex": 124, "lapIndexes": [26],
+        "endTimeGMT": "2026-10-28T19:42:26.0", "startElevation": 279.0, "avgStepLength":
+        0.9150999755859375}, {"startTimeLocal": "2026-10-28T20:36:59.0", "startTimeGMT":
+        "2026-10-28T19:36:59.0", "startLatitude": 45.712135545909405, "startLongitude":
+        9.714470123872161, "distance": 0.0, "duration": 1.001, "elapsedDuration":
+        1.001, "elevationGain": 0.0, "elevationLoss": 0.0, "averageSpeed": 0.0, "maxSpeed":
+        0.0, "calories": 0.0, "bmrCalories": 0.0, "averageHR": 155.0, "maxHR": 155.0,
+        "averageRunCadence": 0.0, "maxRunCadence": 0.0, "averagePower": 0.0, "maxPower":
+        0.0, "normalizedPower": 443.0, "totalExerciseReps": 0, "endLatitude": 45.712135545909405,
+        "endLongitude": 9.714470123872161, "avgVerticalSpeed": 0.0, "type": "RWD_WALK",
+        "messageIndex": 125, "endTimeGMT": "2026-10-28T19:36:59.0", "startElevation":
+        279.0}, {"startTimeLocal": "2026-10-28T20:37:00.0", "startTimeGMT": "2026-10-28T19:37:00.0",
+        "startLatitude": 45.712135545909405, "startLongitude": 9.714470123872161,
+        "distance": 6.02, "duration": 4.999, "movingDuration": 0.0, "elapsedDuration":
+        4.999, "elevationGain": 0.0, "elevationLoss": 0.0, "averageSpeed": 1.2039999961853027,
+        "maxSpeed": 0.0, "calories": 2.0, "bmrCalories": 0.0, "averageHR": 153.0,
+        "maxHR": 155.0, "averageRunCadence": 0.0, "maxRunCadence": 0.0, "averagePower":
+        0.0, "maxPower": 0.0, "normalizedPower": 383.0, "totalExerciseReps": 0, "endLatitude":
+        45.712110651656985, "endLongitude": 9.714482109993696, "avgVerticalSpeed":
+        0.0, "avgElapsedDurationVerticalSpeed": 0.0, "type": "RWD_STAND", "messageIndex":
+        126, "endTimeGMT": "2026-10-28T19:37:04.0", "startElevation": 279.0}, {"startTimeLocal":
+        "2026-10-28T20:37:05.0", "startTimeGMT": "2026-10-28T19:37:05.0", "startLatitude":
+        45.71210503578186, "startLongitude": 9.714485127478838, "distance": 5.81,
+        "duration": 4.001, "movingDuration": 3.0, "elapsedDuration": 4.001, "elevationGain":
+        0.0, "elevationLoss": 0.0, "averageSpeed": 1.4520000219345093, "averageMovingSpeed":
+        1.9366666475931804, "maxSpeed": 1.3250000476837158, "calories": 1.0, "bmrCalories":
+        0.0, "averageHR": 151.0, "maxHR": 151.0, "averageRunCadence": 0.0, "maxRunCadence":
+        0.0, "averagePower": 0.0, "maxPower": 0.0, "normalizedPower": 282.0, "totalExerciseReps":
+        0, "endLatitude": 45.71206346154213, "endLongitude": 9.714513206854463, "avgVerticalSpeed":
+        0.0, "avgElapsedDurationVerticalSpeed": 0.0, "type": "RWD_WALK", "messageIndex":
+        127, "endTimeGMT": "2026-10-28T19:37:08.0", "startElevation": 279.0}, {"startTimeLocal":
+        "2026-10-28T20:37:09.0", "startTimeGMT": "2026-10-28T19:37:09.0", "startLatitude":
+        45.71203647181392, "startLongitude": 9.714537095278502, "distance": 766.77,
+        "duration": 316.693, "movingDuration": 316.693, "elapsedDuration": 327.999,
+        "elevationGain": 0.0, "elevationLoss": 0.0, "averageSpeed": 2.4210000038146973,
+        "averageMovingSpeed": 2.421177721270346, "maxSpeed": 2.575000047683716, "calories":
+        65.0, "bmrCalories": 8.0, "averageHR": 121.0, "maxHR": 151.0, "averageRunCadence":
+        164.859375, "maxRunCadence": 168.0, "averagePower": 289.0, "maxPower": 307.0,
+        "normalizedPower": 286.0, "groundContactTime": 285.3999938964844, "strideLength":
+        89.82999877929689, "verticalOscillation": 8.35999984741211, "verticalRatio":
+        9.3100004196167, "totalExerciseReps": 0, "endLatitude": 45.712279714643955,
+        "endLongitude": 9.71445000730455, "avgVerticalSpeed": 0.0, "avgElapsedDurationVerticalSpeed":
+        0.0, "type": "RWD_RUN", "messageIndex": 128, "endTimeGMT": "2026-10-28T19:42:26.0",
+        "startElevation": 279.0, "avgStepLength": 0.8982999877929688}]}'
+    headers:
+      Cache-Control:
+      - no-cache, no-store, private
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json;charset=UTF-8
+      Date:
+      - Fri, 13 Nov 2026 10:25:51 GMT
+      Nel:
+      - '{"report_to":"cf-nel","success_fraction":0.01,"max_age":604800}'
+      Server:
+      - cloudflare
+      Transfer-Encoding:
+      - chunked
+      content-length:
+      - '105732'
+      pragma:
+      - no-cache
+    status:
+      code: 200
+      message: OK
+version: 1

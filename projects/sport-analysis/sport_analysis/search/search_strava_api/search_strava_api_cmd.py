@@ -2,7 +2,7 @@ from datetime import datetime
 
 import datetime_utils
 import speed_utils
-from garmin_connect_client import GarminConnectClient
+from garmin_connect_client import GarminConnectClient, MatchingActivityNotFound
 from garmin_connect_client.garmin_connect_token_managers import (
     FakeTestGarminConnectTokenManager,
     FileGarminConnectTokenManager,
@@ -22,10 +22,7 @@ from strava_client.strava_token_managers import (
 
 from ...base_cli_view import ConsoleAdapter
 from ...conf import settings
-from ...get.get_activity_urls.get_activity_urls_api_cmd import (
-    ActivityNotFound,
-    search_garmin_activity_matching_strava_activity,
-)
+from ...conf.settings_module import ROOT_DIR
 
 __all__ = [
     "SearchStravaApiCmd",
@@ -232,13 +229,23 @@ class SearchStravaApiCmd:
                 hr_band_msg = "[bold on red]??[/]"
                 matching_activities = None
                 if self.do_select_only_if_with_hr_band:
-                    try:
-                        matching_activities = search_garmin_activity_matching_strava_activity(
-                            strava_activity_id=summary["id"],
-                            strava_token_manager=self.strava_token_manager,
-                            garmin_connect_token_manager=self.garmin_connect_token_manager,
+                    garmin_token_manager = (
+                        self.garmin_connect_token_manager
+                        or FileGarminConnectTokenManager(
+                            token_file_path=ROOT_DIR / "garmin-connect-token.json"
                         )
-                    except ActivityNotFound as exc:
+                    )
+                    garmin = GarminConnectClient(token_manager=garmin_token_manager)
+                    try:
+
+                        matching_activities = (
+                            garmin.search_garmin_activity_matching_strava_activity(
+                                strava_activity_id=summary["id"],
+                                do_suppress_logs=False,
+                                strava_token_manager=self.strava_token_manager,
+                            )
+                        )
+                    except MatchingActivityNotFound as exc:
                         hr_band_msg = (
                             "[bold on red]Garmin matching activity not found[/]"
                         )

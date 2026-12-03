@@ -41,7 +41,7 @@ AUTO_OR_INT_PARAM_TYPE = AutoOrIntParamType()
     To interactively provide input for all options:
       $ san plot-simple-run
     All possible args, no questions:
-      $ san plot-simple-run 23309590263 -vs 19074660632 -vs 23226614861 -hatch Z0 -hatch Z1 --percentile-to-draw P98 --pace-plot-set-y-axis-bottom-to-slowest-pace-perc 3.5 --title 'Fosso BG' --figure-size 5.0 6.5 --dir '/tmp/output-images'
+      $ san plot-simple-run 23309590263 -vs 19074660632 -vs 23226614861 -hatch Z0 -hatch Z1 --percentile-to-draw P98 --pace-plot-clip-y-axis 3.5 --pace-plot-rolling-window-size 120 --without-hr-in-pace-plot -with-elev-in-pace-plot --custom-splits-distance AUTO --title 'Fosso BG' --figure-size 5.0 6.5 --dir '/tmp/output-images'
     """,
 )
 @click.argument(
@@ -49,6 +49,7 @@ AUTO_OR_INT_PARAM_TYPE = AutoOrIntParamType()
     # id (int) of Garmin activity to analyze or "LATEST" or "LATEST-3".
     "garmin-activity-id",
     nargs=1,
+    # TODO use the new ACTIVITY_ID_PARAM_TYPE as in print_typed_splits_api_cli.py and print_activity_urls_api_cli.py.
     type=ACTIVITY_ID_TYPE,
     # help="Garmin activity id or LATEST or LATEST-3",
     required=False,  # `click.argument` is required by default (unlike `click.option`).
@@ -263,7 +264,7 @@ def plot_simple_run_api_cli_view(
         text = "Optional NO HR IN PACE PLOT\n"
         instruction = " Skip adding HR line in the pace plot\n"
         instruction += (
-            "  Auto skipped when --activity-id-to-compare is given\n  > (y/N*) "
+            "  Auto skipped when --activity-id-to-compare is given\n  > (y/n*) "
         )
         do_skip_hr_in_pace_plot = questionary.confirm(
             text, default=False, instruction=instruction, style=QUESTIONARY_STYLE
@@ -365,12 +366,9 @@ def plot_simple_run_api_cli_view(
 
     # Optional arg: do_add_elev_to_pace_plot.
     if do_add_elev_to_pace_plot is None and not do_skip_any_questions:
-        text = "Optional ADD ELEVATION TO PACE PLOT\n"
+        text = "Optional ADD ELEVATION TO PACE PLOT?\n"
         instruction = "Forcibly add elevation line to the pace plot\n"
         instruction += " If None, the elevation is auto plotted when >300m"
-        # do_add_elev_to_pace_plot = questionary.confirm(
-        #     text, default=False, instruction=instruction
-        # ).unsafe_ask()
         do_add_elev_to_pace_plot = (
             # unsafe_ask() so it can be stopped with ctrl-c.
             # Cannot use `validate=<questionary.Validator subclass>` because that is for
@@ -505,7 +503,7 @@ def plot_simple_run_api_cli_view(
         elif do_add_elev_to_pace_plot is False:
             cli_msg += f" --without-elev-in-pace-plot"
         if custom_splits_distance:
-            cli_msg += f"--custom-splits-distance {custom_splits_distance}"
+            cli_msg += f" --custom-splits-distance {custom_splits_distance}"
         if title:
             cli_msg += f" --title '{title}'"
         if figure_size:

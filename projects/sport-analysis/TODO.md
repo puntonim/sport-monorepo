@@ -1,62 +1,39 @@
-- HR bars: non disegnare il 1 intervallo e escludilo dalle medie (con arg)
-- Note: 1st interval HR excluded as meaningless
-- poi taglia il pace sia in verticale sia in orizzontale
-- poi passa a print_intervals()
 
-- plot interval run
-  - crea 1 nuovo comando: plot-interval-run
-  - fallo funzionare con i 2 casi che ho negli sketch:
-        dist-interval: 8x1000m
-        time-interval: 16x1min
-  - introduci l'arg `intervals_plan`
-  - cancella il vecchio `plot_interval_run_api`
-  - potrebbe essere interessante gestire i confronti? magari solo i tempi,
-     oppure tempi e HR
-  - move find_matching_stream_start_and_end_indexes_for_typed_split() to Garmin lib
-  - nelle ripetute da dist diverse da 1000 (es. 400m) voglio leggere il passo oltre
-     al tempo
+- refactoring: usa ACTIVITY_ID_PARAM_TYPE al posto della vecchia ACTIVITY_ID_TYPE
+  Ho messo i commento in tutti i cli:
+  "# TODO use the new ACTIVITY_ID_PARAM_TYPE as in print_typed_splits_api_cli.py and print_activity_urls_api_cli.py."
+- commit e push
 
-- sketch per il interval run
-  - sistema time interval:
-    - pace con 2 barre:
-        specie di box plot: slow pace - fast pace
-        pace drop
-    - HR come nel dist interval
-    - HR zones come nel dist interval
-  - testalo con una vecchia corsa ad intervalli sui 1000m o 1000m
-  - sistema commenti e todo
+- autodetection for plot-interval-run
+  test e test generate
+- commit e push
 
-- evidenziare le domande in questionary, come fatto in plot-simple-run
-  E usa ">", come ho fatto in plot-simple-run
+- hr zones plot: scrivi quanti hh:mm:ss in ogni zona?
+- proporzioni tra le righe nella figure configurabili via kwargs
+- interfaccia HTML per generare la cli (da cui fare copia/incolla nel terminale)
+- punk colors?
+- san print-activity strava-123
+  console print summary e details
 
-- Infine usa il nuovo ACTIVITY_ID_PARAM_TYPE, come in get-activity-urls, 
-  per tutti i comandi che ora usano LATEST (cioè i comandi plot, facendo attenz che
-  plot-run deve supportare solo LATEST-RUN e non LATEST-RIDE)
-  E usa default: LATEST in tutte le activity-id di questionary?
+--------------
 
-- darker colors for HR zones in plot-simple-run?
-  Colors are in plot.base_plot.MixinHrPlot._plot_hr_zones_mixin
-
-- move base_plot.make_png_file_path() to utils/file_system_utils
-
+- move base_plot.make_png_file_path() to utils/file_system_utils?
 - UserWarning: Attempt to set non-positive xlim on a log-scaled axis will be ignored.
   in interval run
 
 
 - usa ConsoleAdapterMock() come in test_search_strava_api_cmd.py?
-- san print-activity strava-123
-  console print summary e details
 
-- Unire piu comandi:
-    plot-run: che unisce plot-simple-run, plot-interval-run
-    plot-ride: che unisce plot-climb-ride, plot-simple-ride
-  Oppure, usare sempre questionary:
-   san
-    o plot
-    o get-activity-urls
-    o search-strava
-    o count-strava (e rinomina il comando `san count` in `san count-strava` )
-   e dopo aver scelto plot:
+- san print-activity garmin-123
+  che fa un console print summary e details
+
+- Main menu in questionary:
+   $ san
+    o plot (a run or a ride)
+    o print (Garmin Typed Splits, strava and garmin urls)
+    o search (search Strava)
+    o count (count Strava)  TODO rinomina il comando `san count` in `san count-strava` )
+   e dopo aver scelto plot, sottomenu:
     o plot-simple-run
     o plot-interval-run
     o plot-simple-ride

@@ -314,7 +314,7 @@ class PlotSimpleRunApiCmd(
                 x=xdata_distance,
                 y1=ydata_elevation,
                 color="gray",
-                alpha=0.1,
+                alpha=0.2,
             )
             atwinx_elev.get_yaxis().set_visible(False)
             # Annotate the max elevation.
@@ -345,6 +345,7 @@ class PlotSimpleRunApiCmd(
                 horizontalalignment="center",
                 path_effects=self.PATH_EFFECTS,
             )
+            atwinx_elev.set_ylim(bottom=min(ydata_elevation) * 0.9)
 
         ## SECONDARY activities (plot their PACE).
         # Tracking the max distance.
