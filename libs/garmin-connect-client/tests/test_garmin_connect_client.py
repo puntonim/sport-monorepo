@@ -2,6 +2,10 @@ from datetime import datetime
 from statistics import mean
 
 import pytest
+from strava_client.strava_token_managers import (
+    AwsParameterStoreStravaTokenManager,
+    FakeTestStravaTokenManager,
+)
 
 from garmin_connect_client import (
     ActivityTypeUnknown,
@@ -13,7 +17,7 @@ from garmin_connect_client.garmin_connect_token_managers import (
     FileGarminConnectTokenManager,
 )
 
-from .conftest import is_vcr_record_mode
+from .conftest import is_vcr_enabled, is_vcr_record_mode
 
 TEST_ACTIVITIES = [
     # 0.
@@ -82,7 +86,7 @@ class TestListActivities:
         self.token_mgr = (
             # Use the regular file token manager when recording vcr episodes.
             FileGarminConnectTokenManager()
-            if is_vcr_record_mode()
+            if is_vcr_record_mode() or not is_vcr_enabled()
             # And using a fake test token (expiration in 3999) when replaying episodes.
             else FakeTestGarminConnectTokenManager()
         )
@@ -135,7 +139,7 @@ class TestGetActivitySummary:
         self.token_mgr = (
             # Use the regular file token manager when recording vcr episodes.
             FileGarminConnectTokenManager()
-            if is_vcr_record_mode()
+            if is_vcr_record_mode() or not is_vcr_enabled()
             # And using a fake test token (expiration in 3999) when replaying episodes.
             else FakeTestGarminConnectTokenManager()
         )
@@ -200,7 +204,7 @@ class TestGetActivityDetails:
         self.token_mgr = (
             # Use the regular file token manager when recording vcr episodes.
             FileGarminConnectTokenManager()
-            if is_vcr_record_mode()
+            if is_vcr_record_mode() or not is_vcr_enabled()
             # And using a fake test token (expiration in 3999) when replaying episodes.
             else FakeTestGarminConnectTokenManager()
         )
@@ -443,7 +447,7 @@ class TestDownloadFitContent:
         self.token_mgr = (
             # Use the regular file token manager when recording vcr episodes.
             FileGarminConnectTokenManager()
-            if is_vcr_record_mode()
+            if is_vcr_record_mode() or not is_vcr_enabled()
             # And using a fake test token (expiration in 3999) when replaying episodes.
             else FakeTestGarminConnectTokenManager()
         )
@@ -504,7 +508,7 @@ class TestGetActivityTypedSplits:
         token_mgr = (
             # Use the regular file token manager when recording vcr episodes.
             FileGarminConnectTokenManager()
-            if is_vcr_record_mode()
+            if is_vcr_record_mode() or not is_vcr_enabled()
             # And using a fake test token (expiration in 3999) when replaying episodes.
             else FakeTestGarminConnectTokenManager()
         )
@@ -614,7 +618,7 @@ class TestGetActivitySplits:
         self.token_mgr = (
             # Use the regular file token manager when recording vcr episodes.
             FileGarminConnectTokenManager()
-            if is_vcr_record_mode()
+            if is_vcr_record_mode() or not is_vcr_enabled()
             # And using a fake test token (expiration in 3999) when replaying episodes.
             else FakeTestGarminConnectTokenManager()
         )
@@ -666,7 +670,7 @@ class TestGetLatestActivity:
         self.token_mgr = (
             # Use the regular file token manager when recording vcr episodes.
             FileGarminConnectTokenManager()
-            if is_vcr_record_mode()
+            if is_vcr_record_mode() or not is_vcr_enabled()
             # And using a fake test token (expiration in 3999) when replaying episodes.
             else FakeTestGarminConnectTokenManager()
         )
@@ -711,7 +715,7 @@ class TestSearchActivities:
         self.token_mgr = (
             # Use the regular file token manager when recording vcr episodes.
             FileGarminConnectTokenManager()
-            if is_vcr_record_mode()
+            if is_vcr_record_mode() or not is_vcr_enabled()
             # And using a fake test token (expiration in 3999) when replaying episodes.
             else FakeTestGarminConnectTokenManager()
         )
@@ -823,3 +827,50 @@ class TestSearchActivities:
             n_results=33,
         )
         assert len(response.data) == 33
+
+
+class TestSearchGarminActivityMatchingStravaActivity:
+    TOKEN_JSON_PARAMETER_STORE_KEY_PATH = (
+        "/strava-facade-api/production/strava-api-token-json"
+    )
+    CLIENT_ID_PARAMETER_STORE_KEY_PATH = (
+        "/strava-facade-api/production/strava-api-client-id"
+    )
+    CLIENT_SECRET_PARAMETER_STORE_KEY_PATH = (
+        "/strava-facade-api/production/strava-api-client-secret"
+    )
+
+    def setup_method(self):
+        self.garmin_token_mgr = (
+            # Use the regular file token manager when recording vcr episodes.
+            FileGarminConnectTokenManager()
+            if is_vcr_record_mode() or not is_vcr_enabled()
+            # And using a fake test token (expiration in 3999) when replaying episodes.
+            else FakeTestGarminConnectTokenManager()
+        )
+        self.strava_token_mgr = (
+            # Use AWS Param Store token manager when recording vcr episodes.
+            AwsParameterStoreStravaTokenManager(
+                self.TOKEN_JSON_PARAMETER_STORE_KEY_PATH,
+                self.CLIENT_ID_PARAMETER_STORE_KEY_PATH,
+                self.CLIENT_SECRET_PARAMETER_STORE_KEY_PATH,
+            )
+            if is_vcr_record_mode() or not is_vcr_enabled()
+            # And using a fake test token (expiration in 3999) when replaying episodes.
+            else FakeTestStravaTokenManager()
+        )
+
+    def test_happy_flow(self):
+        client = GarminConnectClient(self.garmin_token_mgr)
+        strava_activity_id = 14038286532
+        garmin_activity_id = 18689027868
+
+        matching_activities = client.search_garmin_activity_matching_strava_activity(
+            strava_activity_id,
+            do_suppress_logs=True,
+            strava_token_manager=self.strava_token_mgr,
+        )
+        assert (
+            matching_activities.garmin_activity_dict["activityId"] == garmin_activity_id
+        )
+        assert matching_activities.strava_activity_dict["id"] == strava_activity_id

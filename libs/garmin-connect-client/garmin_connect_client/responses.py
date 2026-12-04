@@ -21,6 +21,7 @@ __all__ = [
     "ActivitySplitsResponse",
     "MetricsCountReminder",
     "DateIsoFormatError",
+    "MatchingActivitiesResponse",
 ]
 
 
@@ -737,6 +738,16 @@ class DownloadFitContentResponse(BaseGarminResponse):
             )
 
         return data_stream
+
+
+class MatchingActivitiesResponse(BaseGarminResponse):
+    """
+    See docstring in GarminConnectClient.search_garmin_activity_matching_strava_activity().
+    """
+
+    def __init__(self, garmin_activity_dict: dict, strava_activity_dict: dict):
+        self.garmin_activity_dict = garmin_activity_dict
+        self.strava_activity_dict = strava_activity_dict
 
 
 class BaseGarminResponseException(Exception): ...

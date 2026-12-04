@@ -16,6 +16,8 @@ dependencies = [
     #  download_fit_content(<id>) which is not a recommended method.
     "garmin-fit-sdk (>=21.158.0,<22.0.0)",
     "log-utils @ git+https://github.com/puntonim/utils-monorepo#subdirectory=log-utils",
+    # strava-client is required by search_garmin_activity_matching_strava_activity().
+    "strava-client[aws-parameter-store] @ ../../libs/strava-client",
 ]
 
 [build-system]

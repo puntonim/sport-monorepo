@@ -94,7 +94,8 @@ def before_record_request(request):
     """
     # Do not record any interaction with the token endpoint.
     if (
-        "sso.garmin.com" in request.uri
+        "strava.com/oauth/token" in request.uri
+        or "sso.garmin.com" in request.uri
         or "oauth" in request.uri
         or "thegarth" in request.uri
     ):

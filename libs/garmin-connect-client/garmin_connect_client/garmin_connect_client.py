@@ -76,9 +76,11 @@ assert response.data["activityName"] == "Limone Piemonte Trail Running"
 ```
 """
 
+from collections import namedtuple
 from datetime import date, datetime
 from typing import Any
 
+import datetime_utils
 import garth
 import log_utils as logger
 from garminconnect import Garmin, GarminConnectAuthenticationError
@@ -94,6 +96,7 @@ from .responses import (
     ActivityTypedSplitsResponse,
     DownloadFitContentResponse,
     ListActivitiesResponse,
+    MatchingActivitiesResponse,
     SearchActivitiesResponse,
 )
 
@@ -1044,6 +1047,60 @@ class GarminConnectClient:
         )
         return DownloadFitContentResponse(zip_data)
 
+    def search_garmin_activity_matching_strava_activity(
+        self,
+        strava_activity_id: int,
+        do_suppress_logs: bool = False,
+        strava_token_manager=None,
+    ) -> MatchingActivitiesResponse:
+        """
+        Search the matching Garmin activity for the given Strava activity id.
+
+        Args:
+            strava_activity_id: eg. 14038286532.
+            do_suppress_logs: if True, it does not print any log statement.
+            strava_token_manager: use FakeTestStravaTokenManager when
+             replaying VCR episodes.
+        """
+        # IMP: mind that this method requires the lib strava-client.
+
+        # Local import to avoid circular imports.
+        from strava_client import StravaClient
+
+        strava = StravaClient(strava_token_manager.get_access_token())
+        strava_activity_details_resp = strava.get_activity_details(strava_activity_id)
+        start_date_strava = datetime_utils.parse_datetime_arg(
+            strava_activity_details_resp.data["start_date"],  # GMT.
+            is_type_none_allowed=False,
+            is_naive_allowed=False,
+        )
+
+        garmin_list_activities_resp: ListActivitiesResponse = self.list_activities(
+            start_date_strava
+        )
+        for garmin_activity_dict in garmin_list_activities_resp.get_activities():
+            start_date_garmin = datetime_utils.parse_datetime_arg(
+                garmin_activity_dict["startTimeGMT"] + "+00:00",
+                is_type_none_allowed=False,
+                is_naive_allowed=False,
+            )
+            # If the start ts are very close (less than 1 min), match found.
+            if abs((start_date_strava - start_date_garmin).total_seconds()) < 60:
+                if not do_suppress_logs:
+                    logger.info(
+                        f"Matching Garmin activity id: {garmin_activity_dict['activityId']}"
+                    )
+                    logger.info(
+                        f"https://connect.garmin.com/modern/activity/{garmin_activity_dict['activityId']}"
+                    )
+                return MatchingActivitiesResponse(
+                    garmin_activity_dict=garmin_activity_dict,
+                    strava_activity_dict=strava_activity_details_resp.data,
+                )
+        if not do_suppress_logs:
+            logger.info("Matching Garmin activity not found")
+        raise MatchingActivityNotFound("Matching Garmin activity not found")
+
 
 class BaseGarminConnectClientException(Exception):
     pass
@@ -1064,3 +1121,6 @@ class ActivityTypeUnknown(BaseGarminConnectClientException):
                 f"Valid values: {' | '.join(GarminConnectClient.GARMIN_ACTIVITY_FOR_SEARCH_FILTER)}"
             )
         super().__init__(message)
+
+
+class MatchingActivityNotFound(BaseGarminConnectClientException): ...
