@@ -2,6 +2,14 @@
 ** SPORT MONOREPO: STRAVA CLIENT **
 ===================================
 
+⛔🤑 UPDATE: STRAVA API REQUIRES PAID SUBSCRIPTION!!!!!!!
+Starting mid 2026 Strava decided that a paid subscription is required in order to
+ use their API.
+The only request in this client that still works on a free subscription is:
+ `get_streams()`.
+
+---
+
 With Strava token stored to a **local file**:
 ```py
 from pathlib import Path
@@ -101,6 +109,16 @@ def handle_api_rate_limit_error(fn):
                 #  1000 per day: resets at midnight UTC.
                 #  https://developers.strava.com/docs/rate-limits/
                 raise StravaApiRateLimitExceeded from exc
+            elif exc.response.status_code == 403:
+                # Get the message in the current exception.
+                msg = (exc.args[0:1] or ("",))[0]
+                msg += "\n⛔ Paid Strava subscription required??"
+                msg += (
+                    "\n🤑 If you are on a free subscription, you should know that you"
+                    " need a Strava paid subscription to use Strap API (nimiq)"
+                )
+                # Set the new message in the current exception.
+                exc.args = (msg,) + exc.args[1:]
             raise
 
     return closure

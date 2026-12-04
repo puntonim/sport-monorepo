@@ -1,6 +1,16 @@
 **Sport monorepo: Strava Client**
 ==================================
 
+**⛔🤑 UPDATE: STRAVA API REQUIRES PAID SUBSCRIPTION!!!!!!!**
+
+Starting mid 2026 Strava decided that a paid subscription is required in order to
+ use their API.
+
+The only request in this client that still works on a free subscription is:
+ `get_streams()`.
+
+---
+
 Just a Python client for Strava API.\
 It supports 2 types of auth:
  - Strava token stored to a local file;
@@ -16,6 +26,7 @@ API v3 docs:
     15-minute intervals corresponding to 0, 15, 30 and 45 minutes after the hour:
     https://developers.strava.com/docs/rate-limits/
  - Webhooks: https://developers.strava.com/docs/webhooks/
+
 
 
 Usage

@@ -2,6 +2,7 @@ from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 
 import pytest
+import requests
 
 from strava_client import (
     ActivityNotFound,
@@ -107,6 +108,16 @@ class TestListActivities:
         assert len(response.data) == 3
         assert response.data[0]["name"] == "Lunch Run"
         assert response.data[0]["id"] == 14241623406
+
+    def test_no_subscription(self):
+        # Note: to record this you need NOT be on a Strava paid subscription.
+        #  And you cannot use FakeTestStravaTokenManager() because it would give
+        #  a different response
+        client = StravaClient(self.token_mgr.get_access_token())
+        with pytest.raises(requests.exceptions.HTTPError):
+            client.list_activities(
+                n_results_per_page=3,
+            )
 
     def test_after_ts_datetime(self):
         client = StravaClient(self.token_mgr.get_access_token())
@@ -1641,6 +1652,10 @@ class TestGetStreams:
             assert stream["original_size"]
             assert stream["resolution"]
             assert stream["data"]
+        # Note: mind that the indexes in response.data will change in every
+        #  response, so these assertions are not fool-proof. To make the fool-proof I
+        #  I should not rely on index but search for the one with the right type, like
+        #  "type": "latlng"
         assert response.get_moving_stream() == response.data[0]["data"]
         assert response.get_latlng_stream() == response.data[1]["data"]
         assert response.get_distance_stream() == response.data[2]["data"]

@@ -1,0 +1,63 @@
+interactions:
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+    method: GET
+    uri: https://www.strava.com/api/v3/athlete/activities?per_page=3
+  response:
+    body:
+      string: '{"message": "Forbidden", "errors": [{"resource": "Application", "field":
+        "Status", "code": "Inactive"}]}'
+    headers:
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Fri, 04 Dec 2026 15:09:45 GMT
+      Transfer-Encoding:
+      - chunked
+      Via:
+      - 1.1 73dc4163c5d709eb7fc618a6b2f07c24.cloudfront.net (CloudFront)
+      X-Amz-Cf-Id:
+      - HJv59lnSJkZGkXTqGOicFXyYoiNP8SY9Wnq1e2Y0RTGbiqAC7PXe4A==
+      X-Amz-Cf-Pop:
+      - MXP53-P2
+      X-Cache:
+      - Error from cloudfront
+      cache-control:
+      - no-cache
+      content-length:
+      - '96'
+      referrer-policy:
+      - strict-origin-when-cross-origin
+      server:
+      - istio-envoy
+      status:
+      - 403 Forbidden
+      vary:
+      - Accept, X-Requested-With, Origin
+      x-content-type-options:
+      - nosniff
+      x-download-options:
+      - noopen
+      x-envoy-upstream-service-time:
+      - '25'
+      x-frame-options:
+      - DENY
+      x-permitted-cross-domain-policies:
+      - none
+      x-request-id:
+      - c8de8b39-b88b-4455-a9fe-818ec64e89df
+      x-xss-protection:
+      - 1; mode=block
+    status:
+      code: 403
+      message: Forbidden
+version: 1
