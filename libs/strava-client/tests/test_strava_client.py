@@ -86,6 +86,34 @@ class TestFileToken:
         assert response.data[0]["id"] == 14241623406
 
 
+class TestGetLatestActivity:
+    # TODO extend these tests. I only wrote one (and not even recorded the VCR cassette)
+    #  because I do not have a paid Strava subscription (so I can't use their API).
+    def setup_method(self):
+        self.token_mgr = (
+            # Use AWS Param Store token manager when recording vcr episodes.
+            AwsParameterStoreStravaTokenManager(
+                TOKEN_JSON_PARAMETER_STORE_KEY_PATH,
+                CLIENT_ID_PARAMETER_STORE_KEY_PATH,
+                CLIENT_SECRET_PARAMETER_STORE_KEY_PATH,
+            )
+            if is_vcr_record_mode()
+            # And using a fake test token (expiration in 3999) when replaying episodes.
+            else FakeTestStravaTokenManager()
+        )
+
+    def test_happy_flow(self):
+        # TODO I have NOT recorded this VCR cassette as I do not have a paid Strava
+        #  subscription atm (so I can't use their API), but instead I just cloned an
+        #  existing cassette.
+
+        client = StravaClient(self.token_mgr.get_access_token())
+        activity = client.get_latest_activity(nth=3, activity_type="WeightTraining")
+
+        assert activity["name"] == "Back, shoulders, calisthenics"
+        assert activity["id"] == 16734012247
+
+
 class TestListActivities:
     def setup_method(self):
         self.token_mgr = (

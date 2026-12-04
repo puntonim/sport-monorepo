@@ -169,6 +169,62 @@ class StravaClient:
         self._access_token = access_token
 
     @handle_api_rate_limit_error
+    def get_latest_activity(
+        self,
+        nth: int = 0,  # The Nth latest, eg. 0 for LATEST, 3 for LATEST-3.
+        # One of self.STRAVA_ACTIVITY_TYPES, case-insensitive.
+        activity_type: str | None = None,
+        do_suppress_logs: bool = False,
+    ) -> dict:
+        """
+        Get the Nth latest activity, of the given type (eg. "Ride") if given, in Strava.
+
+        Note: this method is just a shortcut for list_activities(n_results_per_page=...)
+         plus a filter on the response, like response.filter(activity_type=...).
+
+        Args:
+            nth: the Nth latest, eg. 0 for LATEST, 3 for LATEST-3.
+            activity_type: one of self.STRAVA_ACTIVITY_TYPES. Eg. Ride | Run.
+            do_suppress_logs: if True, it does not print any log statement.
+        """
+        strava_activity_dict = None
+
+        if not activity_type:
+            response: ListActivitiesResponse = self.list_activities(
+                n_results_per_page=abs(nth) + 1,
+            )
+            strava_activity_dict = response.data[-1]
+        else:
+            page_n = 1
+            i = 0
+            while True:
+                response: ListActivitiesResponse = self.list_activities(
+                    n_results_per_page=100, page_n=page_n
+                )
+                n = len(response.data)
+
+                for activity in response.filter(activity_type=activity_type):
+                    if i == nth:
+                        strava_activity_dict = activity
+                        break
+                    i += 1
+
+                if strava_activity_dict or n < 100:
+                    break
+                page_n += 1
+
+        if not strava_activity_dict:
+            raise ActivityNotFound
+
+        if not do_suppress_logs:
+            logger.info(
+                f"LATEST{'-' + str(nth) if nth else ''}"
+                f" {activity_type + ' ' if activity_type else ''}Strava activity:"
+                f" https://www.strava.com/activities/{strava_activity_dict['id']}"
+            )
+        return strava_activity_dict
+
+    @handle_api_rate_limit_error
     def list_activities(
         self,
         after_ts: datetime | str | int | float | None = None,  # Inclusive.
