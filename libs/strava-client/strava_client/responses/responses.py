@@ -16,6 +16,7 @@ __all__ = [
     "CreatedActivity",
     "StreamNotFound",
     "SegmentResponse",
+    "MatchingActivitiesResponse",
 ]
 
 
@@ -393,6 +394,16 @@ class SegmentResponse(BaseJsonResponse):
     # IMP: do NOT assign values to INSTANCE attrs here at class-level, but only type
     #  annotations. If you assign values they become CLASS attrs.
     data: dict[str, Any]
+
+
+class MatchingActivitiesResponse:
+    """
+    See docstring in StravaClient.search_strava_activity_matching_garmin_activity().
+    """
+
+    def __init__(self, garmin_activity_dict: dict, strava_activity_dict: dict):
+        self.garmin_activity_dict = garmin_activity_dict
+        self.strava_activity_dict = strava_activity_dict
 
 
 class BaseJsonResponseException(Exception):

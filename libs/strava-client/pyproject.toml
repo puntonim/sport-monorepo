@@ -13,6 +13,8 @@ dependencies = [
     "log-utils @ git+https://github.com/puntonim/utils-monorepo#subdirectory=log-utils",
     "gis-utils @ git+https://github.com/puntonim/utils-monorepo#subdirectory=gis-utils",
     "speed-utils @ git+https://github.com/puntonim/utils-monorepo#subdirectory=speed-utils",
+    # garmin-connect-client is required by search_strava_activity_matching_garmin_activity().
+    "garmin-connect-client @ ../../libs/garmin-connect-client",
 ]
 
 [build-system]

@@ -95,7 +95,12 @@ def before_record_request(request):
     Redact sensitive information.
     """
     # Do not record requests to Strava token endpoint.
-    if "strava.com/oauth/token" in request.uri:
+    if (
+        "strava.com/oauth/token" in request.uri
+        or "sso.garmin.com" in request.uri
+        or "oauth" in request.uri
+        or "thegarth" in request.uri
+    ):
         return None
     # Do not record requests to AWS Parameter Store.
     elif re.search(r"ssm\.[a-zA-Z0-9-]+\.amazonaws.com", request.uri):

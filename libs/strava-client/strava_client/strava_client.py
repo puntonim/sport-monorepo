@@ -75,6 +75,7 @@ from .responses.responses import (
     ActivityDetailsResponse,
     CreatedActivity,
     ListActivitiesResponse,
+    MatchingActivitiesResponse,
     SegmentResponse,
     StreamsResponse,
     UpdatedActivity,
@@ -652,6 +653,78 @@ class StravaClient:
     #
     #     return response
 
+    @handle_api_rate_limit_error
+    def search_strava_activity_matching_garmin_activity(
+        self,
+        garmin_activity_id: int,
+        do_suppress_logs: bool = False,
+        garmin_connect_token_manager=None,
+    ) -> MatchingActivitiesResponse:
+        """
+        Search the matching Strava activity for the given Garmin activity id.
+
+        Args:
+            garmin_activity_id: eg. 18689027868.
+            do_suppress_logs: if True, it does not print any log statement.
+            strava_token_manager: use FakeTestStravaTokenManager when
+             replaying VCR episodes.
+            garmin_connect_token_manager: use FakeTestGarminConnectTokenManager when
+             replaying VCR episodes.
+        """
+        # IMP: mind that this method requires the lib garmin-connect-client.
+
+        # Local import to avoid circular imports.
+        from garmin_connect_client import GarminConnectClient
+
+        garmin = GarminConnectClient(garmin_connect_token_manager)
+        garmin_activity_summary_response = garmin.get_activity_summary(
+            garmin_activity_id
+        )
+        start_date_garmin = datetime_utils.parse_datetime_arg(
+            garmin_activity_summary_response.data["summaryDTO"]["startTimeGMT"]
+            + "+00:00",
+            is_type_none_allowed=False,
+            is_naive_allowed=False,
+        )
+
+        strava_list_activities_response: ListActivitiesResponse = self.list_activities(
+            after_ts=start_date_garmin - timedelta(seconds=5 * 60),
+            before_ts=start_date_garmin + timedelta(seconds=5 * 60),
+            n_results_per_page=1,
+        )
+
+        if len(strava_list_activities_response.data) == 1:
+            strava_activity_dict = strava_list_activities_response.data[0]
+            start_date_strava = datetime_utils.parse_datetime_arg(
+                strava_activity_dict["start_date"],
+                is_type_none_allowed=False,
+                is_naive_allowed=False,
+            )
+            # If the start ts are very close (less than 1 min), match found.
+            if abs((start_date_strava - start_date_garmin).total_seconds()) < 60:
+                if not do_suppress_logs:
+                    logger.info(
+                        f"Matching Strava activity id: {strava_activity_dict['id']}"
+                    )
+                    logger.info(
+                        f"https://www.strava.com/activities/{strava_activity_dict['id']}"
+                    )
+                return MatchingActivitiesResponse(
+                    garmin_activity_dict=garmin_activity_summary_response.data,
+                    strava_activity_dict=strava_activity_dict,
+                )
+        elif len(strava_list_activities_response.data) > 1:
+            if not do_suppress_logs:
+                logger.info(
+                    "Multiple Strava activities matched the same start timestamp, weird!"
+                )
+            raise MultipleMatchingActivitiesFound(
+                "Multiple Strava activities matched the same start timestamp, weird!"
+            )
+        if not do_suppress_logs:
+            logger.info("Matching Strava activity not found")
+        raise ActivityNotFound("Matching Strava activity not found")
+
 
 class BaseStravaClientException(Exception):
     pass
@@ -729,3 +802,6 @@ class StravaApiRateLimitExceeded(BaseStravaClientException):
             f" Docs: https://developers.strava.com/docs/rate-limits/"
         )
         super().__init__(self.msg)
+
+
+class MultipleMatchingActivitiesFound(BaseStravaClientException): ...

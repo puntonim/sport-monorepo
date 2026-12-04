@@ -3,6 +3,10 @@ from zoneinfo import ZoneInfo
 
 import pytest
 import requests
+from garmin_connect_client.garmin_connect_token_managers import (
+    FakeTestGarminConnectTokenManager,
+    FileGarminConnectTokenManager,
+)
 
 from strava_client import (
     ActivityNotFound,
@@ -25,7 +29,7 @@ from strava_client.strava_token_managers import (
     FileStravaTokenManager,
 )
 
-from .conftest import is_vcr_record_mode
+from .conftest import is_vcr_enabled, is_vcr_record_mode
 
 TOKEN_JSON_PARAMETER_STORE_KEY_PATH = (
     "/strava-facade-api/production/strava-api-token-json"
@@ -47,7 +51,7 @@ class TestParamStoreToken:
                 CLIENT_ID_PARAMETER_STORE_KEY_PATH,
                 CLIENT_SECRET_PARAMETER_STORE_KEY_PATH,
             )
-            if is_vcr_record_mode()
+            if is_vcr_record_mode() or not is_vcr_enabled()
             # And using a fake test token (expiration in 3999) when replaying episodes.
             else FakeTestStravaTokenManager()
         )
@@ -71,7 +75,7 @@ class TestFileToken:
                 client_secret="XXX",
                 token_json_file_path=ROOT_DIR / "strava-api-token.json",
             )
-            if is_vcr_record_mode()
+            if is_vcr_record_mode() or not is_vcr_enabled()
             # And using a fake test token (expiration in 3999) when replaying episodes.
             else FakeTestStravaTokenManager()
         )
@@ -97,7 +101,7 @@ class TestGetLatestActivity:
                 CLIENT_ID_PARAMETER_STORE_KEY_PATH,
                 CLIENT_SECRET_PARAMETER_STORE_KEY_PATH,
             )
-            if is_vcr_record_mode()
+            if is_vcr_record_mode() or not is_vcr_enabled()
             # And using a fake test token (expiration in 3999) when replaying episodes.
             else FakeTestStravaTokenManager()
         )
@@ -123,7 +127,7 @@ class TestListActivities:
                 CLIENT_ID_PARAMETER_STORE_KEY_PATH,
                 CLIENT_SECRET_PARAMETER_STORE_KEY_PATH,
             )
-            if is_vcr_record_mode()
+            if is_vcr_record_mode() or not is_vcr_enabled()
             # And using a fake test token (expiration in 3999) when replaying episodes.
             else FakeTestStravaTokenManager()
         )
@@ -336,7 +340,7 @@ class TestListActivitiesResponseFilter:
                 CLIENT_ID_PARAMETER_STORE_KEY_PATH,
                 CLIENT_SECRET_PARAMETER_STORE_KEY_PATH,
             )
-            if is_vcr_record_mode()
+            if is_vcr_record_mode() or not is_vcr_enabled()
             # And using a fake test token (expiration in 3999) when replaying episodes.
             else FakeTestStravaTokenManager()
         )
@@ -1386,7 +1390,7 @@ class TestGetActivityDetails:
                 CLIENT_ID_PARAMETER_STORE_KEY_PATH,
                 CLIENT_SECRET_PARAMETER_STORE_KEY_PATH,
             )
-            if is_vcr_record_mode()
+            if is_vcr_record_mode() or not is_vcr_enabled()
             # And using a fake test token (expiration in 3999) when replaying episodes.
             else FakeTestStravaTokenManager()
         )
@@ -1413,7 +1417,7 @@ class TestGetActivityDetailsSegment:
                 CLIENT_ID_PARAMETER_STORE_KEY_PATH,
                 CLIENT_SECRET_PARAMETER_STORE_KEY_PATH,
             )
-            if is_vcr_record_mode()
+            if is_vcr_record_mode() or not is_vcr_enabled()
             # And using a fake test token (expiration in 3999) when replaying episodes.
             else FakeTestStravaTokenManager()
         )
@@ -1547,7 +1551,7 @@ class TestUpdateActivity:
                 CLIENT_ID_PARAMETER_STORE_KEY_PATH,
                 CLIENT_SECRET_PARAMETER_STORE_KEY_PATH,
             )
-            if is_vcr_record_mode()
+            if is_vcr_record_mode() or not is_vcr_enabled()
             # And using a fake test token (expiration in 3999) when replaying episodes.
             else FakeTestStravaTokenManager()
         )
@@ -1579,7 +1583,7 @@ class TestCreateActivity:
                 CLIENT_ID_PARAMETER_STORE_KEY_PATH,
                 CLIENT_SECRET_PARAMETER_STORE_KEY_PATH,
             )
-            if is_vcr_record_mode()
+            if is_vcr_record_mode() or not is_vcr_enabled()
             # And using a fake test token (expiration in 3999) when replaying episodes.
             else FakeTestStravaTokenManager()
         )
@@ -1656,7 +1660,7 @@ class TestGetStreams:
                 CLIENT_ID_PARAMETER_STORE_KEY_PATH,
                 CLIENT_SECRET_PARAMETER_STORE_KEY_PATH,
             )
-            if is_vcr_record_mode()
+            if is_vcr_record_mode() or not is_vcr_enabled()
             # And using a fake test token (expiration in 3999) when replaying episodes.
             else FakeTestStravaTokenManager()
         )
@@ -1718,7 +1722,7 @@ class TestGetSegment:
                 CLIENT_ID_PARAMETER_STORE_KEY_PATH,
                 CLIENT_SECRET_PARAMETER_STORE_KEY_PATH,
             )
-            if is_vcr_record_mode()
+            if is_vcr_record_mode() or not is_vcr_enabled()
             # And using a fake test token (expiration in 3999) when replaying episodes.
             else FakeTestStravaTokenManager()
         )
@@ -1755,6 +1759,43 @@ class TestGetSegment:
             client.get_segment(99999999999956100)
 
 
+class TestSearchStravaActivityMatchingGarminActivity:
+    def setup_method(self):
+        self.garmin_token_mgr = (
+            # Use the regular file token manager when recording vcr episodes.
+            FileGarminConnectTokenManager()
+            if is_vcr_record_mode() or not is_vcr_enabled()
+            # And using a fake test token (expiration in 3999) when replaying episodes.
+            else FakeTestGarminConnectTokenManager()
+        )
+        self.strava_token_mgr = (
+            # Use AWS Param Store token manager when recording vcr episodes.
+            AwsParameterStoreStravaTokenManager(
+                TOKEN_JSON_PARAMETER_STORE_KEY_PATH,
+                CLIENT_ID_PARAMETER_STORE_KEY_PATH,
+                CLIENT_SECRET_PARAMETER_STORE_KEY_PATH,
+            )
+            if is_vcr_record_mode() or not is_vcr_enabled()
+            # And using a fake test token (expiration in 3999) when replaying episodes.
+            else FakeTestStravaTokenManager()
+        )
+
+    def test_happy_flow(self):
+        client = StravaClient(self.strava_token_mgr.get_access_token())
+        strava_activity_id = 14038286532
+        garmin_activity_id = 18689027868
+
+        matching_activities = client.search_strava_activity_matching_garmin_activity(
+            garmin_activity_id,
+            do_suppress_logs=True,
+            garmin_connect_token_manager=self.garmin_token_mgr,
+        )
+        assert matching_activities.strava_activity_dict["id"] == strava_activity_id
+        assert (
+            matching_activities.garmin_activity_dict["activityId"] == garmin_activity_id
+        )
+
+
 class TestRateLimit:
     def setup_method(self):
         self.token_mgr = (
@@ -1764,7 +1805,7 @@ class TestRateLimit:
                 CLIENT_ID_PARAMETER_STORE_KEY_PATH,
                 CLIENT_SECRET_PARAMETER_STORE_KEY_PATH,
             )
-            if is_vcr_record_mode()
+            if is_vcr_record_mode() or not is_vcr_enabled()
             # And using a fake test token (expiration in 3999) when replaying episodes.
             else FakeTestStravaTokenManager()
         )
