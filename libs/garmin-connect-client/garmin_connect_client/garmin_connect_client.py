@@ -123,6 +123,7 @@ class GarminConnectClient:
         "resort_snowboarding",
         "road_biking",
         "running",
+        "track_running",
         "snow_shoe_ws",
         "strength_training",
         "trail_running",
@@ -746,6 +747,38 @@ class GarminConnectClient:
         data: dict = self.garmin.get_activity_splits(activity_id)
         return ActivitySplitsResponse(data)
 
+    def get_latest_activity(
+        self,
+        nth: int = 0,  # The Nth latest, eg. 0 for LATEST, 3 for LATEST-3.
+        # One of self.GARMIN_ACTIVITY_FOR_SEARCH_FILTER, also lower case.
+        activity_type: str | None = None,
+        do_suppress_logs: bool = False,
+    ) -> dict:
+        """
+        Get the Nth latest activity, of the given type (eg. "cycling") if given, in Garmin.
+        The returned dict is the same as in search_activities().
+
+        Note: this method is just a shortcut for search_activities(n_results=..., activity_type=...).
+
+        Args:
+            nth: the Nth latest, eg. 0 for LATEST, 3 for LATEST-3.
+            activity_type: one of GARMIN_ACTIVITY_FOR_SEARCH_FILTER in
+             garmin-connect-client. Eg. running, cycling.
+            do_suppress_logs: if True, it does not print any log statement.
+        """
+        kwargs = {"n_results": abs(nth) + 1}
+        if activity_type:
+            kwargs["activity_type"] = activity_type
+        response: SearchActivitiesResponse = self.search_activities(**kwargs)
+        garmin_activity_dict = response.data[-1]
+        if not do_suppress_logs:
+            logger.info(
+                f"LATEST{'-' + str(nth) if nth else ''}"
+                f" {activity_type + ' ' if activity_type else ''}Garmin activity:"
+                f" https://connect.garmin.com/app/activity/{garmin_activity_dict['activityId']}"
+            )
+        return garmin_activity_dict
+
     def search_activities(
         self,
         text: str | None = None,
@@ -1022,5 +1055,12 @@ class InvalidDate(BaseGarminConnectClientException):
 
 
 class ActivityTypeUnknown(BaseGarminConnectClientException):
-    def __init__(self, activity_type):
+    def __init__(self, activity_type, message: str | None = None):
         self.activity_type = activity_type
+
+        if message is None:
+            message = (
+                f"Not a valid value for the Garmin activity type filter: {activity_type}\n"
+                f"Valid values: {' | '.join(GarminConnectClient.GARMIN_ACTIVITY_FOR_SEARCH_FILTER)}"
+            )
+        super().__init__(message)

@@ -661,6 +661,51 @@ class TestGetActivitySplits:
         assert 100 < response.splits[17]["distance"] < 1000
 
 
+class TestGetLatestActivity:
+    def setup_method(self):
+        self.token_mgr = (
+            # Use the regular file token manager when recording vcr episodes.
+            FileGarminConnectTokenManager()
+            if is_vcr_record_mode()
+            # And using a fake test token (expiration in 3999) when replaying episodes.
+            else FakeTestGarminConnectTokenManager()
+        )
+
+    def test_happy_flow(self):
+        client = GarminConnectClient(self.token_mgr)
+        response = client.get_latest_activity(
+            # nth=2,
+            # activity_type="running",
+        )
+        assert response["activityId"] == 25260297065
+        assert response["activityType"]["typeKey"] == "strength_training"
+
+    def test_latest_minus_3(self):
+        client = GarminConnectClient(self.token_mgr)
+        response = client.get_latest_activity(
+            nth=3,
+            # activity_type="running",
+        )
+        assert response["activityId"] == 25218746825
+        assert response["activityType"]["typeKey"] == "track_running"
+
+    def test_latest_run_minus_1(self):
+        client = GarminConnectClient(self.token_mgr)
+        response = client.get_latest_activity(
+            nth=1,
+            activity_type="running",
+        )
+        assert response["activityId"] == 25218746825
+        assert response["activityType"]["typeKey"] == "track_running"
+
+    def test_activity_type_unknown(self):
+        client = GarminConnectClient(self.token_mgr)
+        with pytest.raises(ActivityTypeUnknown):
+            client.get_latest_activity(
+                activity_type="XXX",
+            )
+
+
 class TestSearchActivities:
     def setup_method(self):
         self.token_mgr = (
