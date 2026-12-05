@@ -405,6 +405,14 @@ class MatchingActivitiesResponse:
         self.garmin_activity_dict = garmin_activity_dict
         self.strava_activity_dict = strava_activity_dict
 
+    @property
+    def garmin_activity_id(self):
+        return self.garmin_activity_dict["activityId"]
+
+    @property
+    def strava_activity_id(self):
+        return self.strava_activity_dict["id"]
+
 
 class BaseJsonResponseException(Exception):
     pass

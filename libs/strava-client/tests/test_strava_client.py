@@ -3,11 +3,6 @@ from zoneinfo import ZoneInfo
 
 import pytest
 import requests
-from garmin_connect_client.garmin_connect_token_managers import (
-    FakeTestGarminConnectTokenManager,
-    FileGarminConnectTokenManager,
-)
-
 from strava_client import (
     ActivityNotFound,
     AfterTsInTheFuture,
@@ -27,6 +22,11 @@ from strava_client.strava_token_managers import (
     AwsParameterStoreStravaTokenManager,
     FakeTestStravaTokenManager,
     FileStravaTokenManager,
+)
+
+from garmin_connect_client.garmin_connect_token_managers import (
+    FakeTestGarminConnectTokenManager,
+    FileGarminConnectTokenManager,
 )
 
 from .conftest import is_vcr_enabled, is_vcr_record_mode
@@ -1790,10 +1790,8 @@ class TestSearchStravaActivityMatchingGarminActivity:
             do_suppress_logs=True,
             garmin_connect_token_manager=self.garmin_token_mgr,
         )
-        assert matching_activities.strava_activity_dict["id"] == strava_activity_id
-        assert (
-            matching_activities.garmin_activity_dict["activityId"] == garmin_activity_id
-        )
+        assert matching_activities.strava_activity_id == strava_activity_id
+        assert matching_activities.garmin_activity_id == garmin_activity_id
 
 
 class TestRateLimit:

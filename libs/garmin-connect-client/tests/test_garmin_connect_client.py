@@ -870,7 +870,5 @@ class TestSearchGarminActivityMatchingStravaActivity:
             do_suppress_logs=True,
             strava_token_manager=self.strava_token_mgr,
         )
-        assert (
-            matching_activities.garmin_activity_dict["activityId"] == garmin_activity_id
-        )
-        assert matching_activities.strava_activity_dict["id"] == strava_activity_id
+        assert matching_activities.garmin_activity_id == garmin_activity_id
+        assert matching_activities.strava_activity_id == strava_activity_id

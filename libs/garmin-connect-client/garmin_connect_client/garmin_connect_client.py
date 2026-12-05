@@ -76,7 +76,6 @@ assert response.data["activityName"] == "Limone Piemonte Trail Running"
 ```
 """
 
-from collections import namedtuple
 from datetime import date, datetime
 from typing import Any
 
@@ -84,6 +83,11 @@ import datetime_utils
 import garth
 import log_utils as logger
 from garminconnect import Garmin, GarminConnectAuthenticationError
+from strava_client.strava_token_managers import (
+    AwsParameterStoreStravaTokenManager,
+    FakeTestStravaTokenManager,
+    FileStravaTokenManager,
+)
 
 from .garmin_connect_token_managers import (
     FileGarminConnectTokenManager,
@@ -105,6 +109,7 @@ __all__ = [
     "GarminConnectClient",
     "InvalidDate",
     "BaseGarminConnectClientException",
+    "MatchingActivityNotFound",
 ]
 
 
@@ -1051,7 +1056,12 @@ class GarminConnectClient:
         self,
         strava_activity_id: int,
         do_suppress_logs: bool = False,
-        strava_token_manager=None,
+        strava_token_manager: (
+            AwsParameterStoreStravaTokenManager
+            | FileStravaTokenManager
+            | FakeTestStravaTokenManager
+            | None
+        ) = None,
     ) -> MatchingActivitiesResponse:
         """
         Search the matching Garmin activity for the given Strava activity id.
@@ -1066,6 +1076,24 @@ class GarminConnectClient:
 
         # Local import to avoid circular imports.
         from strava_client import StravaClient
+
+        TOKEN_JSON_PARAMETER_STORE_KEY_PATH = (
+            "/strava-facade-api/production/strava-api-token-json"
+        )
+        CLIENT_ID_PARAMETER_STORE_KEY_PATH = (
+            "/strava-facade-api/production/strava-api-client-id"
+        )
+        CLIENT_SECRET_PARAMETER_STORE_KEY_PATH = (
+            "/strava-facade-api/production/strava-api-client-secret"
+        )
+        strava_token_manager = (
+            strava_token_manager
+            or AwsParameterStoreStravaTokenManager(
+                TOKEN_JSON_PARAMETER_STORE_KEY_PATH,
+                CLIENT_ID_PARAMETER_STORE_KEY_PATH,
+                CLIENT_SECRET_PARAMETER_STORE_KEY_PATH,
+            )
+        )
 
         strava = StravaClient(strava_token_manager.get_access_token())
         strava_activity_details_resp = strava.get_activity_details(strava_activity_id)

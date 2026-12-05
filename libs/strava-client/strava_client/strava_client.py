@@ -71,6 +71,11 @@ import log_utils as logger
 import requests
 from datetime_utils import datetime_utils
 
+from garmin_connect_client.garmin_connect_token_managers import (
+    FakeTestGarminConnectTokenManager,
+    FileGarminConnectTokenManager,
+)
+
 from .responses.responses import (
     ActivityDetailsResponse,
     CreatedActivity,
@@ -658,7 +663,9 @@ class StravaClient:
         self,
         garmin_activity_id: int,
         do_suppress_logs: bool = False,
-        garmin_connect_token_manager=None,
+        garmin_connect_token_manager: (
+            FileGarminConnectTokenManager | FakeTestGarminConnectTokenManager | None
+        ) = None,
     ) -> MatchingActivitiesResponse:
         """
         Search the matching Strava activity for the given Garmin activity id.
