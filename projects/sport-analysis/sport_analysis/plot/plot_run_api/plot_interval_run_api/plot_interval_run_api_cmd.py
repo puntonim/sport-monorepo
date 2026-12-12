@@ -177,7 +177,7 @@ class PlotIntervalRunApiCmd(
         """
         super().__init__(garmin_connect_token_manager)
 
-        # Parse activity_id.
+        # Parse and validate activity_id.
         self.activity_id: ActivityId = activity_id
         if not isinstance(activity_id, ActivityId):
             self.activity_id = ActivityId.make_from_string(
@@ -187,6 +187,8 @@ class PlotIntervalRunApiCmd(
                 # To allow LATEST-RIDE | LATEST-RIDE-3.
                 do_allow_latest_activity_type_ride=False,
             )
+        # Computed later on.
+        self.garmin_activity_id = None
 
         self.do_use_garmin_typed_splits = do_use_garmin_typed_splits
         self.time_or_pace_bars_plot = time_or_pace_bars_plot
@@ -198,6 +200,7 @@ class PlotIntervalRunApiCmd(
         self.do_show_speed_threshold_autodetection = (
             do_show_speed_threshold_autodetection
         )
+        self.garmin_connect_token_manager = garmin_connect_token_manager
         self.strava_token_manager = (
             strava_token_manager
             or AwsParameterStoreStravaTokenManager(
@@ -209,7 +212,6 @@ class PlotIntervalRunApiCmd(
 
         # Computed later on.
         self.speed_threshold_autodetection = None
-        self.garmin_activity_id = None
 
         # The arg is str, but soon we are parsing it and casting to list[IntervalSpecs].
         self.intervals_plan_str = intervals_plan
@@ -1337,7 +1339,7 @@ class PlotIntervalRunApiCmd(
 
     def plot(self, save_to_png_file_path: Path | str | None = None):
         self.garmin_activity_id, _ = self.activity_id.get_garmin_activity_id(
-            garmin_connect_token_manager=self.garmin._token_manager,
+            garmin_connect_token_manager=self.garmin_connect_token_manager,
             strava_token_manager=self.strava_token_manager,
         )
         self.print_activity_urls(

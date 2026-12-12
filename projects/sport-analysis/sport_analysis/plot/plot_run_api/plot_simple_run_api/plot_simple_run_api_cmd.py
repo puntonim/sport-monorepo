@@ -23,8 +23,13 @@ from matplotlib.figure import Figure
 from matplotlib.legend_handler import HandlerTuple
 from rich import box
 from rich.table import Table
+from strava_client.strava_token_managers import (
+    AwsParameterStoreStravaTokenManager,
+    FakeTestStravaTokenManager,
+    FileStravaTokenManager,
+)
 
-from ....base_cli_view import ConsoleAdapter
+from ....base_cli_view import ActivityId, ConsoleAdapter
 from ....conf import settings
 from ... import base_api, base_plot
 from ...base_plot import (
@@ -65,9 +70,8 @@ class PlotSimpleRunApiCmd(
 
     def __init__(
         self,
-        # id (int) of Garmin activity to analyze or ("LATEST", 0) or ("LATEST", -3).
-        garmin_activity_id: int | tuple[str, int],
-        prev_runs_activity_ids_to_compare: Sequence[int] | None = None,
+        activity_id: ActivityId | str,
+        prev_runs_activity_ids_to_compare: Sequence[ActivityId | str] | None = None,
         percentile_to_draw: PERCENTILE_TO_DRAW_ENUM | str | None = None,
         # List of HR zones that are "disabled" by hatching (drawing 45deg grey lines).
         hr_zones_to_hatch: Sequence[str] | None = None,
@@ -83,11 +87,24 @@ class PlotSimpleRunApiCmd(
         garmin_connect_token_manager: (
             FileGarminConnectTokenManager | FakeTestGarminConnectTokenManager | None
         ) = None,
+        strava_token_manager: (
+            AwsParameterStoreStravaTokenManager
+            | FileStravaTokenManager
+            | FakeTestStravaTokenManager
+            | None
+        ) = None,
     ):
         """
         Args:
-            garmin_activity_id: id (int) of Garmin activity to analyze or ("LATEST", 0)
-             or ("LATEST", -3).
+            activity_id: an ActivityId instance, examples:
+             ActivityId.make_from_string("garmin-11313479371")
+             ActivityId.make_from_string("g-11313479371")
+             ActivityId.make_from_string("strava-9240064780")
+             ActivityId.make_from_string("s-9240064780")
+             ActivityId.make_from_string("LATEST")
+             ActivityId.make_from_string("LATEST-3")
+             ActivityId.make_from_string("LATEST-RUN")
+             ActivityId.make_from_string("LATEST-RIDE-3")
             prev_runs_activity_ids_to_compare: list of previous activities (runs) to
              compare to the given activity.
             percentile_to_draw: either P80 or P98 to draw as vertical line on the
@@ -115,10 +132,24 @@ class PlotSimpleRunApiCmd(
             figure_size: width height; customize the figure size, eg. (3.0, 5.5).
             garmin_connect_token_manager: use FakeTestGarminConnectTokenManager when
              replaying VCR episodes.
+            strava_token_manager: use FakeTestStravaTokenManager when
+             replaying VCR episodes.
         """
         super().__init__(garmin_connect_token_manager)
 
-        self.garmin_activity_id = garmin_activity_id
+        # Parse and validate activity_id.
+        self.activity_id: ActivityId = activity_id
+        if not isinstance(activity_id, ActivityId):
+            self.activity_id = ActivityId.make_from_string(
+                str(activity_id),
+                # To allow LATEST-RUN | LATEST-RUN-3.
+                do_allow_latest_activity_type_run=True,
+                # To allow LATEST-RIDE | LATEST-RIDE-3.
+                do_allow_latest_activity_type_ride=False,
+            )
+        # Computed later on.
+        self.garmin_activity_id = None
+
         self.prev_runs_activity_ids_to_compare = (
             prev_runs_activity_ids_to_compare or tuple()
         )
@@ -132,6 +163,15 @@ class PlotSimpleRunApiCmd(
         if self.prev_runs_activity_ids_to_compare:
             self.do_skip_hr_in_pace_plot = True
         self.do_add_elev_to_pace_plot = do_add_elev_to_pace_plot
+        self.garmin_connect_token_manager = garmin_connect_token_manager
+        self.strava_token_manager = (
+            strava_token_manager
+            or AwsParameterStoreStravaTokenManager(
+                settings.TOKEN_JSON_PARAMETER_STORE_KEY_PATH,
+                settings.CLIENT_ID_PARAMETER_STORE_KEY_PATH,
+                settings.CLIENT_SECRET_PARAMETER_STORE_KEY_PATH,
+            )
+        )
 
         # custom_splits validation.
         self.custom_splits_distance = custom_splits_distance
@@ -886,23 +926,33 @@ class PlotSimpleRunApiCmd(
         console.print(table)
 
     def plot(self, save_to_png_file_path: Path | str | None = None):
-        ## Find the actual Garmin activity, if the garmin id arg was LATEST or LATEST-3.
-        original_garmin_activity_id_arg = self.garmin_activity_id
-        if (
-            # original_garmin_activity_id_arg is a tuple like ("LATEST", 0) or ("LATEST", -3).
-            isinstance(original_garmin_activity_id_arg, tuple)
-            and original_garmin_activity_id_arg[0] == "LATEST"
-        ):
-            # Get N-most recent running activity from Garmin API.
-            self.garmin_activity_id = self._api_search_activities(
-                activity_type="running",
-                n_results=abs(original_garmin_activity_id_arg[1]) + 1,
-            )[-1]
+        self.garmin_activity_id, _ = self.activity_id.get_garmin_activity_id(
+            garmin_connect_token_manager=self.garmin_connect_token_manager,
+            strava_token_manager=self.strava_token_manager,
+        )
         self.print_activity_urls(
-            original_activity_id_arg=original_garmin_activity_id_arg,
+            original_activity_id_arg=self.activity_id.original_text,
             garmin_activity_id=self.garmin_activity_id,
             activity_txt_to_print="run",
         )
+
+        # Convert all activity ids in self.prev_runs_activity_ids_to_compare.
+        _ids = []
+        for activity_id in self.prev_runs_activity_ids_to_compare:
+            if not isinstance(activity_id, ActivityId):
+                activity_id = ActivityId.make_from_string(
+                    str(activity_id),
+                    # To allow LATEST-RUN | LATEST-RUN-3.
+                    do_allow_latest_activity_type_run=True,
+                    # To allow LATEST-RIDE | LATEST-RIDE-3.
+                    do_allow_latest_activity_type_ride=False,
+                )
+            garmin_activity_id, _ = activity_id.get_garmin_activity_id(
+                garmin_connect_token_manager=self.garmin_connect_token_manager,
+                strava_token_manager=self.strava_token_manager,
+            )
+            _ids.append(garmin_activity_id)
+        self.prev_runs_activity_ids_to_compare = _ids
 
         ## Collect summary and details for MAIN and SECONDARY activities.
         for activity_id in [self.garmin_activity_id] + [

@@ -41,7 +41,7 @@ class TestPlotSimpleRideApi:
     def test_generate_sample_image(self):
         garmin_activity_id = TEST_ACTIVITIES[0]["garmin_activity_id"]
         p = PlotSimpleRideApiCmd(
-            garmin_activity_id,
+            f"g-{garmin_activity_id}",
             title="Verdellino - Adda 20km",
             garmin_connect_token_manager=self.garmin_token_mgr,
         )
@@ -52,7 +52,7 @@ class TestPlotSimpleRideApi:
         with pytest.raises(TypeError):
             PlotSimpleRideApiCmd()
         p = PlotSimpleRideApiCmd(
-            TEST_ACTIVITIES[0]["garmin_activity_id"],
+            f"g-{TEST_ACTIVITIES[0]['garmin_activity_id']}",
             garmin_connect_token_manager=self.garmin_token_mgr,
         )
         p.plot(
@@ -60,21 +60,59 @@ class TestPlotSimpleRideApi:
             / f"{inspect.currentframe().f_code.co_qualname}.png"
         )
 
-    def test_latest_1(self):
-        garmin_activity_id = ("LATEST", -1)
+    def test_latest_32(self):
+        activity_id = "LATEST-32"
         p = PlotSimpleRideApiCmd(
-            garmin_activity_id,
+            activity_id,
             garmin_connect_token_manager=self.garmin_token_mgr,
         )
         p.plot(
             save_to_png_file_path=self.png_file_root
             / f"{inspect.currentframe().f_code.co_qualname}.png"
         )
+
+    def test_latest_ride(self):
+        activity_id = "LATEST-RIDE"
+        p = PlotSimpleRideApiCmd(
+            activity_id,
+            garmin_connect_token_manager=self.garmin_token_mgr,
+        )
+        p.plot(
+            save_to_png_file_path=self.png_file_root
+            / f"{inspect.currentframe().f_code.co_qualname}.png"
+        )
+
+    def test_latest_ride_5(self):
+        activity_id = "LATEST-RIDE-5"
+        p = PlotSimpleRideApiCmd(
+            activity_id,
+            garmin_connect_token_manager=self.garmin_token_mgr,
+        )
+        p.plot(
+            save_to_png_file_path=self.png_file_root
+            / f"{inspect.currentframe().f_code.co_qualname}.png"
+        )
+
+    def test_latest_run(self):
+        activity_id = "LATEST-RUN-5"
+        with pytest.raises(ValueError):
+            PlotSimpleRideApiCmd(
+                activity_id,
+                garmin_connect_token_manager=self.garmin_token_mgr,
+            )
+
+    def test_latest_run_3(self):
+        activity_id = "LATEST-RUN-3"
+        with pytest.raises(ValueError):
+            PlotSimpleRideApiCmd(
+                activity_id,
+                garmin_connect_token_manager=self.garmin_token_mgr,
+            )
 
     def test_all_zones_hatched(self):
         garmin_activity_id = TEST_ACTIVITIES[0]["garmin_activity_id"]
         p = PlotSimpleRideApiCmd(
-            garmin_activity_id,
+            f"g-{garmin_activity_id}",
             hr_zones_to_hatch=("z5", "Z0", "z1", "z2", "z4", "Z3"),
             garmin_connect_token_manager=self.garmin_token_mgr,
         )
@@ -86,7 +124,7 @@ class TestPlotSimpleRideApi:
     def test_percentile_p80(self):
         garmin_activity_id = TEST_ACTIVITIES[0]["garmin_activity_id"]
         p = PlotSimpleRideApiCmd(
-            garmin_activity_id,
+            f"g-{garmin_activity_id}",
             percentile_to_draw="P80",
             garmin_connect_token_manager=self.garmin_token_mgr,
         )
@@ -98,7 +136,7 @@ class TestPlotSimpleRideApi:
     def test_percentile_p98(self):
         garmin_activity_id = TEST_ACTIVITIES[0]["garmin_activity_id"]
         p = PlotSimpleRideApiCmd(
-            garmin_activity_id,
+            f"g-{garmin_activity_id}",
             percentile_to_draw="p98",
             garmin_connect_token_manager=self.garmin_token_mgr,
         )
@@ -111,7 +149,7 @@ class TestPlotSimpleRideApi:
         garmin_activity_id = TEST_ACTIVITIES[0]["garmin_activity_id"]
         with pytest.raises(ValueError):
             PlotSimpleRideApiCmd(
-                garmin_activity_id,
+                f"g-{garmin_activity_id}",
                 percentile_to_draw="XXX",
                 garmin_connect_token_manager=self.garmin_token_mgr,
             )
@@ -119,7 +157,7 @@ class TestPlotSimpleRideApi:
     def test_title(self):
         garmin_activity_id = TEST_ACTIVITIES[0]["garmin_activity_id"]
         p = PlotSimpleRideApiCmd(
-            garmin_activity_id,
+            f"g-{garmin_activity_id}",
             title="My Title",
             garmin_connect_token_manager=self.garmin_token_mgr,
         )
@@ -131,7 +169,7 @@ class TestPlotSimpleRideApi:
     def test_figure_size(self):
         garmin_activity_id = TEST_ACTIVITIES[0]["garmin_activity_id"]
         p = PlotSimpleRideApiCmd(
-            garmin_activity_id,
+            f"g-{garmin_activity_id}",
             figure_size=(5, 9.5),
             garmin_connect_token_manager=self.garmin_token_mgr,
         )

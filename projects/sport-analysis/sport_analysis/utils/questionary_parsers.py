@@ -4,7 +4,6 @@ from typing import Literal
 import click
 
 from ..base_cli_view import (
-    ACTIVITY_ID_TYPE,
     ActivityId,
     ActivityIdParamType,
     AutoOrIntParamType,
@@ -18,19 +17,6 @@ from ..plot.plot_run_api.plot_interval_run_api.ints_plan import (
 )
 
 console = ConsoleAdapter()
-
-
-# TODO deleteme, use parse_activity_id_input instead.
-def parse_garmin_activity_id_input(
-    value: str, format_like="24018992823 | LATEST-3"
-) -> int | tuple[str, int]:
-    try:
-        parsed: int | tuple[str, int] = ACTIVITY_ID_TYPE.convert(value)
-    except (ValueError, click.BadParameter) as exc:
-        msg = f"{exc}\nFormat like: {format_like}"
-        console.print_error(msg)
-        raise ParserValidationError(msg) from exc
-    return parsed
 
 
 def parse_activity_id_input(

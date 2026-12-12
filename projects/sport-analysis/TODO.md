@@ -1,9 +1,4 @@
 
-- refactoring: usa ACTIVITY_ID_PARAM_TYPE al posto della vecchia ACTIVITY_ID_TYPE
-  Ho messo i commento in tutti i cli:
-  "# TODO use the new ACTIVITY_ID_PARAM_TYPE as in print_typed_splits_api_cli.py and print_activity_urls_api_cli.py."
-- commit e push
-
 - autodetection for plot-interval-run
   test e test generate
 - commit e push

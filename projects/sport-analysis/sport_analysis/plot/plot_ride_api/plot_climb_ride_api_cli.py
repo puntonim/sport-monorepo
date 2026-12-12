@@ -4,7 +4,13 @@ from pathlib import Path
 import click
 import questionary
 
-from ...base_cli_view import ACTIVITY_ID_TYPE, BaseClickCommand, ConsoleAdapter
+from ...base_cli_view import (
+    QUESTIONARY_STYLE,
+    ActivityId,
+    ActivityIdParamType,
+    BaseClickCommand,
+    ConsoleAdapter,
+)
 from ...conf.settings_module import ROOT_DIR
 from ...utils import questionary_parsers
 from .. import base_plot
@@ -18,7 +24,10 @@ from .plot_climb_ride_api_cmd import (
 )
 
 QUESTIONARY_SELECT_STYLE = questionary.Style([("highlighted", "fg:red")])
-
+ACTIVITY_ID_PARAM_TYPE = ActivityIdParamType(
+    do_allow_latest_activity_type_run=False,
+    do_allow_latest_activity_type_ride=True,
+)
 console = ConsoleAdapter()
 
 
@@ -47,11 +56,12 @@ console = ConsoleAdapter()
 )
 @click.argument(
     # REQUIRED arg (via cli arg or questionary).
-    # id (int) of Garmin activity to analyze or "LATEST" or "LATEST-3".
-    "garmin-activity-id",
+    # id (int) of Garmin or Strava activity to analyze or a latest string in the following formats:
+    # Eg. garmin-23309590263 | g-23309590263 | strava-18988079605 | s-18988079605 | LATEST | LATEST-3 | LATEST-RUN | LATEST-RIDE | LATEST-RUN-3.
+    "activity-id",
     nargs=1,
-    type=ACTIVITY_ID_TYPE,
-    # help="Garmin activity id or LATEST or LATEST-3",
+    type=ACTIVITY_ID_PARAM_TYPE,
+    default=None,  # Actually required, later on, with questionary.
     required=False,  # `click.argument` is required by default (unlike `click.option`).
 )
 @click.option(
@@ -151,8 +161,9 @@ console = ConsoleAdapter()
     help="Print debug info about the provided args",
 )
 def plot_climb_ride_api_cli_view(
-    # id (int) of Garmin activity to analyze or ("LATEST", 0) or ("LATEST", -3).
-    garmin_activity_id: int | tuple[str, int],
+    # id (int) of Garmin or Strava activity to analyze or a latest string in the following formats:
+    # Eg. garmin-23309590263 | g-23309590263 | strava-18988079605 | s-18988079605 | LATEST | LATEST-3 | LATEST-RUN | LATEST-RIDE | LATEST-RUN-3.
+    activity_id: ActivityId | None = None,
     # List of HR zones that are "disabled" by hatching (drawing 45deg grey lines).
     hr_zones_to_hatch: tuple[str] | None = None,
     percentile_to_draw: PERCENTILE_TO_DRAW_ENUM | None = None,
@@ -186,25 +197,32 @@ def plot_climb_ride_api_cli_view(
         )
 
     ## Prompt for all args that were not provided in the CLI.
-    # Required arg: garmin_activity_id.
-    is_input_valid = True if garmin_activity_id else False
+    # Required arg: activity_id.
+    # Note: there is no default as it is required.
+    is_input_valid = True if activity_id else False
     if not is_input_valid and do_skip_any_questions:
-        raise click.BadParameter("activity id required with --no-questions")
+        raise click.BadParameter("activity-id required with --no-questions")
     while not is_input_valid:
-        text = "*Required* Garmin ACTIVITY ID (eg. 24018992823 | LATEST-3)\n"
+        text = "*Required* ACTIVITY ID\n"
+        instruction = (
+            "Eg. garmin-23309590263 | g-23309590263 | strava-18988079605 | s-18988079605 | LATEST | LATEST-3 | LATEST-RUN | LATEST-RIDE-3\n"
+            "  >"
+        )
         x = (
             # unsafe_ask() so it can be stopped with ctrl-c.
             # Cannot use `validate=<questionary.Validator subclass>` because that is for
             #  the live validation, it's run on every keystroke and returns None.
-            questionary.text(text).unsafe_ask()
+            questionary.text(
+                text, instruction=instruction, style=QUESTIONARY_STYLE
+            ).unsafe_ask()
             or None
         )
         if x is None:  # Required.
             console.print_error("Required!")
             continue
         with suppress(questionary_parsers.ParserValidationError):
-            garmin_activity_id = questionary_parsers.parse_garmin_activity_id_input(
-                x, format_like="24018992823 | LATEST-3"
+            activity_id = questionary_parsers.parse_activity_id_input(
+                x, activity_id_param_type=ACTIVITY_ID_PARAM_TYPE
             )
             is_input_valid = True
 
@@ -355,12 +373,7 @@ def plot_climb_ride_api_cli_view(
 
     # Print how to re-run this command.
     if not do_skip_any_questions:
-        activity_id_str = garmin_activity_id
-        if isinstance(garmin_activity_id, tuple):
-            activity_id_str = garmin_activity_id[0]
-            if garmin_activity_id[1] != 0:
-                activity_id_str += str(garmin_activity_id[1])
-        cli_msg = f"$ san plot-climb-ride {activity_id_str}"
+        cli_msg = f"$ san plot-climb-ride {activity_id.original_text}"
         if hr_zones_to_hatch is not None:
             cli_msg += f" -hatch {' -hatch '.join(str(x) for x in hr_zones_to_hatch)}"
         if percentile_to_draw is not None:
@@ -403,7 +416,7 @@ def plot_climb_ride_api_cli_view(
         )
 
     plot_ride = PlotClimbRideApiCmd(
-        garmin_activity_id,
+        activity_id,
         hr_zones_to_hatch=hr_zones_to_hatch or None,
         percentile_to_draw=percentile_to_draw,
         title=title,

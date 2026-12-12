@@ -95,7 +95,7 @@ class TestPlotClimbRideApi:
     def test_generate_sample_image(self):
         garmin_activity_id = TEST_ACTIVITIES[0]["garmin_activity_id"]
         p = PlotClimbRideApiCmd(
-            garmin_activity_id,
+            f"g-{garmin_activity_id}",
             title="Re Stelvio Mapei",
             segment_start_meters=0,
             segment_end_meters=21110,
@@ -111,7 +111,7 @@ class TestPlotClimbRideApi:
         with pytest.raises(TypeError):
             PlotClimbRideApiCmd()
         p = PlotClimbRideApiCmd(
-            TEST_ACTIVITIES[0]["garmin_activity_id"],
+            f"g-{TEST_ACTIVITIES[0]['garmin_activity_id']}",
             garmin_connect_token_manager=self.garmin_token_mgr,
         )
         p.plot(
@@ -119,8 +119,8 @@ class TestPlotClimbRideApi:
             / f"{inspect.currentframe().f_code.co_qualname}.png"
         )
 
-    def test_latest_6(self):
-        garmin_activity_id = ("LATEST", -6)
+    def test_latest_32(self):
+        garmin_activity_id = "LATEST-32"
         p = PlotClimbRideApiCmd(
             garmin_activity_id,
             garmin_connect_token_manager=self.garmin_token_mgr,
@@ -129,11 +129,49 @@ class TestPlotClimbRideApi:
             save_to_png_file_path=self.png_file_root
             / f"{inspect.currentframe().f_code.co_qualname}.png"
         )
+
+    def test_latest_ride(self):
+        garmin_activity_id = "LATEST-RIDE"
+        p = PlotClimbRideApiCmd(
+            garmin_activity_id,
+            garmin_connect_token_manager=self.garmin_token_mgr,
+        )
+        p.plot(
+            save_to_png_file_path=self.png_file_root
+            / f"{inspect.currentframe().f_code.co_qualname}.png"
+        )
+
+    def test_latest_ride_6(self):
+        garmin_activity_id = "LATEST-RIDE-6"
+        p = PlotClimbRideApiCmd(
+            garmin_activity_id,
+            garmin_connect_token_manager=self.garmin_token_mgr,
+        )
+        p.plot(
+            save_to_png_file_path=self.png_file_root
+            / f"{inspect.currentframe().f_code.co_qualname}.png"
+        )
+
+    def test_latest_run(self):
+        garmin_activity_id = "LATEST-RUN"
+        with pytest.raises(ValueError):
+            PlotClimbRideApiCmd(
+                garmin_activity_id,
+                garmin_connect_token_manager=self.garmin_token_mgr,
+            )
+
+    def test_latest_run_5(self):
+        garmin_activity_id = "LATEST-RUN-5"
+        with pytest.raises(ValueError):
+            PlotClimbRideApiCmd(
+                garmin_activity_id,
+                garmin_connect_token_manager=self.garmin_token_mgr,
+            )
 
     def test_all_zones_hatched(self):
         garmin_activity_id = TEST_ACTIVITIES[0]["garmin_activity_id"]
         p = PlotClimbRideApiCmd(
-            garmin_activity_id,
+            f"g-{garmin_activity_id}",
             hr_zones_to_hatch=("z5", "Z0", "z1", "z2", "z4", "Z3"),
             garmin_connect_token_manager=self.garmin_token_mgr,
         )
@@ -145,7 +183,7 @@ class TestPlotClimbRideApi:
     def test_percentile_p80(self):
         garmin_activity_id = TEST_ACTIVITIES[1]["garmin_activity_id"]
         p = PlotClimbRideApiCmd(
-            garmin_activity_id,
+            f"g-{garmin_activity_id}",
             percentile_to_draw="p80",
             garmin_connect_token_manager=self.garmin_token_mgr,
         )
@@ -157,7 +195,7 @@ class TestPlotClimbRideApi:
     def test_percentile_p98(self):
         garmin_activity_id = TEST_ACTIVITIES[1]["garmin_activity_id"]
         p = PlotClimbRideApiCmd(
-            garmin_activity_id,
+            f"g-{garmin_activity_id}",
             percentile_to_draw="P98",
             garmin_connect_token_manager=self.garmin_token_mgr,
         )
@@ -170,7 +208,7 @@ class TestPlotClimbRideApi:
         garmin_activity_id = TEST_ACTIVITIES[1]["garmin_activity_id"]
         with pytest.raises(ValueError):
             PlotClimbRideApiCmd(
-                garmin_activity_id,
+                f"g-{garmin_activity_id}",
                 percentile_to_draw="XXX",
                 garmin_connect_token_manager=self.garmin_token_mgr,
             )
@@ -178,7 +216,7 @@ class TestPlotClimbRideApi:
     def test_segment(self):
         garmin_activity_id = TEST_ACTIVITIES[0]["garmin_activity_id"]
         p = PlotClimbRideApiCmd(
-            garmin_activity_id,
+            f"g-{garmin_activity_id}",
             segment_start_meters=3000,
             segment_end_meters=21110,
             segment_title="climb",
@@ -192,7 +230,7 @@ class TestPlotClimbRideApi:
     def test_no_segment_start(self):
         garmin_activity_id = TEST_ACTIVITIES[0]["garmin_activity_id"]
         p = PlotClimbRideApiCmd(
-            garmin_activity_id,
+            f"g-{garmin_activity_id}",
             # segment_start_meters=21110,
             segment_end_meters=21110,
             garmin_connect_token_manager=self.garmin_token_mgr,
@@ -205,7 +243,7 @@ class TestPlotClimbRideApi:
     def test_no_segment_end(self):
         garmin_activity_id = TEST_ACTIVITIES[0]["garmin_activity_id"]
         p = PlotClimbRideApiCmd(
-            garmin_activity_id,
+            f"g-{garmin_activity_id}",
             segment_start_meters=21110,
             # segment_end_meters=21110,
             garmin_connect_token_manager=self.garmin_token_mgr,
@@ -218,7 +256,7 @@ class TestPlotClimbRideApi:
     def test_segment_title(self):
         garmin_activity_id = TEST_ACTIVITIES[0]["garmin_activity_id"]
         p = PlotClimbRideApiCmd(
-            garmin_activity_id,
+            f"g-{garmin_activity_id}",
             title="Re Stelvio Mapei",
             segment_start_meters=0,
             segment_end_meters=21110,
@@ -233,7 +271,7 @@ class TestPlotClimbRideApi:
     def test_no_segment_title(self):
         garmin_activity_id = TEST_ACTIVITIES[0]["garmin_activity_id"]
         p = PlotClimbRideApiCmd(
-            garmin_activity_id,
+            f"g-{garmin_activity_id}",
             title="Re Stelvio Mapei",
             segment_start_meters=0,
             segment_end_meters=21110,
@@ -248,7 +286,7 @@ class TestPlotClimbRideApi:
     def test_strava_segment_selvino(self):
         garmin_activity_id = TEST_ACTIVITIES[3]["garmin_activity_id"]
         p = PlotClimbRideApiCmd(
-            garmin_activity_id,
+            f"g-{garmin_activity_id}",
             segment_title="Selvino",
             segment_strava_name=RIDE_SEGMENTS_STRAVA["SELVINO"]["name"],
             title="PR Selvino BDC",
@@ -263,7 +301,7 @@ class TestPlotClimbRideApi:
     def test_strava_segment_stelvio(self):
         garmin_activity_id = TEST_ACTIVITIES[4]["garmin_activity_id"]
         p = PlotClimbRideApiCmd(
-            garmin_activity_id,
+            f"g-{garmin_activity_id}",
             segment_title="Stelvio",
             segment_strava_name=RIDE_SEGMENTS_STRAVA["STELVIO"]["name"],
             title="2nd best time Stelvio BDC",
@@ -278,7 +316,7 @@ class TestPlotClimbRideApi:
     def test_strava_segment_does_not_exist(self):
         garmin_activity_id = TEST_ACTIVITIES[3]["garmin_activity_id"]
         p = PlotClimbRideApiCmd(
-            garmin_activity_id,
+            f"g-{garmin_activity_id}",
             segment_strava_name="XXX",
             garmin_connect_token_manager=self.garmin_token_mgr,
             strava_token_manager=self.strava_token_mgr,
@@ -292,7 +330,7 @@ class TestPlotClimbRideApi:
     def test_no_segment(self):
         garmin_activity_id = TEST_ACTIVITIES[1]["garmin_activity_id"]
         p = PlotClimbRideApiCmd(
-            garmin_activity_id,
+            f"g-{garmin_activity_id}",
             title="Ranica - Selvino - Lonno",
             # segment_start_meters=0,
             # segment_end_meters=21110,
@@ -310,7 +348,7 @@ class TestPlotClimbRideApi:
 
     def test_title(self):
         p = PlotClimbRideApiCmd(
-            TEST_ACTIVITIES[0]["garmin_activity_id"],
+            f"g-{TEST_ACTIVITIES[0]['garmin_activity_id']}",
             title="My Title",
             garmin_connect_token_manager=self.garmin_token_mgr,
         )
@@ -321,7 +359,7 @@ class TestPlotClimbRideApi:
 
     def test_figure_size(self):
         p = PlotClimbRideApiCmd(
-            TEST_ACTIVITIES[0]["garmin_activity_id"],
+            f"g-{TEST_ACTIVITIES[0]['garmin_activity_id']}",
             figure_size=(5, 9.5),
             garmin_connect_token_manager=self.garmin_token_mgr,
         )

@@ -97,7 +97,7 @@ class TestPlotSimpleRunApi:
     def test_generate_sample_image_10km(self):
         garmin_activity_id = TEST_ACTIVITIES[4]["garmin_activity_id"]
         p = PlotSimpleRunApiCmd(
-            garmin_activity_id,
+            f"g-{garmin_activity_id}",
             percentile_to_draw="p80",
             hr_zones_to_hatch=("Z3",),
             garmin_connect_token_manager=self.garmin_token_mgr,
@@ -107,7 +107,7 @@ class TestPlotSimpleRunApi:
     def test_generate_sample_image_21km(self):
         garmin_activity_id = TEST_ACTIVITIES[6]["garmin_activity_id"]
         p = PlotSimpleRunApiCmd(
-            garmin_activity_id,
+            f"g-{garmin_activity_id}",
             pace_plot_clip_y_axis=(
                 0.1,
                 1.28,
@@ -122,7 +122,7 @@ class TestPlotSimpleRunApi:
     def test_generate_sample_image_trail(self):
         garmin_activity_id = TEST_ACTIVITIES[8]["garmin_activity_id"]
         p = PlotSimpleRunApiCmd(
-            garmin_activity_id,
+            f"g-{garmin_activity_id}",
             title="Arenzano Mari e Monti",
             pace_plot_rolling_window_size=120,
             garmin_connect_token_manager=self.garmin_token_mgr,
@@ -132,11 +132,11 @@ class TestPlotSimpleRunApi:
     def test_generate_sample_image_w_comparison(self):
         garmin_activity_id = TEST_ACTIVITIES[3]["garmin_activity_id"]
         p = PlotSimpleRunApiCmd(
-            garmin_activity_id,
+            f"g-{garmin_activity_id}",
             prev_runs_activity_ids_to_compare=[
-                TEST_ACTIVITIES[2]["garmin_activity_id"],
-                TEST_ACTIVITIES[1]["garmin_activity_id"],
-                TEST_ACTIVITIES[0]["garmin_activity_id"],
+                f"g-{TEST_ACTIVITIES[2]['garmin_activity_id']}",
+                f"g-{TEST_ACTIVITIES[1]['garmin_activity_id']}",
+                f"g-{TEST_ACTIVITIES[0]['garmin_activity_id']}",
             ],
             pace_plot_clip_y_axis=(0.0, 1.28),
             title="Fosso Bergamasco: Zanica, 5a tappa",
@@ -152,16 +152,16 @@ class TestPlotSimpleRunApi:
         # Required args: garmin_activity_id.
         with pytest.raises(TypeError):
             PlotSimpleRunApiCmd()
-        p = PlotSimpleRunApiCmd(TEST_ACTIVITIES[3]["garmin_activity_id"])
+        p = PlotSimpleRunApiCmd(f"g-{TEST_ACTIVITIES[3]['garmin_activity_id']}")
         p.plot(
             save_to_png_file_path=self.png_file_root
             / f"{inspect.currentframe().f_code.co_qualname}.png"
         )
 
-    def test_latest_3(self):
-        garmin_activity_id = ("LATEST", -3)
+    def test_latest_32(self):
+        activity_id = "LATEST-32"
         p = PlotSimpleRunApiCmd(
-            garmin_activity_id,
+            activity_id,
             garmin_connect_token_manager=self.garmin_token_mgr,
         )
         p.plot(
@@ -169,10 +169,48 @@ class TestPlotSimpleRunApi:
             / f"{inspect.currentframe().f_code.co_qualname}.png"
         )
 
+    def test_latest_run(self):
+        activity_id = "LATEST-RUN"
+        p = PlotSimpleRunApiCmd(
+            activity_id,
+            garmin_connect_token_manager=self.garmin_token_mgr,
+        )
+        p.plot(
+            save_to_png_file_path=self.png_file_root
+            / f"{inspect.currentframe().f_code.co_qualname}.png"
+        )
+
+    def test_latest_run_5(self):
+        activity_id = "LATEST-RUN-5"
+        p = PlotSimpleRunApiCmd(
+            activity_id,
+            garmin_connect_token_manager=self.garmin_token_mgr,
+        )
+        p.plot(
+            save_to_png_file_path=self.png_file_root
+            / f"{inspect.currentframe().f_code.co_qualname}.png"
+        )
+
+    def test_latest_ride(self):
+        activity_id = "LATEST-RIDE"
+        with pytest.raises(ValueError):
+            PlotSimpleRunApiCmd(
+                activity_id,
+                garmin_connect_token_manager=self.garmin_token_mgr,
+            )
+
+    def test_latest_ride_3(self):
+        activity_id = "LATEST-RIDE-3"
+        with pytest.raises(ValueError):
+            PlotSimpleRunApiCmd(
+                activity_id,
+                garmin_connect_token_manager=self.garmin_token_mgr,
+            )
+
     def test_prev_runs_activity_ids_to_compare_none(self):
         garmin_activity_id = TEST_ACTIVITIES[3]["garmin_activity_id"]
         p = PlotSimpleRunApiCmd(
-            garmin_activity_id,
+            f"g-{garmin_activity_id}",
             prev_runs_activity_ids_to_compare=None,
             garmin_connect_token_manager=self.garmin_token_mgr,
         )
@@ -184,7 +222,7 @@ class TestPlotSimpleRunApi:
     def test_prev_runs_activity_ids_to_compare_empty_list(self):
         garmin_activity_id = TEST_ACTIVITIES[3]["garmin_activity_id"]
         p = PlotSimpleRunApiCmd(
-            garmin_activity_id,
+            f"g-{garmin_activity_id}",
             prev_runs_activity_ids_to_compare=[],
             garmin_connect_token_manager=self.garmin_token_mgr,
         )
@@ -196,9 +234,9 @@ class TestPlotSimpleRunApi:
     def test_prev_runs_activity_ids_to_compare_1(self):
         garmin_activity_id = TEST_ACTIVITIES[3]["garmin_activity_id"]
         p = PlotSimpleRunApiCmd(
-            garmin_activity_id,
+            f"g-{garmin_activity_id}",
             prev_runs_activity_ids_to_compare=[
-                TEST_ACTIVITIES[2]["garmin_activity_id"]
+                f"g-{TEST_ACTIVITIES[2]['garmin_activity_id']}"
             ],
             garmin_connect_token_manager=self.garmin_token_mgr,
         )
@@ -210,10 +248,10 @@ class TestPlotSimpleRunApi:
     def test_prev_runs_activity_ids_to_compare_2(self):
         garmin_activity_id = TEST_ACTIVITIES[5]["garmin_activity_id"]
         p = PlotSimpleRunApiCmd(
-            garmin_activity_id,
+            f"g-{garmin_activity_id}",
             prev_runs_activity_ids_to_compare=[
-                TEST_ACTIVITIES[0]["garmin_activity_id"],
-                TEST_ACTIVITIES[1]["garmin_activity_id"],
+                f"g-{TEST_ACTIVITIES[0]['garmin_activity_id']}",
+                f"g-{TEST_ACTIVITIES[1]['garmin_activity_id']}",
             ],
             garmin_connect_token_manager=self.garmin_token_mgr,
         )
@@ -225,7 +263,7 @@ class TestPlotSimpleRunApi:
     def test_all_zones_hatched(self):
         garmin_activity_id = TEST_ACTIVITIES[4]["garmin_activity_id"]
         p = PlotSimpleRunApiCmd(
-            garmin_activity_id,
+            f"g-{garmin_activity_id}",
             hr_zones_to_hatch=("z5", "Z0", "z1", "z2", "z4", "Z3"),
             garmin_connect_token_manager=self.garmin_token_mgr,
         )
@@ -237,7 +275,7 @@ class TestPlotSimpleRunApi:
     def test_percentile_p80(self):
         garmin_activity_id = TEST_ACTIVITIES[4]["garmin_activity_id"]
         p = PlotSimpleRunApiCmd(
-            garmin_activity_id,
+            f"g-{garmin_activity_id}",
             percentile_to_draw="P80",
             garmin_connect_token_manager=self.garmin_token_mgr,
         )
@@ -249,7 +287,7 @@ class TestPlotSimpleRunApi:
     def test_percentile_p98(self):
         garmin_activity_id = TEST_ACTIVITIES[5]["garmin_activity_id"]
         p = PlotSimpleRunApiCmd(
-            garmin_activity_id,
+            f"g-{garmin_activity_id}",
             percentile_to_draw="p98",
             garmin_connect_token_manager=self.garmin_token_mgr,
         )
@@ -262,14 +300,15 @@ class TestPlotSimpleRunApi:
         garmin_activity_id = TEST_ACTIVITIES[5]["garmin_activity_id"]
         with pytest.raises(ValueError):
             PlotSimpleRunApiCmd(
-                garmin_activity_id,
+                f"g-{garmin_activity_id}",
                 percentile_to_draw="XXX",
                 garmin_connect_token_manager=self.garmin_token_mgr,
             )
 
     def test_pace_plot_clip_y_axis_top_and_bottom(self):
+        garmin_activity_id = TEST_ACTIVITIES[7]["garmin_activity_id"]
         p = PlotSimpleRunApiCmd(
-            TEST_ACTIVITIES[7]["garmin_activity_id"],
+            f"g-{garmin_activity_id}",
             garmin_connect_token_manager=self.garmin_token_mgr,
             pace_plot_clip_y_axis=(1.0, 2.0),
         )
@@ -279,8 +318,9 @@ class TestPlotSimpleRunApi:
         )
 
     def test_pace_plot_clip_y_axis_only_bottom(self):
+        garmin_activity_id = TEST_ACTIVITIES[7]["garmin_activity_id"]
         p = PlotSimpleRunApiCmd(
-            TEST_ACTIVITIES[7]["garmin_activity_id"],
+            f"g-{garmin_activity_id}",
             garmin_connect_token_manager=self.garmin_token_mgr,
             pace_plot_clip_y_axis=(0.0, 2.0),
         )
@@ -290,8 +330,9 @@ class TestPlotSimpleRunApi:
         )
 
     def test_pace_plot_clip_y_axis_only_top(self):
+        garmin_activity_id = TEST_ACTIVITIES[7]["garmin_activity_id"]
         p = PlotSimpleRunApiCmd(
-            TEST_ACTIVITIES[7]["garmin_activity_id"],
+            f"g-{garmin_activity_id}",
             garmin_connect_token_manager=self.garmin_token_mgr,
             pace_plot_clip_y_axis=(2.0, 0.0),
         )
@@ -301,8 +342,9 @@ class TestPlotSimpleRunApi:
         )
 
     def test_pace_plot_clip_y_axis_0(self):
+        garmin_activity_id = TEST_ACTIVITIES[7]["garmin_activity_id"]
         p = PlotSimpleRunApiCmd(
-            TEST_ACTIVITIES[7]["garmin_activity_id"],
+            f"g-{garmin_activity_id}",
             garmin_connect_token_manager=self.garmin_token_mgr,
             pace_plot_clip_y_axis=(0.0, 0.0),
         )
@@ -313,10 +355,11 @@ class TestPlotSimpleRunApi:
 
     def test_pace_plot_clip_y_axis_comparison(self):
         # Actual real case that inspired this feature.
+        garmin_activity_id = TEST_ACTIVITIES[7]["garmin_activity_id"]
         p = PlotSimpleRunApiCmd(
-            TEST_ACTIVITIES[7]["garmin_activity_id"],
+            f"g-{garmin_activity_id}",
             prev_runs_activity_ids_to_compare=(
-                TEST_ACTIVITIES[6]["garmin_activity_id"],
+                f"g-{TEST_ACTIVITIES[6]['garmin_activity_id']}",
             ),
             garmin_connect_token_manager=self.garmin_token_mgr,
             pace_plot_clip_y_axis=(0.1, 1.5),
@@ -330,8 +373,8 @@ class TestPlotSimpleRunApi:
         # To best test this we use a run with a fast pace and compare it with one with
         #  a slow pace.
         p = PlotSimpleRunApiCmd(
-            22975082447,
-            prev_runs_activity_ids_to_compare=(24048184816,),
+            "g-22975082447",
+            prev_runs_activity_ids_to_compare=("g-24048184816",),
             garmin_connect_token_manager=self.garmin_token_mgr,
             pace_plot_clip_y_axis=(0.1, 0.5),
         )
@@ -341,10 +384,11 @@ class TestPlotSimpleRunApi:
         )
 
     def test_pace_plot_rolling_window_size_1(self):
+        garmin_activity_id = TEST_ACTIVITIES[7]["garmin_activity_id"]
         p = PlotSimpleRunApiCmd(
-            TEST_ACTIVITIES[7]["garmin_activity_id"],
+            f"g-{garmin_activity_id}",
             prev_runs_activity_ids_to_compare=(
-                TEST_ACTIVITIES[6]["garmin_activity_id"],
+                f"g-{TEST_ACTIVITIES[6]['garmin_activity_id']}",
             ),
             pace_plot_rolling_window_size=1,
             garmin_connect_token_manager=self.garmin_token_mgr,
@@ -355,10 +399,11 @@ class TestPlotSimpleRunApi:
         )
 
     def test_pace_plot_rolling_window_size_0(self):
+        garmin_activity_id = TEST_ACTIVITIES[7]["garmin_activity_id"]
         p = PlotSimpleRunApiCmd(
-            TEST_ACTIVITIES[7]["garmin_activity_id"],
+            f"g-{garmin_activity_id}",
             prev_runs_activity_ids_to_compare=(
-                TEST_ACTIVITIES[6]["garmin_activity_id"],
+                f"g-{TEST_ACTIVITIES[6]['garmin_activity_id']}",
             ),
             pace_plot_rolling_window_size=0,
             garmin_connect_token_manager=self.garmin_token_mgr,
@@ -369,10 +414,11 @@ class TestPlotSimpleRunApi:
         )
 
     def test_pace_plot_rolling_window_size_300(self):
+        garmin_activity_id = TEST_ACTIVITIES[7]["garmin_activity_id"]
         p = PlotSimpleRunApiCmd(
-            TEST_ACTIVITIES[7]["garmin_activity_id"],
+            f"g-{garmin_activity_id}",
             prev_runs_activity_ids_to_compare=(
-                TEST_ACTIVITIES[6]["garmin_activity_id"],
+                f"g-{TEST_ACTIVITIES[6]['garmin_activity_id']}",
             ),
             pace_plot_rolling_window_size=300,
             garmin_connect_token_manager=self.garmin_token_mgr,
@@ -385,7 +431,7 @@ class TestPlotSimpleRunApi:
     def test_do_skip_hr_in_pace_plot_true(self):
         garmin_activity_id = TEST_ACTIVITIES[4]["garmin_activity_id"]
         p = PlotSimpleRunApiCmd(
-            garmin_activity_id,
+            f"g-{garmin_activity_id}",
             do_skip_hr_in_pace_plot=True,
             garmin_connect_token_manager=self.garmin_token_mgr,
         )
@@ -397,7 +443,7 @@ class TestPlotSimpleRunApi:
     def test_do_skip_hr_in_pace_plot_false(self):
         garmin_activity_id = TEST_ACTIVITIES[4]["garmin_activity_id"]
         p = PlotSimpleRunApiCmd(
-            garmin_activity_id,
+            f"g-{garmin_activity_id}",
             do_skip_hr_in_pace_plot=False,
             garmin_connect_token_manager=self.garmin_token_mgr,
         )
@@ -409,9 +455,9 @@ class TestPlotSimpleRunApi:
     def test_do_skip_hr_in_pace_plot_with_prev_runs_activity_ids_to_compare(self):
         garmin_activity_id = TEST_ACTIVITIES[4]["garmin_activity_id"]
         p = PlotSimpleRunApiCmd(
-            garmin_activity_id,
+            f"g-{garmin_activity_id}",
             prev_runs_activity_ids_to_compare=[
-                TEST_ACTIVITIES[2]["garmin_activity_id"]
+                f"g-{TEST_ACTIVITIES[2]['garmin_activity_id']}",
             ],
             garmin_connect_token_manager=self.garmin_token_mgr,
         )
@@ -427,10 +473,10 @@ class TestPlotSimpleRunApi:
         #  when prev_runs_activity_ids_to_compare is given.
         garmin_activity_id = TEST_ACTIVITIES[4]["garmin_activity_id"]
         p = PlotSimpleRunApiCmd(
-            garmin_activity_id,
+            f"g-{garmin_activity_id}",
             do_skip_hr_in_pace_plot=False,
             prev_runs_activity_ids_to_compare=[
-                TEST_ACTIVITIES[2]["garmin_activity_id"]
+                f"g-{TEST_ACTIVITIES[2]['garmin_activity_id']}",
             ],
             garmin_connect_token_manager=self.garmin_token_mgr,
         )
@@ -442,7 +488,7 @@ class TestPlotSimpleRunApi:
     def test_do_add_elev_to_pace_plot_none_and_elev_less_300(self):
         garmin_activity_id = TEST_ACTIVITIES[4]["garmin_activity_id"]
         p = PlotSimpleRunApiCmd(
-            garmin_activity_id,
+            f"g-{garmin_activity_id}",
             # do_add_elev_to_pace_plot = None,
             garmin_connect_token_manager=self.garmin_token_mgr,
         )
@@ -454,7 +500,7 @@ class TestPlotSimpleRunApi:
     def test_do_add_elev_to_pace_plot_none_and_elev_more_300(self):
         garmin_activity_id = TEST_ACTIVITIES[8]["garmin_activity_id"]
         p = PlotSimpleRunApiCmd(
-            garmin_activity_id,
+            f"g-{garmin_activity_id}",
             title="Arenzano Mari e Monti",
             # do_add_elev_to_pace_plot = None,
             garmin_connect_token_manager=self.garmin_token_mgr,
@@ -467,7 +513,7 @@ class TestPlotSimpleRunApi:
     def test_do_add_elev_to_pace_plot_true(self):
         garmin_activity_id = TEST_ACTIVITIES[4]["garmin_activity_id"]
         p = PlotSimpleRunApiCmd(
-            garmin_activity_id,
+            f"g-{garmin_activity_id}",
             do_add_elev_to_pace_plot=True,
             garmin_connect_token_manager=self.garmin_token_mgr,
         )
@@ -479,7 +525,7 @@ class TestPlotSimpleRunApi:
     def test_do_add_elev_to_pace_plot_false(self):
         garmin_activity_id = TEST_ACTIVITIES[8]["garmin_activity_id"]
         p = PlotSimpleRunApiCmd(
-            garmin_activity_id,
+            f"g-{garmin_activity_id}",
             title="Arenzano Mari e Monti",
             do_add_elev_to_pace_plot=False,
             garmin_connect_token_manager=self.garmin_token_mgr,
@@ -493,7 +539,7 @@ class TestPlotSimpleRunApi:
         # Note: more test on this feature in test_stats.py.
         garmin_activity_id = TEST_ACTIVITIES[6]["garmin_activity_id"]
         p = PlotSimpleRunApiCmd(
-            garmin_activity_id,
+            f"g-{garmin_activity_id}",
             custom_splits_distance=None,
             garmin_connect_token_manager=self.garmin_token_mgr,
         )
@@ -506,7 +552,7 @@ class TestPlotSimpleRunApi:
         # Note: more test on this feature in test_stats.py.
         garmin_activity_id = TEST_ACTIVITIES[6]["garmin_activity_id"]
         p = PlotSimpleRunApiCmd(
-            garmin_activity_id,
+            f"g-{garmin_activity_id}",
             custom_splits_distance="AUTO",
             garmin_connect_token_manager=self.garmin_token_mgr,
         )
@@ -519,7 +565,7 @@ class TestPlotSimpleRunApi:
         # Note: more test on this feature in test_stats.py.
         garmin_activity_id = TEST_ACTIVITIES[6]["garmin_activity_id"]
         p = PlotSimpleRunApiCmd(
-            garmin_activity_id,
+            f"g-{garmin_activity_id}",
             custom_splits_distance=2500,
             garmin_connect_token_manager=self.garmin_token_mgr,
         )
@@ -533,14 +579,14 @@ class TestPlotSimpleRunApi:
         garmin_activity_id = TEST_ACTIVITIES[6]["garmin_activity_id"]
         with pytest.raises(ValueError):
             PlotSimpleRunApiCmd(
-                garmin_activity_id,
+                f"g-{garmin_activity_id}",
                 custom_splits_distance="XXX",
                 garmin_connect_token_manager=self.garmin_token_mgr,
             )
 
     def test_title(self):
         p = PlotSimpleRunApiCmd(
-            TEST_ACTIVITIES[4]["garmin_activity_id"],
+            f"g-{TEST_ACTIVITIES[4]['garmin_activity_id']}",
             title="My Title",
             garmin_connect_token_manager=self.garmin_token_mgr,
         )
@@ -551,7 +597,7 @@ class TestPlotSimpleRunApi:
 
     def test_figure_size(self):
         p = PlotSimpleRunApiCmd(
-            TEST_ACTIVITIES[4]["garmin_activity_id"],
+            f"g-{TEST_ACTIVITIES[4]['garmin_activity_id']}",
             figure_size=(5, 8.5),
             garmin_connect_token_manager=self.garmin_token_mgr,
         )

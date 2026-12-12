@@ -18,7 +18,7 @@ console = ConsoleAdapter()
 class PrintActivityUrlsApiCmd:
     def __init__(
         self,
-        activity_id: ActivityId,
+        activity_id: ActivityId | str,
         strava_token_manager: (
             AwsParameterStoreStravaTokenManager
             | FileStravaTokenManager
@@ -47,7 +47,17 @@ class PrintActivityUrlsApiCmd:
             garmin_connect_token_manager: use FakeTestGarminConnectTokenManager when
              replaying VCR episodes.
         """
+        # Parse and validate activity_id.
         self.activity_id: ActivityId = activity_id
+        if not isinstance(activity_id, ActivityId):
+            self.activity_id = ActivityId.make_from_string(
+                str(activity_id),
+                # To allow LATEST-RUN | LATEST-RUN-3.
+                do_allow_latest_activity_type_run=True,
+                # To allow LATEST-RIDE | LATEST-RIDE-3.
+                do_allow_latest_activity_type_ride=False,
+            )
+
         self.strava_token_manager = (
             strava_token_manager
             or AwsParameterStoreStravaTokenManager(

@@ -10,8 +10,13 @@ from garmin_connect_client.garmin_connect_token_managers import (
 )
 from matplotlib.axes import Axes
 from matplotlib.figure import Figure
+from strava_client.strava_token_managers import (
+    AwsParameterStoreStravaTokenManager,
+    FakeTestStravaTokenManager,
+    FileStravaTokenManager,
+)
 
-from ...base_cli_view import ConsoleAdapter
+from ...base_cli_view import ActivityId, ConsoleAdapter
 from ...conf import settings
 from .. import base_api, base_plot
 from ..base_plot import PERCENTILE_TO_DRAW_ENUM, _make_subtitle, _make_title
@@ -28,8 +33,7 @@ class CollectedData:
 class PlotSimpleRideApiCmd(base_api.MixinGarminRequestsApi, base_plot.MixinHrPlot):
     def __init__(
         self,
-        # id (int) of Garmin activity to analyze or ("LATEST", 0) or ("LATEST", -3).
-        garmin_activity_id: int | tuple[str, int],
+        activity_id: ActivityId | str,
         percentile_to_draw: PERCENTILE_TO_DRAW_ENUM | str | None = None,
         # List of HR zones that are "disabled" by hatching (drawing 45deg grey lines).
         hr_zones_to_hatch: Sequence[str] | None = None,
@@ -38,11 +42,24 @@ class PlotSimpleRideApiCmd(base_api.MixinGarminRequestsApi, base_plot.MixinHrPlo
         garmin_connect_token_manager: (
             FileGarminConnectTokenManager | FakeTestGarminConnectTokenManager | None
         ) = None,
+        strava_token_manager: (
+            AwsParameterStoreStravaTokenManager
+            | FileStravaTokenManager
+            | FakeTestStravaTokenManager
+            | None
+        ) = None,
     ):
         """
         Args:
-            garmin_activity_id: id (int) of Garmin activity to analyze or ("LATEST", 0)
-             or ("LATEST", -3).
+            activity_id: an ActivityId instance, examples:
+             ActivityId.make_from_string("garmin-11313479371")
+             ActivityId.make_from_string("g-11313479371")
+             ActivityId.make_from_string("strava-9240064780")
+             ActivityId.make_from_string("s-9240064780")
+             ActivityId.make_from_string("LATEST")
+             ActivityId.make_from_string("LATEST-3")
+             ActivityId.make_from_string("LATEST-RUN")
+             ActivityId.make_from_string("LATEST-RIDE-3")
             percentile_to_draw: either P80 or P98 to draw as vertical line on the
              histogram. Note that both percentiles are always written as text under the
              histogram.
@@ -52,15 +69,31 @@ class PlotSimpleRideApiCmd(base_api.MixinGarminRequestsApi, base_plot.MixinHrPlo
             figure_size: customize the figure size, eg. (3.0, 5.5).
             garmin_connect_token_manager: use FakeTestGarminConnectTokenManager when
              replaying VCR episodes.
+            strava_token_manager: use FakeTestStravaTokenManager when
+             replaying VCR episodes.
         """
         super().__init__(garmin_connect_token_manager)
 
-        self.garmin_activity_id = garmin_activity_id
+        self.garmin_connect_token_manager = garmin_connect_token_manager
+        self.strava_token_manager = strava_token_manager
         self.percentile_to_draw = percentile_to_draw
         self.title = title
         self.figure_size = figure_size
 
-        ## Validate some args: hr_zones_to_hatch, percentile_to_draw.
+        # Parse and validate activity_id.
+        self.activity_id: ActivityId = activity_id
+        if not isinstance(activity_id, ActivityId):
+            self.activity_id = ActivityId.make_from_string(
+                str(activity_id),
+                # To allow LATEST-RUN | LATEST-RUN-3.
+                do_allow_latest_activity_type_run=False,
+                # To allow LATEST-RIDE | LATEST-RIDE-3.
+                do_allow_latest_activity_type_ride=True,
+            )
+        # Computed later on.
+        self.garmin_activity_id = None
+
+        # Validate some args: hr_zones_to_hatch, percentile_to_draw.
         self.hr_zones_to_hatch = hr_zones_to_hatch or tuple()
         if self.hr_zones_to_hatch:
             for zone in hr_zones_to_hatch:
@@ -111,20 +144,12 @@ class PlotSimpleRideApiCmd(base_api.MixinGarminRequestsApi, base_plot.MixinHrPlo
         )
 
     def plot(self, save_to_png_file_path: Path | str | None = None):
-        ## Find the actual Garmin activity, if the garmin id arg was LATEST or LATEST-3.
-        original_garmin_activity_id_arg = self.garmin_activity_id
-        if (
-            # original_garmin_activity_id_arg is a tuple like ("LATEST", 0) or ("LATEST", -3).
-            isinstance(original_garmin_activity_id_arg, tuple)
-            and original_garmin_activity_id_arg[0] == "LATEST"
-        ):
-            # Get N-most recent running activity from Garmin API.
-            self.garmin_activity_id = self._api_search_activities(
-                activity_type="cycling",
-                n_results=abs(original_garmin_activity_id_arg[1]) + 1,
-            )[-1]
+        self.garmin_activity_id, _ = self.activity_id.get_garmin_activity_id(
+            garmin_connect_token_manager=self.garmin_connect_token_manager,
+            strava_token_manager=self.strava_token_manager,
+        )
         self.print_activity_urls(
-            original_activity_id_arg=original_garmin_activity_id_arg,
+            original_activity_id_arg=self.activity_id.original_text,
             garmin_activity_id=self.garmin_activity_id,
             activity_txt_to_print="ride",
         )
