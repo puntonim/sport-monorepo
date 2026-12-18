@@ -120,9 +120,12 @@ class PrintTypedSplitsApiCmd:
             ):
                 continue
 
-            pace_avg = speed_utils.minpkm_base10_to_base60(
-                speed_utils.mps_to_minpkm_base10(split["averageSpeed"])
-            )
+            speed_avg = split.get("averageSpeed")
+            pace_avg = "-"
+            if speed_avg:
+                pace_avg = speed_utils.minpkm_base10_to_base60(
+                    speed_utils.mps_to_minpkm_base10(speed_avg)
+                )
             elap_dur = datetime_utils.seconds_to_hh_mm_ss(
                 round(split["elapsedDuration"]), do_hide_hours_and_mins_if_zero=True
             )
@@ -131,10 +134,10 @@ class PrintTypedSplitsApiCmd:
                 str(i),
                 split["type"],
                 str(elap_dur),
-                str(round(split["distance"])),
+                str(round(split["distance"])) if split.get("distance") else "-",
                 pace_avg,
-                str(round(split["averageHR"])),
-                str(round(split["maxHR"])),
+                str(round(split["averageHR"])) if split.get("averageHR") else "-",
+                str(round(split["maxHR"])) if split.get("maxHR") else "-",
                 str(pd.to_datetime(split["startTimeGMT"])),
                 str(pd.to_datetime(split["endTimeGMT"])),
             )
