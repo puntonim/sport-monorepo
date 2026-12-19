@@ -582,11 +582,6 @@ class ActivityTypedSplitsResponse(BaseGarminResponse):
 
         def _get_ts(attr_name: str) -> int:
             date_str = typed_split[attr_name]
-            if m := re.match(r"^.*\.(\d*)$", date_str):
-                if m.group(1) == "0":
-                    date_str = date_str[:-2]
-                else:
-                    raise DateIsoFormatError(value=date_str)
             date_dt = datetime_utils.parse_datetime_arg(
                 date_str, is_naive_allowed=True
             ).replace(tzinfo=timezone.utc)
