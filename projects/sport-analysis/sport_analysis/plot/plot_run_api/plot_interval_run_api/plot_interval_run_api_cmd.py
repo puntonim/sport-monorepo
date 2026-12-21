@@ -38,7 +38,7 @@ from .ints_garmin_extraction import (
     BaseGarminIntervalsExtractorException,
     GarminIntervalsExtractor,
 )
-from .ints_plan import SPEED_ENUM, IntervalSpecs, parse_intervals_plan
+from .ints_plan import SPEED_ENUM, IntervalSpecs, IntervalsPlan
 
 console = ConsoleAdapter()
 
@@ -122,7 +122,7 @@ class PlotIntervalRunApiCmd(
     ):
         """
         Args:
-            activity_id: an ActivityId instance, examples:
+            activity_id: a str or an ActivityId instance, examples:
              ActivityId.make_from_string("garmin-11313479371")
              ActivityId.make_from_string("g-11313479371")
              ActivityId.make_from_string("strava-9240064780")
@@ -132,7 +132,7 @@ class PlotIntervalRunApiCmd(
              ActivityId.make_from_string("LATEST-RUN")
              ActivityId.make_from_string("LATEST-RIDE-3")
             intervals_plan: eg. "8x 1000m+-11m@FAST 180s+-60s@REST"; string to be parsed
-             with ints_plan.py::parse_intervals_plan() (see docs there).
+             with ints_plan.py::IntervalsPlan.make_from_string() (see docs there).
             do_use_garmin_typed_splits: True to use Garmin Typed Splits to identify
              intervals. False to use autodetection.
              Garmin Typed Splits (in Garmin API) are the more detailed version of regular
@@ -190,6 +190,9 @@ class PlotIntervalRunApiCmd(
         # Computed later on.
         self.garmin_activity_id = None
 
+        # The arg is str, but soon we are parsing it and casting to IntervalsPlan.
+        self.intervals_plan: IntervalsPlan | str = intervals_plan
+
         self.do_use_garmin_typed_splits = do_use_garmin_typed_splits
         self.time_or_pace_bars_plot = time_or_pace_bars_plot
         self.pace_plot_clip_x_axis_sec = pace_plot_clip_x_axis_sec
@@ -213,10 +216,6 @@ class PlotIntervalRunApiCmd(
         # Computed later on.
         self.speed_threshold_autodetection = None
 
-        # The arg is str, but soon we are parsing it and casting to list[IntervalSpecs].
-        self.intervals_plan_str = intervals_plan
-        self.intervals_plan = intervals_plan
-
         # The store used for Garmin Connect API responses collected for all activities.
         self._s: list[CollectedData] = []
 
@@ -227,12 +226,12 @@ class PlotIntervalRunApiCmd(
         self._axes_mosaic: dict[str, Axes]
 
     def _collect_intervals_data_from_garmin_typed_splits(self):
-        self.intervals_plan: list[IntervalSpecs] = parse_intervals_plan(
+        self.intervals_plan: IntervalsPlan = IntervalsPlan.make_from_string(
             self.intervals_plan
         )
         extractor = GarminIntervalsExtractor(
             typed_splits_resp=self._s[0].typed_splits_resp,
-            intervals_plan=self.intervals_plan,
+            interval_specs_sequence=self.intervals_plan.interval_specs_sequence,
         )
         try:
             splits: list[dict] = extractor.extract_intervals()
@@ -244,18 +243,19 @@ class PlotIntervalRunApiCmd(
 
         # This has already been checked in GarminIntervalsExtractor.extract_intervals()
         #  so this line is just a reminder to myself.
-        assert len(splits) == len(self.intervals_plan)
+        assert len(splits) == len(self.intervals_plan.interval_specs_sequence)
 
-        # Collect all speeds to be used to define groups.
-        # Eg. ['MEDIUM', 'FAST', 'REST'] for Garmin activity id 24885760642 (with plan
-        #  "8x 400m@MEDIUM 400m+-11m@FAST 180s+-60s@REST").
-        speeds = []
-        for interval_specs in self.intervals_plan:
-            if interval_specs.speed not in speeds:
-                speeds.append(interval_specs.speed)
+        # TODO deleteme?
+        # # Collect all speeds to be used to define groups.
+        # # Eg. ['MEDIUM', 'FAST', 'REST'] for Garmin activity id 24885760642 (with plan
+        # #  "8x 400m@MEDIUM 400m+-11m@FAST 180s+-60s@REST").
+        # speeds = []
+        # for interval_specs in self.intervals_plan:
+        #     if interval_specs.speed not in speeds:
+        #         speeds.append(interval_specs.speed)
 
         # Find the matching stream start and end indexes for each typed split.
-        _rows = []
+        rows = []
         for split in splits:
             start_ix, end_ix = self._s[
                 0
@@ -266,11 +266,11 @@ class PlotIntervalRunApiCmd(
                 do_remove_none_values=True
             )[start_ix : end_ix + 1]
             hr_min = min(hr_slice)
-            _rows.append(
+            rows.append(
                 dict(
                     stream_start_ix=start_ix,
                     stream_end_ix=end_ix,
-                    group_id=speeds.index(split["interval_specs"].speed),
+                    group_id=split["interval_specs"].group_id,
                     type_original=split["type"],
                     elapsed_duration=round(split["elapsedDuration"]),
                     speed_avg=split["averageSpeed"],
@@ -286,40 +286,40 @@ class PlotIntervalRunApiCmd(
                 )
             )
         # Finally load all data in a DataFrame.
-        self._s[0].intervals_data_df = pd.DataFrame(_rows)
+        self._s[0].intervals_data_df = pd.DataFrame(rows)
 
-        # Compute drops (speed drop and HR drop), ONLY for intervals w/ group id > 0.
-        for group_id, speed in enumerate(speeds):
+        ## Compute PACE DROP and HR DROP (ony for intervals after the 1st).
+        group_ids: list[int] = (
+            self._s[0].intervals_data_df["group_id"].drop_duplicates().to_list()
+        )
+        for group_id in group_ids:
             # Skip the first group.
             if group_id == 0:
                 continue
 
-            _df = self._s[0].intervals_data_df
-            # Speed drop := speed avg curr interval [m/s] - speed avg prev interval [m/s].
-            # Note: only for intervals w/ group_id=1 (slow), None for intervals w/
-            #  group_id=0 (fast).
-            _ = speed_utils.mps_to_minpkm_base10
-            _df.loc[_df["group_id"] == group_id, "pace_drop_s"] = round(
-                (_(_df["speed_avg"]) - _(_df["speed_avg"].shift(1))) * 60
+            df = self._s[0].intervals_data_df
+            # Pace drop [s] := 60 * (speed avg curr interval [min/km base 10] - speed avg prev interval [min/km base 10]).
+            # Note: only for intervals after the 1st.
+            c = speed_utils.mps_to_minpkm_base10
+            df.loc[df["group_id"] == group_id, "pace_drop_s"] = round(
+                (c(df["speed_avg"]) - c(df["speed_avg"].shift(1))) * 60
             ).astype("Int64")
             # HR drop := HR min current interval - HR max prev interval.
-            # Note: only for intervals w/ group_id=1 (slow), None for intervals w/
-            #  group_id=0 (fast).
-            # Note: not .astype(np.int64) because there are NaN values.
-            _df.loc[_df["group_id"] == group_id, "hr_drop"] = (
-                _df["hr_min"] - _df["hr_max"].shift(1)
+            # Note: only for intervals after the 1st.
+            df.loc[df["group_id"] == group_id, "hr_drop"] = (
+                df["hr_min"] - df["hr_max"].shift(1)
             ).astype("Int64")
 
             # Reorder cols for a better print.
-            _df.insert(6, "pace_drop_s", _df.pop("pace_drop_s"))
-            _df.insert(10, "hr_drop", _df.pop("hr_drop"))
+            df.insert(6, "pace_drop_s", df.pop("pace_drop_s"))
+            df.insert(10, "hr_drop", df.pop("hr_drop"))
 
         console.print(
-            f"Extracted the following intervals from the Garmin Typed Splits, with plan '{self.intervals_plan_str}':"
+            f"Extracted the following intervals from the Garmin Typed Splits, with plan '{self.intervals_plan.original_text}':"
         )
         console.print(
             # Rename long col names so they can fit in my laptop's display.
-            _df.rename(
+            self._s[0].intervals_data_df.rename(
                 {
                     "stream_start_ix": "st_ix",
                     "stream_end_ix": "en_ix",
@@ -335,7 +335,7 @@ class PlotIntervalRunApiCmd(
         )
         console.print("")
 
-    def _collect_intervals_data_by_autodetection(self):
+    def _collect_intervals_data_with_autodetection(self):
         # TODO THIS METHOD HAS YET TO BE IMPLEMENTED!!!
 
         raise NotImplementedError
@@ -374,6 +374,108 @@ class PlotIntervalRunApiCmd(
                     "group_id": "g_id",
                     "elapsed_duration": "ela_dur",
                     "distance": "dist",
+                },
+                axis=1,
+            )
+        )
+        console.print("")
+
+    def _collect_intervals_data_by_distance(self):
+        # TODO this is just a draft, to be implemented soon.
+
+        raise NotImplementedError
+
+        dist_stream = self._s[0].details_resp.get_distance_stream()
+
+        start_dist = 2440
+        # end_dist = 7430
+        end_dist = 7425
+
+        ## Find what indexes, in the distance_stream, match the start and end distance.
+        start_ix = end_ix = None
+        for i, dist in enumerate(dist_stream):
+            if start_ix is None and dist >= start_dist:
+                start_ix = i
+            if end_ix is None and dist >= end_dist:
+                end_ix = i
+                break
+
+        # TODO in Garmin client, forse devo cambiare end_ix in end_ix+1!!!!
+
+        ## Elapsed duration.
+        elaps_time_slice = self._s[0].details_resp.get_elapsed_time_stream(
+            segment_start_meters=start_dist, segment_end_meters=end_dist
+        )
+        elapsed_duration = elaps_time_slice[-1] - elaps_time_slice[0]
+
+        ## Distance.
+        distance = end_dist - start_dist
+
+        ## Speed avg.
+        speed_avg = distance / elapsed_duration
+
+        ## HR.
+        hr_slice = self._s[0].details_resp.get_heartrate_stream(
+            segment_start_meters=start_dist,
+            segment_end_meters=end_dist,
+            do_remove_none_values=True,
+        )
+        hr_min = min(hr_slice)
+        hr_avg = fmean(hr_slice)
+        hr_max = max(hr_slice)
+
+        #### TODO
+        self.intervals_plan = IntervalsPlan(
+            interval_specs_sequence=(
+                IntervalSpecs(
+                    speed=SPEED_ENUM.FAST,
+                    length_value=distance,
+                    length_unit="m",
+                    length_tolerance=0,
+                    group_id=0,
+                ),
+            ),
+            original_text="1x 5000m+-100m@FAST",
+        )
+
+        rows = []
+        rows.append(
+            dict(
+                stream_start_ix=start_ix,
+                stream_end_ix=end_ix,
+                group_id=0,  # TODO
+                type_original=None,  # TODO
+                elapsed_duration=round(elapsed_duration),
+                speed_avg=speed_avg,
+                pace_drop_s=None,  # TODO
+                hr_min=round(hr_min),
+                hr_avg=round(hr_avg),
+                hr_max=round(hr_max),
+                hr_drop=None,  # TODO
+                distance=distance,
+                interval_specs=self.intervals_plan.interval_specs_sequence[0],  # TODO
+                start_ts=None,  # TODO
+                end_ts=None,  # TODO
+            )
+        )
+        # Finally load all data in a DataFrame.
+        self._s[0].intervals_data_df = pd.DataFrame(rows)
+
+        console.print(
+            f"Extracted the following intervals, with distance plan '{self.intervals_plan.original_text}':"
+        )
+        console.print(
+            # Rename long col names so they can fit in my laptop's display.
+            self._s[0].intervals_data_df.rename(
+                {
+                    "stream_start_ix": "st_ix",
+                    "stream_end_ix": "en_ix",
+                    "group_id": "grp",
+                    "elapsed_duration": "ela_dur",
+                    "distance": "dist",
+                    "speed_avg": "spd_avg",
+                    "pace_drop_s": "pce_drp_s",
+                    "hr_drop": "hr_drp",
                 },
                 axis=1,
             )
@@ -449,17 +551,16 @@ class PlotIntervalRunApiCmd(
         # Clip X axis: 60sec before the 1st interval, 60sec after the penultimate
         #  interval (as the last one is a long cooldown).
         if self.pace_plot_clip_x_axis_sec:
+            stream_start_ix = self._s[0].intervals_data_df["stream_start_ix"].iloc[0]
             _x_axis_left = (
-                xdata_elapsed_time[
-                    self._s[0].intervals_data_df["stream_start_ix"].iloc[0]
-                ]
-                - self.pace_plot_clip_x_axis_sec[0]
+                xdata_elapsed_time[stream_start_ix] - self.pace_plot_clip_x_axis_sec[0]
             )
+            if len(self._s[0].intervals_data_df) > 1:
+                stream_end_ix = self._s[0].intervals_data_df["stream_end_ix"].iloc[-2]
+            else:
+                stream_end_ix = self._s[0].intervals_data_df["stream_end_ix"].iloc[-1]
             _x_axis_right = (
-                xdata_elapsed_time[
-                    self._s[0].intervals_data_df["stream_end_ix"].iloc[-2]
-                ]
-                + self.pace_plot_clip_x_axis_sec[1]
+                xdata_elapsed_time[stream_end_ix] + self.pace_plot_clip_x_axis_sec[1]
             )
             a.set_xlim(left=_x_axis_left, right=_x_axis_right)
         else:
@@ -646,10 +747,10 @@ class PlotIntervalRunApiCmd(
                 path_effects=self.PATH_EFFECTS,
             )
 
-    def _plot_time_or_pace_bars(self):
+    def _plot_speed_bars(self):
         _tp = self.TIME_OR_PACE_BARS_ENUM
 
-        a: Axes = self._axes_mosaic["time-bars"]
+        a: Axes = self._axes_mosaic["speed-bars"]
         a.set_facecolor(base_plot.COL_BG)
 
         # Eg. 0, 1, 2.
@@ -890,8 +991,10 @@ class PlotIntervalRunApiCmd(
                 xdata_hr_maxs: list[float] = intervals["hr_max"].tolist()
                 xdata_hr_maxs.append(round(fmean(xdata_hr_maxs)))
                 xdata_hr_mins: list[float] = intervals["hr_min"].tolist()
-                # Exclude the 1st interval as the HR min is at rest.
-                xdata_hr_mins.append(round(fmean(xdata_hr_mins[1:])))
+                # Exclude the 1st interval as the HR min is at rest (but only if there
+                #  are more than 1 intervals).
+                s = 1 if len(xdata_hr_mins) > 1 else 0
+                xdata_hr_mins.append(round(fmean(xdata_hr_mins[s:])))
                 ydata_range = np.arange(len(xdata_hr_avgs))
 
                 # Update max and min hr found.
@@ -1024,6 +1127,12 @@ class PlotIntervalRunApiCmd(
                     antialiased=True,
                     path_effects=self.PATH_EFFECTS,
                 )
+                # Use log scale to amplify the small differences.
+                # Using a diff base for the log does NOT change the chart.
+                # Note: do not use log scale in this case as it flattens the max HR.
+                # a.set_xscale("log")  # Add a base with arg: `base=2`.
+                atwiny_hr_drop.set_xscale("log")
+                atwiny_hr_drop.set_axis_off()
 
         ## Format.
         # Invert the y-axis so the 1st attempt is on top.
@@ -1036,12 +1145,6 @@ class PlotIntervalRunApiCmd(
         )
         # Set the x-axis label to the top.
         a.xaxis.set_label_position("top")
-        # Use log scale to amplify the small differences.
-        # Using a diff base for the log does NOT change the chart.
-        # Note: do not use log scale in this case as it flattens the max HR.
-        # a.set_xscale("log")  # Add a base with arg: `base=2`.
-        atwiny_hr_drop.set_xscale("log")
-        atwiny_hr_drop.set_axis_off()
 
         # Set the start and end scale for the x-axis, adding 2% width to make
         #  space for the bar labels.
@@ -1175,7 +1278,7 @@ class PlotIntervalRunApiCmd(
 
         # Prepare the Splits table to be printed to the console.
         table = Table(
-            title=f":knife: Intervals\n{self.intervals_plan_str}",  # Print all emoji with: `python -m rich.emoji`.
+            title=f":knife: Intervals\n{self.intervals_plan.original_text}",  # Print all emoji with: `python -m rich.emoji`.
             title_style="bold black on yellow",
             box=box.SIMPLE,
         )
@@ -1290,8 +1393,13 @@ class PlotIntervalRunApiCmd(
             hr_max_avg = intervals["hr_max"].mean().round().astype(int)
             hr_avg_avg = intervals["hr_avg"].mean().round().astype(int)
             # For the HR min, exclude the 1st interval as the HR min is at rest.
-            _ = intervals["hr_min"].iloc[1:] if is_first_int else intervals["hr_min"]
+            _ = (
+                intervals["hr_min"].iloc[1:]
+                if is_first_int and len(intervals) > 1
+                else intervals["hr_min"]
+            )
             hr_min_avg = _.mean().round().astype(int)
+
             hr_drop_avg = None
             if pd.notna(intervals["hr_drop"].iloc[0]):
                 _ = (
@@ -1366,10 +1474,13 @@ class PlotIntervalRunApiCmd(
         self.print_activity_date(self._s[0].summary_resp.summary["startTimeLocal"])
 
         # Collect intervals data.
-        if self.do_use_garmin_typed_splits:
+        # TODO we need somethign better than this.
+        if self.intervals_plan.startswith("DIST"):
+            self._collect_intervals_data_by_distance()
+        elif self.do_use_garmin_typed_splits:
             self._collect_intervals_data_from_garmin_typed_splits()
         else:
-            self._collect_intervals_data_by_autodetection()
+            self._collect_intervals_data_with_autodetection()
 
         # Figure.
         figure, self._axes_mosaic = self._make_subplot_mosaic()
@@ -1381,7 +1492,7 @@ class PlotIntervalRunApiCmd(
 
         # All plots.
         self._plot_pace_line()
-        self._plot_time_or_pace_bars()
+        self._plot_speed_bars()
         self._plot_hr_bars()
         self._plot_hr_zones_bars()
         self._plot_notes()
@@ -1444,7 +1555,7 @@ class PlotIntervalRunApiCmd(
                 # 1 rows, 1 col.
                 ["pace-line",     "pace-line"],
                 [".",             "."],
-                ["time-bars",     "hr-bars"],
+                ["speed-bars",     "hr-bars"],
                 [".",             "."],
                 ["hr-zones-bars", "hr-zones-bars"],
                 [".",             "."],

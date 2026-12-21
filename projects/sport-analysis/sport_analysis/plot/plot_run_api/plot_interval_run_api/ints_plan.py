@@ -1,16 +1,16 @@
 """
 Usage:
-    >>> parse_intervals_plan("2x 120s@FAST 60s+-10s@SLOW 60s@FAST 60s@SLOW; 1x 1000m@MEDIUM")
-    IntervalSpecs(speed='FAST', length_value=120, length_unit='s', length_tolerance=0)
-    IntervalSpecs(speed='SLOW', length_value=60, length_unit='s', length_tolerance=10)
-    IntervalSpecs(speed='FAST', length_value=60, length_unit='s', length_tolerance=0)
-    IntervalSpecs(speed='SLOW', length_value=60, length_unit='s', length_tolerance=0)
-    IntervalSpecs(speed='FAST', length_value=120, length_unit='s', length_tolerance=0)
-    IntervalSpecs(speed='SLOW', length_value=60, length_unit='s', length_tolerance=10)
-    IntervalSpecs(speed='FAST', length_value=60, length_unit='s', length_tolerance=0)
-    IntervalSpecs(speed='SLOW', length_value=60, length_unit='s', length_tolerance=0)
-    IntervalSpecs(speed='MEDIUM', length_value=1000, length_unit='m', length_tolerance=0)
-
+    >>> ints_plan = IntervalsPlan.make_from_string("2x 120s@FAST 60s+-10s@SLOW 60s@FAST 60s@SLOW; 1x 1000m@MEDIUM")
+    >>> ints_plan.interval_specs_sequence
+    (IntervalSpecs(length_value=120, length_unit='s', length_tolerance=0, speed='FAST', group_id=0, original_text='120s@FAST'),
+     IntervalSpecs(length_value=60, length_unit='s', length_tolerance=10, speed='SLOW', group_id=1, original_text='60s+-10s@SLOW'),
+     IntervalSpecs(length_value=60, length_unit='s', length_tolerance=0, speed='FAST', group_id=2, original_text='60s@FAST'),
+     IntervalSpecs(length_value=60, length_unit='s', length_tolerance=0, speed='SLOW', group_id=3, original_text='60s@SLOW'),
+     IntervalSpecs(length_value=120, length_unit='s', length_tolerance=0, speed='FAST', group_id=0, original_text='120s@FAST'),
+     IntervalSpecs(length_value=60, length_unit='s', length_tolerance=10, speed='SLOW', group_id=1, original_text='60s+-10s@SLOW'),
+     IntervalSpecs(length_value=60, length_unit='s', length_tolerance=0, speed='FAST', group_id=2, original_text='60s@FAST'),
+     IntervalSpecs(length_value=60, length_unit='s', length_tolerance=0, speed='SLOW', group_id=3, original_text='60s@SLOW'),
+     IntervalSpecs(length_value=1000, length_unit='m', length_tolerance=0, speed='MEDIUM', group_id=4, original_text='1000m@MEDIUM'))
 
 Scenarios:
     - 3x 60s@FAST 60s@SLOW
@@ -47,9 +47,9 @@ Scenarios:
       1x 2000m
 """
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from enum import StrEnum
-from typing import Literal, Sequence
+from typing import Literal
 
 
 class SPEED_ENUM(StrEnum):
@@ -61,27 +61,31 @@ class SPEED_ENUM(StrEnum):
 
 @dataclass
 class IntervalSpecs:
-    speed: SPEED_ENUM | str
+    """
+    A **SINGLE** INTERVAL in the whole intervals plan.
+    Eg. the attributes extracted from:
+       "60s+-30s@REST"
+     (when the whole plan is "5x 60s@FAST 60s+-30s@REST").
+    """
+
     length_value: int
     length_unit: Literal["s"] | Literal["m"]
     # Eg. 60 for "+-60s" and 100 for "+-100m".
     # It's supposed to have the same unit as length_unit.
-    length_tolerance: int = 0
-    # Eg. "60s+-30s@REST".
-    orig_str: str = None
+    length_tolerance: int
+    speed: SPEED_ENUM | str
+    group_id: int
+    original_text: str | None = None  # Eg. "60s+-30s@REST".
 
     def __str__(self) -> str:
-        return self.orig_str or self.__repr__()
+        return self.original_text or self.__repr__()
 
     def __post_init__(self):
-        self.validate_speed()
         self.validate_length_value()
         self.validate_length_unit()
         self.validate_length_tolerance()
-
-    def validate_speed(self):
-        if self.speed not in SPEED_ENUM:
-            raise ValueError(f"Speed unknown: '{self.speed}'")
+        self.validate_speed()
+        self.validate_group_id()
 
     def validate_length_value(self):
         try:
@@ -103,93 +107,137 @@ class IntervalSpecs:
                 f"Length tolerance non int: '{self.length_tolerance}'"
             ) from exc
 
+    def validate_speed(self):
+        if self.speed not in SPEED_ENUM:
+            raise ValueError(f"Speed unknown: '{self.speed}'")
 
-def parse_intervals_plan(text: str) -> list[IntervalSpecs]:
-    """
-    See docstring at the top of this file.
-    """
-    intervals: list[IntervalSpecs] = []
-
-    ## Extract groups splitting by ";".
-    # Eg. "3x 60s@FAST 60s+-30s@SLOW; 2x 1000m@FAST 60s@REST"
-    groups = [x.strip() for x in text.split(";")]
-    for i, group in enumerate(groups):
-        ## Extract reps splitting by "x".
-        # Eg. " 3x 60s@FAST 60s+-30s@SLOW"
-        reps_tokens = [x.strip() for x in group.split("x")]
-        if len(reps_tokens) != 2:
-            raise ParsingError(
-                f"Group '{group}' not in the right format like '3x 60s@FAST 60s+-30s@SLOW': splitting by 'x' resulted in {len(reps_tokens)} tokens, but expecting 2"
-            )
+    def validate_group_id(self):
         try:
-            reps = int(reps_tokens[0])
+            int(self.group_id)
         except ValueError as exc:
-            raise ParsingError(
-                f"Reps is not int: '{reps_tokens[0]}' in '{group}'"
-            ) from exc
+            raise ValueError(f"Group id non int: '{self.group_id}'") from exc
 
-        ## Parse the remainder.
-        # Eg. "60s@MEDIUM 400m@FAST 60s+-30s@SLOW".
-        len_at_speed_tokens = [x.strip() for x in reps_tokens[1].split(" ")]
-        group_intervals: list[IntervalSpecs] = []
-        for len_at_speed_token in len_at_speed_tokens:
-            ## Extract length and speed.
-            # Eg. "60s+-30s@SLOW".
-            len_and_speed_tokens = [x.strip() for x in len_at_speed_token.split("@")]
-            if len(len_and_speed_tokens) != 2:
+        if self.group_id < 0:
+            raise ValueError(f"Group id must be a non-negative int: '{self.group_id}'")
+
+
+class IntervalsPlan:
+    def __init__(
+        self,
+        interval_specs_sequence: tuple[IntervalSpecs],
+        original_text: str | None = None,
+    ):
+        """
+        Note: this class is meant to be instantiated via the factory method,
+         like: ActivityId.make_from_string("LATEST-3").
+        """
+        self.original_text = original_text
+        self.interval_specs_sequence = interval_specs_sequence
+
+    @classmethod
+    def make_from_string(cls, text: str) -> "IntervalsPlan":
+        """
+        Factory method to instantiate this class, like:
+         >>> IntervalsPlan.make_from_string("3x 60s@FAST 60s+-30s@SLOW; 2x 1000m@FAST 60s@REST")
+        """
+        return cls(
+            interval_specs_sequence=cls._parse_intervals_plan(text),
+            original_text=text,
+        )
+
+    @staticmethod
+    def _parse_intervals_plan(text: str) -> tuple[IntervalSpecs]:
+        """
+        See docstring at the top of this file.
+        """
+        intervals: list[IntervalSpecs] = []
+        group_id = 0
+
+        ## Extract tokens splitting by ";".
+        # Eg. "3x 60s@FAST 60s+-30s@SLOW; 2x 1000m@FAST 60s@REST"
+        tks_by_semicolon = [x.strip() for x in text.split(";")]
+        for tk_by_semicolon in tks_by_semicolon:
+            ## Extract reps splitting by "x".
+            # Eg. " 3x 60s@FAST 60s+-30s@SLOW"
+            tks_by_x = [x.strip() for x in tk_by_semicolon.split("x")]
+            if len(tks_by_x) != 2:
                 raise ParsingError(
-                    f"'{len_and_speed_tokens}' is not in the right format like '60s+-30s@SLOW': splitting by '@' resulted in {len(len_and_speed_tokens)} tokens, but expecting 2"
+                    f"Part '{tk_by_semicolon}' not in the right format like '3x 60s@FAST 60s+-30s@SLOW': splitting by 'x' resulted in {len(tks_by_x)} tokens, but expecting 2"
                 )
-            len_and_tol, speed = len_and_speed_tokens
-            if speed not in SPEED_ENUM:
-                raise ParsingError(f"Unknown speed: '{speed}'")
-            ## Extract length, tolerance, length unit.
-            # Eg. "60s+-30s".
-            len_and_tol_tokens = [x.strip() for x in len_and_tol.split("+-")]
-            if len(len_and_tol_tokens) > 2:
-                raise ParsingError(
-                    f"'{len_and_tol}' is not in the right format like '60s+-30s' or '400m': splitting by '+-' resulted in {len(len_and_tol_tokens)} tokens, but expecting 1 or 2"
-                )
-            len_and_unit = len_and_tol_tokens[0]
             try:
-                tol_and_unit = len_and_tol_tokens[1]
-            except IndexError:
-                tol_and_unit = None
-            length_unit = len_and_unit[-1:].lower()
-            if length_unit not in ("s", "m"):
-                raise ParsingError(f"Length unit unknown in '{len_and_unit}'")
-            try:
-                length_value = int(len_and_unit[:-1])
+                reps = int(tks_by_x[0])
             except ValueError as exc:
-                raise ParsingError(f"Length not an int in '{len_and_unit}'") from exc
-            length_tolerance = 0
-            if tol_and_unit:
-                tol_unit = tol_and_unit[-1:].lower()
-                if tol_unit != length_unit:
+                raise ParsingError(
+                    f"Reps is not int: '{tks_by_x[0]}' in '{tk_by_semicolon}'"
+                ) from exc
+
+            ## Parse the remainder.
+            # Eg. "60s@MEDIUM 400m@FAST 60s+-30s@SLOW".
+            tks_by_space = [x.strip() for x in tks_by_x[1].split(" ")]
+            # A single group is the IntervalSpecs created from a str like "60s@MEDIUM".
+            groups: list[IntervalSpecs] = []
+            for tk_by_space in tks_by_space:
+                ## Extract length and speed.
+                # Eg. "60s+-30s@SLOW".
+                tks_by_at = [x.strip() for x in tk_by_space.split("@")]
+                if len(tks_by_at) != 2:
                     raise ParsingError(
-                        f"Tolerance unit != length unit in '{len_and_tol}'"
+                        f"'{tks_by_at}' is not in the right format like '60s+-30s@SLOW': splitting by '@' resulted in {len(tks_by_at)} tokens, but expecting 2"
                     )
+                len_and_tol, speed = tks_by_at
+                if speed not in SPEED_ENUM:
+                    raise ParsingError(f"Unknown speed: '{speed}'")
+                ## Extract length, tolerance, length unit.
+                # Eg. "60s+-30s".
+                tks_by_plus_minus = [x.strip() for x in len_and_tol.split("+-")]
+                if len(tks_by_plus_minus) > 2:
+                    raise ParsingError(
+                        f"'{len_and_tol}' is not in the right format like '60s+-30s' or '400m': splitting by '+-' resulted in {len(tks_by_plus_minus)} tokens, but expecting 1 or 2"
+                    )
+                len_and_unit = tks_by_plus_minus[0]
                 try:
-                    length_tolerance = int(tol_and_unit[:-1])
+                    tol_and_unit = tks_by_plus_minus[1]
+                except IndexError:
+                    tol_and_unit = None
+                length_unit = len_and_unit[-1:].lower()
+                if length_unit not in ("s", "m"):
+                    raise ParsingError(f"Length unit unknown in '{len_and_unit}'")
+                try:
+                    length_value = int(len_and_unit[:-1])
                 except ValueError as exc:
                     raise ParsingError(
-                        f"Tolerance not an int in '{len_and_unit}'"
+                        f"Length not an int in '{len_and_unit}'"
                     ) from exc
-            # Append to the group intervals.
-            group_intervals.append(
-                IntervalSpecs(
-                    speed=speed,
-                    length_value=length_value,
-                    length_unit=length_unit,
-                    length_tolerance=length_tolerance,
-                    orig_str=len_at_speed_token,
+                length_tolerance = 0
+                if tol_and_unit:
+                    tol_unit = tol_and_unit[-1:].lower()
+                    if tol_unit != length_unit:
+                        raise ParsingError(
+                            f"Tolerance unit != length unit in '{len_and_tol}'"
+                        )
+                    try:
+                        length_tolerance = int(tol_and_unit[:-1])
+                    except ValueError as exc:
+                        raise ParsingError(
+                            f"Tolerance not an int in '{len_and_unit}'"
+                        ) from exc
+                # Append to the group intervals.
+                groups.append(
+                    IntervalSpecs(
+                        length_value=length_value,
+                        length_unit=length_unit,
+                        length_tolerance=length_tolerance,
+                        speed=speed,
+                        group_id=group_id,
+                        original_text=tk_by_space,
+                    )
                 )
-            )
-        # Append all the group intervals for as many reps.
-        for _ in range(reps):
-            intervals.extend(x for x in group_intervals)
+                group_id += 1
+            # Append all the group intervals for as many reps.
+            for _ in range(reps):
+                intervals.extend(x for x in groups)
 
-    return intervals
+        return tuple(intervals)
 
 
 class BaseParseIntervalsPlanException(Exception): ...

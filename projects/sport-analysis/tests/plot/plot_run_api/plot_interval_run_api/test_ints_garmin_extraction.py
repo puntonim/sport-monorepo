@@ -13,10 +13,8 @@ from sport_analysis.plot.plot_run_api.plot_interval_run_api.ints_garmin_extracti
     GarminIntervalsExtractor,
 )
 from sport_analysis.plot.plot_run_api.plot_interval_run_api.ints_plan import (
-    SPEED_ENUM,
     IntervalSpecs,
-    ParsingError,
-    parse_intervals_plan,
+    IntervalsPlan,
 )
 from sport_analysis.plot.plot_run_api.plot_interval_run_api.plot_interval_run_api_cmd import (
     PlotIntervalRunApiCmd,
@@ -114,17 +112,19 @@ class TestGarminIntervalsExtractor:
         typed_splits_resp = self._get_activity_typed_splits(
             activity["garmin_activity_id"]
         )
-        intervals_plan = parse_intervals_plan("8x 1000m+-11m@FAST 180s+-60s@REST")
+        intervals_plan = IntervalsPlan.make_from_string(
+            "8x 1000m+-11m@FAST 180s+-60s@REST"
+        )
         extractor = GarminIntervalsExtractor(
             typed_splits_resp=typed_splits_resp,
-            intervals_plan=intervals_plan,
+            interval_specs_sequence=intervals_plan.interval_specs_sequence,
         )
         intervals = extractor.extract_intervals()
 
-        assert len(intervals) == len(intervals_plan)
+        assert len(intervals) == len(intervals_plan.interval_specs_sequence)
         # -1 because the last interval is just a long cooldown, usually longer
         #  than the last on ein the specs.
-        for i in range(len(intervals_plan) - 1):
+        for i in range(len(intervals_plan.interval_specs_sequence) - 1):
             assert GarminIntervalsExtractor.does_typed_split_match_specs(
                 intervals[i], intervals[i]["interval_specs"]
             )
@@ -134,17 +134,17 @@ class TestGarminIntervalsExtractor:
         typed_splits_resp = self._get_activity_typed_splits(
             activity["garmin_activity_id"]
         )
-        intervals_plan = parse_intervals_plan("12x 120s@FAST 60s@SLOW")
+        intervals_plan = IntervalsPlan.make_from_string("12x 120s@FAST 60s@SLOW")
         extractor = GarminIntervalsExtractor(
             typed_splits_resp=typed_splits_resp,
-            intervals_plan=intervals_plan,
+            interval_specs_sequence=intervals_plan.interval_specs_sequence,
         )
         intervals = extractor.extract_intervals()
 
-        assert len(intervals) == len(intervals_plan)
+        assert len(intervals) == len(intervals_plan.interval_specs_sequence)
         # -1 because the last interval is just a long cooldown, usually longer
         #  than the last on ein the specs.
-        for i in range(len(intervals_plan) - 1):
+        for i in range(len(intervals_plan.interval_specs_sequence) - 1):
             assert GarminIntervalsExtractor.does_typed_split_match_specs(
                 intervals[i], intervals[i]["interval_specs"]
             )
@@ -154,17 +154,19 @@ class TestGarminIntervalsExtractor:
         typed_splits_resp = self._get_activity_typed_splits(
             activity["garmin_activity_id"]
         )
-        intervals_plan = parse_intervals_plan("10x 500m+-11m@FAST 180s+-60s@REST")
+        intervals_plan = IntervalsPlan.make_from_string(
+            "10x 500m+-11m@FAST 180s+-60s@REST"
+        )
         extractor = GarminIntervalsExtractor(
             typed_splits_resp=typed_splits_resp,
-            intervals_plan=intervals_plan,
+            interval_specs_sequence=intervals_plan.interval_specs_sequence,
         )
         intervals = extractor.extract_intervals()
 
-        assert len(intervals) == len(intervals_plan)
+        assert len(intervals) == len(intervals_plan.interval_specs_sequence)
         # -1 because the last interval is just a long cooldown, usually longer
         #  than the last on ein the specs.
-        for i in range(len(intervals_plan) - 1):
+        for i in range(len(intervals_plan.interval_specs_sequence) - 1):
             assert GarminIntervalsExtractor.does_typed_split_match_specs(
                 intervals[i], intervals[i]["interval_specs"]
             )
@@ -174,17 +176,19 @@ class TestGarminIntervalsExtractor:
         typed_splits_resp = self._get_activity_typed_splits(
             activity["garmin_activity_id"]
         )
-        intervals_plan = parse_intervals_plan("7x 120s@FAST 60s@SLOW 60s@FAST 60s@SLOW")
+        intervals_plan = IntervalsPlan.make_from_string(
+            "7x 120s@FAST 60s@SLOW 60s@FAST 60s@SLOW"
+        )
         extractor = GarminIntervalsExtractor(
             typed_splits_resp=typed_splits_resp,
-            intervals_plan=intervals_plan,
+            interval_specs_sequence=intervals_plan.interval_specs_sequence,
         )
         intervals = extractor.extract_intervals()
 
-        assert len(intervals) == len(intervals_plan)
+        assert len(intervals) == len(intervals_plan.interval_specs_sequence)
         # -1 because the last interval is just a long cooldown, usually longer
         #  than the last on ein the specs.
-        for i in range(len(intervals_plan) - 1):
+        for i in range(len(intervals_plan.interval_specs_sequence) - 1):
             assert GarminIntervalsExtractor.does_typed_split_match_specs(
                 intervals[i], intervals[i]["interval_specs"]
             )
@@ -194,19 +198,19 @@ class TestGarminIntervalsExtractor:
         typed_splits_resp = self._get_activity_typed_splits(
             activity["garmin_activity_id"]
         )
-        intervals_plan = parse_intervals_plan(
+        intervals_plan = IntervalsPlan.make_from_string(
             "8x 400m@MEDIUM 400m+-11m@FAST 180s+-60s@REST"
         )
         extractor = GarminIntervalsExtractor(
             typed_splits_resp=typed_splits_resp,
-            intervals_plan=intervals_plan,
+            interval_specs_sequence=intervals_plan.interval_specs_sequence,
         )
         intervals = extractor.extract_intervals()
 
-        assert len(intervals) == len(intervals_plan)
+        assert len(intervals) == len(intervals_plan.interval_specs_sequence)
         # -1 because the last interval is just a long cooldown, usually longer
         #  than the last on ein the specs.
-        for i in range(len(intervals_plan) - 1):
+        for i in range(len(intervals_plan.interval_specs_sequence) - 1):
             assert GarminIntervalsExtractor.does_typed_split_match_specs(
                 intervals[i], intervals[i]["interval_specs"]
             )
@@ -216,17 +220,17 @@ class TestGarminIntervalsExtractor:
         typed_splits_resp = self._get_activity_typed_splits(
             activity["garmin_activity_id"]
         )
-        intervals_plan = parse_intervals_plan("8x 120s@FAST 120s@SLOW")
+        intervals_plan = IntervalsPlan.make_from_string("8x 120s@FAST 120s@SLOW")
         extractor = GarminIntervalsExtractor(
             typed_splits_resp=typed_splits_resp,
-            intervals_plan=intervals_plan,
+            interval_specs_sequence=intervals_plan.interval_specs_sequence,
         )
         intervals = extractor.extract_intervals()
 
-        assert len(intervals) == len(intervals_plan)
+        assert len(intervals) == len(intervals_plan.interval_specs_sequence)
         # -1 because the last interval is just a long cooldown, usually longer
         #  than the last on ein the specs.
-        for i in range(len(intervals_plan) - 1):
+        for i in range(len(intervals_plan.interval_specs_sequence) - 1):
             assert GarminIntervalsExtractor.does_typed_split_match_specs(
                 intervals[i], intervals[i]["interval_specs"]
             )
@@ -236,17 +240,17 @@ class TestGarminIntervalsExtractor:
         typed_splits_resp = self._get_activity_typed_splits(
             activity["garmin_activity_id"]
         )
-        intervals_plan = parse_intervals_plan("5x 1500m@FAST 180s+-60s@REST")
+        intervals_plan = IntervalsPlan.make_from_string("5x 1500m@FAST 180s+-60s@REST")
         extractor = GarminIntervalsExtractor(
             typed_splits_resp=typed_splits_resp,
-            intervals_plan=intervals_plan,
+            interval_specs_sequence=intervals_plan.interval_specs_sequence,
         )
         intervals = extractor.extract_intervals()
 
-        assert len(intervals) == len(intervals_plan)
+        assert len(intervals) == len(intervals_plan.interval_specs_sequence)
         # -1 because the last interval is just a long cooldown, usually longer
         #  than the last on ein the specs.
-        for i in range(len(intervals_plan) - 1):
+        for i in range(len(intervals_plan.interval_specs_sequence) - 1):
             assert GarminIntervalsExtractor.does_typed_split_match_specs(
                 intervals[i], intervals[i]["interval_specs"]
             )
@@ -256,17 +260,17 @@ class TestGarminIntervalsExtractor:
         typed_splits_resp = self._get_activity_typed_splits(
             activity["garmin_activity_id"]
         )
-        intervals_plan = parse_intervals_plan("5x 1000m@FAST 300s+-240s@REST")
+        intervals_plan = IntervalsPlan.make_from_string("5x 1000m@FAST 300s+-240s@REST")
         extractor = GarminIntervalsExtractor(
             typed_splits_resp=typed_splits_resp,
-            intervals_plan=intervals_plan,
+            interval_specs_sequence=intervals_plan.interval_specs_sequence,
         )
         intervals = extractor.extract_intervals()
 
-        assert len(intervals) == len(intervals_plan)
+        assert len(intervals) == len(intervals_plan.interval_specs_sequence)
         # -1 because the last interval is just a long cooldown, usually longer
         #  than the last on ein the specs.
-        for i in range(len(intervals_plan) - 1):
+        for i in range(len(intervals_plan.interval_specs_sequence) - 1):
             assert GarminIntervalsExtractor.does_typed_split_match_specs(
                 intervals[i], intervals[i]["interval_specs"]
             )
@@ -284,10 +288,12 @@ class TestGarminIntervalsExtractor:
                 break
         typed_splits_resp.data["splits"] = typed_splits_resp.data["splits"][i + 1 :]
 
-        intervals_plan = parse_intervals_plan("8x 1000m+-11m@FAST 180s+-60s@REST")
+        intervals_plan = IntervalsPlan.make_from_string(
+            "8x 1000m+-11m@FAST 180s+-60s@REST"
+        )
         extractor = GarminIntervalsExtractor(
             typed_splits_resp=typed_splits_resp,
-            intervals_plan=intervals_plan,
+            interval_specs_sequence=intervals_plan.interval_specs_sequence,
         )
         with pytest.raises(ExtractError) as exc:
             extractor.extract_intervals()
@@ -308,10 +314,12 @@ class TestGarminIntervalsExtractor:
             if split["type"] == "INTERVAL_ACTIVE":
                 split["type"] = "INTERVAL_REST"
 
-        intervals_plan = parse_intervals_plan("8x 1000m+-11m@FAST 180s+-60s@REST")
+        intervals_plan = IntervalsPlan.make_from_string(
+            "8x 1000m+-11m@FAST 180s+-60s@REST"
+        )
         extractor = GarminIntervalsExtractor(
             typed_splits_resp=typed_splits_resp,
-            intervals_plan=intervals_plan,
+            interval_specs_sequence=intervals_plan.interval_specs_sequence,
         )
         with pytest.raises(ExtractError) as exc:
             extractor.extract_intervals()
@@ -333,10 +341,12 @@ class TestGarminIntervalsExtractor:
                 break
         typed_splits_resp.data["splits"][i]["distance"] = 3000
 
-        intervals_plan = parse_intervals_plan("8x 1000m+-11m@FAST 180s+-60s@REST")
+        intervals_plan = IntervalsPlan.make_from_string(
+            "8x 1000m+-11m@FAST 180s+-60s@REST"
+        )
         extractor = GarminIntervalsExtractor(
             typed_splits_resp=typed_splits_resp,
-            intervals_plan=intervals_plan,
+            interval_specs_sequence=intervals_plan.interval_specs_sequence,
         )
         with pytest.raises(ExtractError) as exc:
             extractor.extract_intervals()
@@ -358,10 +368,12 @@ class TestGarminIntervalsExtractor:
                 break
         typed_splits_resp.data["splits"][i + 8]["distance"] = 3000
 
-        intervals_plan = parse_intervals_plan("8x 1000m+-11m@FAST 180s+-60s@REST")
+        intervals_plan = IntervalsPlan.make_from_string(
+            "8x 1000m+-11m@FAST 180s+-60s@REST"
+        )
         extractor = GarminIntervalsExtractor(
             typed_splits_resp=typed_splits_resp,
-            intervals_plan=intervals_plan,
+            interval_specs_sequence=intervals_plan.interval_specs_sequence,
         )
         with pytest.raises(ExtractError) as exc:
             extractor.extract_intervals()
@@ -374,10 +386,10 @@ class TestGarminIntervalsExtractor:
         typed_splits_resp = self._get_activity_typed_splits(
             activity["garmin_activity_id"]
         )
-        intervals_plan = parse_intervals_plan("2x 1000m@FAST 300s+-240s@REST")
+        intervals_plan = IntervalsPlan.make_from_string("2x 1000m@FAST 300s+-240s@REST")
         extractor = GarminIntervalsExtractor(
             typed_splits_resp=typed_splits_resp,
-            intervals_plan=intervals_plan,
+            interval_specs_sequence=intervals_plan.interval_specs_sequence,
         )
         intervals = extractor.extract_intervals()
 
@@ -385,21 +397,23 @@ class TestGarminIntervalsExtractor:
             intervals[0]["interval_specs"]
             == intervals[2]["interval_specs"]
             == IntervalSpecs(
-                speed="FAST",
                 length_value=1000,
                 length_unit="m",
                 length_tolerance=0,
-                orig_str="1000m@FAST",
+                speed="FAST",
+                group_id=0,
+                original_text="1000m@FAST",
             )
         )
         assert (
             intervals[1]["interval_specs"]
             == intervals[3]["interval_specs"]
             == IntervalSpecs(
-                speed="REST",
                 length_value=300,
                 length_unit="s",
                 length_tolerance=240,
-                orig_str="300s+-240s@REST",
+                speed="REST",
+                group_id=1,
+                original_text="300s+-240s@REST",
             )
         )

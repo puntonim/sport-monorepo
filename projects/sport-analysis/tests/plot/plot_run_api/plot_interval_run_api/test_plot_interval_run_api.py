@@ -1,6 +1,5 @@
 import inspect
 
-import pytest
 from garmin_connect_client.garmin_connect_token_managers import (
     FakeTestGarminConnectTokenManager,
     FileGarminConnectTokenManager,
@@ -113,6 +112,13 @@ TEST_ACTIVITIES = [
         strava_activity_id=21146278577,
         garmin_activity_id=25218746825,
         start_date="2026-11-27",
+    ),
+    # 12. Run class #12, without Garmin Workout nor Garmin Intervals.
+    dict(
+        title="1x5000m",
+        strava_activity_id=21369772220,
+        garmin_activity_id=25417560448,
+        start_date="2026-12-16",
     ),
 ]
 
@@ -400,3 +406,22 @@ class TestPlotIntervalRunApiCmd:
             save_to_png_file_path=self.png_file_root
             / f"{inspect.currentframe().f_code.co_qualname}.png"
         )
+
+    # # TODO this is a test for a future feature: interval by distance plan.
+    # def test_dist_plan_1x5000m(self):
+    #     activity = TEST_ACTIVITIES[12]
+    #     p = PlotIntervalRunApiCmd(
+    #         f"g-{activity['garmin_activity_id']}",
+    #         intervals_plan="DIST 2440-7425@FAST",  # TODO
+    #         do_use_garmin_typed_splits=True,
+    #         pace_plot_clip_x_axis_sec=(60, 60),
+    #         pace_plot_clip_y_axis_perc=(1, 32),
+    #         # time_or_pace_bars_plot=PlotIntervalRunApiCmd.TIME_OR_PACE_BARS_ENUM.PACE_ACTIVE__TIME_REST,
+    #         title=activity["title"],
+    #         garmin_connect_token_manager=self.garmin_token_mgr,
+    #         # figure_size=(10, 8),
+    #     )
+    #     p.plot(
+    #         save_to_png_file_path=self.png_file_root
+    #         / f"{inspect.currentframe().f_code.co_qualname}.png"
+    #     )

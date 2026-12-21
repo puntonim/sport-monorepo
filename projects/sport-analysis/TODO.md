@@ -1,5 +1,33 @@
+- considera i segg intervals_plan:
+  - TSPLITS 8x 1000m+-11m@FAST|TIME+PACE|HRMAM 180s+-60s@SLOW|PACE+PACEDROP|HRDROP  (or TYPED-SPLITS)
+  - AUTO 8x 1000m+-11m@FAST|PACE|HRMAM 180s+-60s@REST|TIME|HRDROP  (or AUTODETECTION)
+  - DIST 2440-7425@FAST|PACE|HRMAM -8020@SLOW|PACE+DROP|HRDROP -9020@FAST|PACE|HRMAM -12000@SLOW|PACE+DROP|HRDROP  (or DISTANCE)
 
-- autodetection for plot-interval-run
+- nuova classe IntervalsPlan
+  - .make_from_string()  # Factory method
+  - .get_interval_specs(0)
+  - assegna i gruppi
+  - .get_speed_bars_primary|secondary_unit_for_group(grp_id)
+  - .get_hr_bars_unit_for_group(grp_id)
+
+
+- rename `PlotIntervalRunApiCmd._collect_intervals_data_from_garmin_typed_splits()` and the other 2 methods to:
+         `PlotIntervalRunApiCmd._collect_intervals_data_from_garmin_typed_splits_plan`
+
+- implementa caso DIST, cioè metodo `PlotIntervalRunApiCmd._collect_intervals_data_by_distance()`
+  per TEST_ACTIVITIES[12]
+
+- intervals_data_df: rinomina gli attributi che sono specifici per tsplits con
+  (e che sono usati solo per print) prefix "extra_tsplits_type".
+  Questi attributi non hanno senso per AUTO e DIST, e forse è solo "type_original".
+
+- quando c'è 1 solo interval, non devo scrivere "HR min escluso nel 1st interval"
+  sia nell'immagine che nella console
+- se c'è 1 solo intervallo, non ha senso plottare avg nei 2 grafici
+
+------------
+
+- implmenta caso AUTO, cioè metodo `PlotIntervalRunApiCmd._collect_intervals_data_with_autodetection()`
   test e test generate
 - commit e push
 

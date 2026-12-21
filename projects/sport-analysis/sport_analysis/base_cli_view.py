@@ -22,9 +22,8 @@ from strava_client.strava_token_managers import (
 from .conf import settings
 from .conf.settings_module import ROOT_DIR
 from .plot.plot_run_api.plot_interval_run_api.ints_plan import (
-    IntervalSpecs,
+    IntervalsPlan,
     ParsingError,
-    parse_intervals_plan,
 )
 
 QUESTIONARY_STYLE = questionary.Style(
@@ -276,8 +275,8 @@ class ActivityId:
         do_allow_latest_activity_type_ride=True,  # To allow LATEST-RIDE | LATEST-RIDE-3.
     ):
         """
-        Factory method to use to instantiate this class,
-         like: ActivityId.make_from_string("LATEST-3").
+        Factory method to instantiate this class, like:
+         >>> ActivityId.make_from_string("LATEST-3").
         """
         return cls(
             *cls._parse_string(value),
@@ -502,7 +501,7 @@ class IntervalsPlanParamType(click.ParamType):
     def convert(self, value, param=None, ctx=None) -> Literal["AUTO"] | int | None:
         if value and isinstance(value, str):
             try:
-                _: list[IntervalSpecs] = parse_intervals_plan(value)
+                IntervalsPlan.make_from_string(value)
             except ParsingError as exc:
                 msg = f"{exc}\nValid formats: '3x 800m+-10m@FAST 60s+-30s@REST' | '2x 120s@FAST 60s+-10s@SLOW 60s@FAST 60s@SLOW; 1x 1000m@MEDIUM'"
                 self.fail(msg, param, ctx)
