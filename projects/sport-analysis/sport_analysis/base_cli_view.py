@@ -493,7 +493,7 @@ class AutoOrIntParamType(click.ParamType):
 class IntervalsPlanParamType(click.ParamType):
     """
     Parameter type that is a intervals plan as string.
-    Eg. "3x 800m+-10m@FAST 60s+-30s@REST" | "2x 120s@FAST 60s+-10s@SLOW 60s@FAST 60s@SLOW; 1x 1000m@MEDIUM".
+    Eg. "3x 800m+-10m@FAST 60s+-30s@REST" | "2x 120s@FAST|PACE+TIME|HR_MAM 60s+-10s@SLOW|PACE+PACE_DROP|HR_DROP 60s@FAST|PACE+PACE_DROP|HR_DROP 60s@SLOW|PACE+PACE_DROP|HR_DROP; 1x 1000m@MEDIUM".
     """
 
     name = "intervals_plan"
@@ -503,7 +503,7 @@ class IntervalsPlanParamType(click.ParamType):
             try:
                 IntervalsPlan.make_from_string(value)
             except ParsingError as exc:
-                msg = f"{exc}\nValid formats: '3x 800m+-10m@FAST 60s+-30s@REST' | '2x 120s@FAST 60s+-10s@SLOW 60s@FAST 60s@SLOW; 1x 1000m@MEDIUM'"
+                msg = f"{exc}\nValid formats: '3x 800m+-10m@FAST 60s+-30s@REST' | '2x 120s@FAST|PACE+TIME|HR_MAM 60s+-10s@SLOW|PACE+PACE_DROP|HR_DROP 60s@FAST|PACE+PACE_DROP|HR_DROP 60s@SLOW|PACE+PACE_DROP|HR_DROP; 1x 1000m@MEDIUM'"
                 self.fail(msg, param, ctx)
 
         return value

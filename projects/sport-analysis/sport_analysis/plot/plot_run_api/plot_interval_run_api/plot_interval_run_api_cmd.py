@@ -97,7 +97,7 @@ class PlotIntervalRunApiCmd(
     def __init__(
         self,
         activity_id: ActivityId | str,
-        # Eg. "8x 1000m+-11m@FAST 180s+-60s@REST".
+        # Eg. "2x 120s@FAST|PACE+TIME|HR_MAM 60s+-10s@SLOW|PACE+PACE_DROP|HR_DROP 60s@FAST|PACE+PACE_DROP|HR_DROP 60s@SLOW|PACE+PACE_DROP|HR_DROP; 1x 1000m@MEDIUM".
         intervals_plan: str,
         # If False, use autodetection.
         do_use_garmin_typed_splits: bool = True,
@@ -131,8 +131,9 @@ class PlotIntervalRunApiCmd(
              ActivityId.make_from_string("LATEST-3")
              ActivityId.make_from_string("LATEST-RUN")
              ActivityId.make_from_string("LATEST-RIDE-3")
-            intervals_plan: eg. "8x 1000m+-11m@FAST 180s+-60s@REST"; string to be parsed
-             with ints_plan.py::IntervalsPlan.make_from_string() (see docs there).
+            intervals_plan: eg. "2x 120s@FAST|PACE+TIME|HR_MAM 60s+-10s@SLOW|PACE+PACE_DROP|HR_DROP 60s@FAST|PACE+PACE_DROP|HR_DROP 60s@SLOW|PACE+PACE_DROP|HR_DROP; 1x 1000m@MEDIUM";
+             string to be parsed with ints_plan.py::IntervalsPlan.make_from_string()
+             (see docs there).
             do_use_garmin_typed_splits: True to use Garmin Typed Splits to identify
              intervals. False to use autodetection.
              Garmin Typed Splits (in Garmin API) are the more detailed version of regular

@@ -11,9 +11,8 @@ from ..base_cli_view import (
 )
 from ..plot import base_plot
 from ..plot.plot_run_api.plot_interval_run_api.ints_plan import (
-    IntervalSpecs,
+    IntervalsPlan,
     ParsingError,
-    parse_intervals_plan,
 )
 
 console = ConsoleAdapter()
@@ -135,10 +134,10 @@ def parse_dir_or_file_path_input(value: str, format_like="/tmp/my-dir | /tmp/foo
 
 def parse_intervals_plan_input(
     value: str,
-    format_like="3x 800m+-10m@FAST 60s+-30s@REST | 2x 120s@FAST 60s+-10s@SLOW 60s@FAST 60s@SLOW; 1x 1000m@MEDIUM",
+    format_like="3x 800m+-10m@FAST 60s+-30s@REST | 2x 120s@FAST|PACE+TIME|HR_MAM 60s+-10s@SLOW|PACE+PACE_DROP|HR_DROP 60s@FAST|PACE+PACE_DROP|HR_DROP 60s@SLOW|PACE+PACE_DROP|HR_DROP; 1x 1000m@MEDIUM",
 ):
     try:
-        _: list[IntervalSpecs] = parse_intervals_plan(value)
+        IntervalsPlan.make_from_string(value)
     except ParsingError as exc:
         msg = f"{exc}\nFormat like: {format_like}"
         console.print_error(msg)

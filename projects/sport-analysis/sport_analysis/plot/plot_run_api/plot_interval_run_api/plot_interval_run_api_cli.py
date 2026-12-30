@@ -36,10 +36,10 @@ console = ConsoleAdapter()
      \b
      Required args: activity-id, plan.
      So to suppress any interactive questions:
-       $ san plot-interval-run g-22407239690 --plan '5x 1000m@FAST 300s+-240s@REST' --no-questions
+       $ san plot-interval-run g-22407239690 --plan '5x 1000m@FAST|PACE+TIME|HR_MAM 300s+-240s@REST|TIME|HR_DROP' --no-questions
      \b
      All possible args, no questions:
-       $ san plot-interval-run g-22407239690 --plan '5x 1000m@FAST 300s+-240s@REST' --typed-splits --time-or-pace-bars-plot 'TIME_ACTIVE__TIME_REST' --pace-plot-clip-x-axis-sec 60 60 --pace-plot-clip-y-axis-perc 0.3 1.1 --hr-in-pace-plot --title 'My tun' --figure-size 10 10 --hide-speed-threshold-autodetection --dir './output-images/2026-12-12T15-28-40-654506-01-00.png' --no-questions
+       $ san plot-interval-run g-22407239690 --plan '5x 1000m@FAST|PACE+TIME|HR_MAM 300s+-240s@REST|TIME|HR_DROP' --typed-splits --time-or-pace-bars-plot 'TIME_ACTIVE__TIME_REST' --pace-plot-clip-x-axis-sec 60 60 --pace-plot-clip-y-axis-perc 0.3 1.1 --hr-in-pace-plot --title 'My tun' --figure-size 10 10 --hide-speed-threshold-autodetection --dir './output-images/2026-12-12T15-28-40-654506-01-00.png' --no-questions
      """,
 )
 @click.argument(
@@ -58,7 +58,7 @@ console = ConsoleAdapter()
     "intervals_plan",
     type=INTERVALS_PLAN_PARAM_TYPE,
     default=None,  # Actually required, later on, with questionary.
-    help="Required intervals plan; eg. --plan '3x 800m+-10m@FAST 60s+-30s@REST' | --plan '2x 120s@FAST 60s+-10s@SLOW 60s@FAST 60s@SLOW; 1x 1000m@MEDIUM'",
+    help="Required intervals plan; eg. --plan '3x 800m+-10m@FAST 60s+-30s@REST' | --plan '2x 120s@FAST|PACE+TIME|HR_MAM 60s+-10s@SLOW|PACE+PACE_DROP|HR_DROP 60s@FAST|PACE+PACE_DROP|HR_DROP 60s@SLOW|PACE+PACE_DROP|HR_DROP; 1x 1000m@MEDIUM'",
 )
 @click.option(
     # OPTIONAL arg.
@@ -174,7 +174,7 @@ def plot_interval_run_api_cli_view(
     # id (int) of Garmin or Strava activity to analyze or a latest string in the following formats:
     # Eg. garmin-23309590263 | g-23309590263 | strava-18988079605 | s-18988079605 | LATEST | LATEST-3 | LATEST-RUN | LATEST-RIDE | LATEST-RUN-3.
     activity_id: ActivityId | None = None,
-    # Eg. "3x 800m+-10m@FAST 60s+-30s@REST" | "2x 120s@FAST 60s+-10s@SLOW 60s@FAST 60s@SLOW; 1x 1000m@MEDIUM'".
+    # Eg. "3x 800m+-10m@FAST 60s+-30s@REST" | "2x 120s@FAST|PACE+TIME|HR_MAM 60s+-10s@SLOW|PACE+PACE_DROP|HR_DROP 60s@FAST|PACE+PACE_DROP|HR_DROP 60s@SLOW|PACE+PACE_DROP|HR_DROP; 1x 1000m@MEDIUM".
     intervals_plan: str | None = None,
     # If False, use autodetection.
     do_use_garmin_typed_splits: bool = True,
@@ -240,7 +240,7 @@ def plot_interval_run_api_cli_view(
     while not is_input_valid:
         text = "*Required* INTERVALS PLAN\n"
         instruction = (
-            "Eg. 3x 800m+-10m@FAST 60s+-30s@REST | 2x 120s@FAST 60s+-10s@SLOW 60s@FAST 60s@SLOW; 1x 1000m@MEDIUM\n"
+            "Eg. 3x 800m+-10m@FAST|PACE+TIME|HR_MAM 60s+-30s@REST|TIME|HR_DROP | 2x 120s@FAST|PACE+TIME|HR_MAM 60s+-10s@SLOW|PACE+PACE_DROP|HR_DROP 60s@FAST|PACE+PACE_DROP|HR_DROP 60s@SLOW|PACE+PACE_DROP|HR_DROP; 1x 1000m@MEDIUM\n"
             "  >"
         )
         x = (

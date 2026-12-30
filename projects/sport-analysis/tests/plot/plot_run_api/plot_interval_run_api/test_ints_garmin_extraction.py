@@ -113,7 +113,7 @@ class TestGarminIntervalsExtractor:
             activity["garmin_activity_id"]
         )
         intervals_plan = IntervalsPlan.make_from_string(
-            "8x 1000m+-11m@FAST 180s+-60s@REST"
+            "8x 1000m+-11m@FAST|PACE+TIME|HR_MAM 180s+-60s@REST|PACE+PACE_DROP|HR_DROP"
         )
         extractor = GarminIntervalsExtractor(
             typed_splits_resp=typed_splits_resp,
@@ -134,7 +134,9 @@ class TestGarminIntervalsExtractor:
         typed_splits_resp = self._get_activity_typed_splits(
             activity["garmin_activity_id"]
         )
-        intervals_plan = IntervalsPlan.make_from_string("12x 120s@FAST 60s@SLOW")
+        intervals_plan = IntervalsPlan.make_from_string(
+            "12x 120s@FAST|PACE+TIME|HR_MAM 60s@SLOW|PACE+PACE_DROP|HR_DROP"
+        )
         extractor = GarminIntervalsExtractor(
             typed_splits_resp=typed_splits_resp,
             interval_specs_sequence=intervals_plan.interval_specs_sequence,
@@ -155,7 +157,7 @@ class TestGarminIntervalsExtractor:
             activity["garmin_activity_id"]
         )
         intervals_plan = IntervalsPlan.make_from_string(
-            "10x 500m+-11m@FAST 180s+-60s@REST"
+            "10x 500m+-11m@FAST|PACE+TIME|HR_MAM 180s+-60s@REST|TIME|HR_DROP"
         )
         extractor = GarminIntervalsExtractor(
             typed_splits_resp=typed_splits_resp,
@@ -177,7 +179,7 @@ class TestGarminIntervalsExtractor:
             activity["garmin_activity_id"]
         )
         intervals_plan = IntervalsPlan.make_from_string(
-            "7x 120s@FAST 60s@SLOW 60s@FAST 60s@SLOW"
+            "7x 120s@FAST|PACE+TIME|HR_MAM 60s@SLOW|PACE|HR_DROP 60s@FAST 60s@SLOW"
         )
         extractor = GarminIntervalsExtractor(
             typed_splits_resp=typed_splits_resp,
@@ -199,7 +201,7 @@ class TestGarminIntervalsExtractor:
             activity["garmin_activity_id"]
         )
         intervals_plan = IntervalsPlan.make_from_string(
-            "8x 400m@MEDIUM 400m+-11m@FAST 180s+-60s@REST"
+            "8x 400m@MEDIUM 400m+-11m@FAST|PACE+TIME|HR_MAM 180s+-60s@REST"
         )
         extractor = GarminIntervalsExtractor(
             typed_splits_resp=typed_splits_resp,
@@ -220,7 +222,9 @@ class TestGarminIntervalsExtractor:
         typed_splits_resp = self._get_activity_typed_splits(
             activity["garmin_activity_id"]
         )
-        intervals_plan = IntervalsPlan.make_from_string("8x 120s@FAST 120s@SLOW")
+        intervals_plan = IntervalsPlan.make_from_string(
+            "8x 120s@FAST|PACE+TIME|HR_MAM 120s@SLOW"
+        )
         extractor = GarminIntervalsExtractor(
             typed_splits_resp=typed_splits_resp,
             interval_specs_sequence=intervals_plan.interval_specs_sequence,
@@ -240,7 +244,9 @@ class TestGarminIntervalsExtractor:
         typed_splits_resp = self._get_activity_typed_splits(
             activity["garmin_activity_id"]
         )
-        intervals_plan = IntervalsPlan.make_from_string("5x 1500m@FAST 180s+-60s@REST")
+        intervals_plan = IntervalsPlan.make_from_string(
+            "5x 1500m@FAST|PACE+TIME|HR_MAM 180s+-60s@REST"
+        )
         extractor = GarminIntervalsExtractor(
             typed_splits_resp=typed_splits_resp,
             interval_specs_sequence=intervals_plan.interval_specs_sequence,
@@ -260,7 +266,9 @@ class TestGarminIntervalsExtractor:
         typed_splits_resp = self._get_activity_typed_splits(
             activity["garmin_activity_id"]
         )
-        intervals_plan = IntervalsPlan.make_from_string("5x 1000m@FAST 300s+-240s@REST")
+        intervals_plan = IntervalsPlan.make_from_string(
+            "5x 1000m@FAST|PACE+TIME|HR_MAM 300s+-240s@REST"
+        )
         extractor = GarminIntervalsExtractor(
             typed_splits_resp=typed_splits_resp,
             interval_specs_sequence=intervals_plan.interval_specs_sequence,
@@ -289,7 +297,7 @@ class TestGarminIntervalsExtractor:
         typed_splits_resp.data["splits"] = typed_splits_resp.data["splits"][i + 1 :]
 
         intervals_plan = IntervalsPlan.make_from_string(
-            "8x 1000m+-11m@FAST 180s+-60s@REST"
+            "8x 1000m+-11m@FAST|PACE+TIME|HR_MAM 180s+-60s@REST"
         )
         extractor = GarminIntervalsExtractor(
             typed_splits_resp=typed_splits_resp,
@@ -315,7 +323,7 @@ class TestGarminIntervalsExtractor:
                 split["type"] = "INTERVAL_REST"
 
         intervals_plan = IntervalsPlan.make_from_string(
-            "8x 1000m+-11m@FAST 180s+-60s@REST"
+            "8x 1000m+-11m@FAST|PACE+TIME|HR_MAM 180s+-60s@REST"
         )
         extractor = GarminIntervalsExtractor(
             typed_splits_resp=typed_splits_resp,
@@ -342,7 +350,7 @@ class TestGarminIntervalsExtractor:
         typed_splits_resp.data["splits"][i]["distance"] = 3000
 
         intervals_plan = IntervalsPlan.make_from_string(
-            "8x 1000m+-11m@FAST 180s+-60s@REST"
+            "8x 1000m+-11m@FAST|PACE+TIME|HR_MAM 180s+-60s@REST"
         )
         extractor = GarminIntervalsExtractor(
             typed_splits_resp=typed_splits_resp,
@@ -369,7 +377,7 @@ class TestGarminIntervalsExtractor:
         typed_splits_resp.data["splits"][i + 8]["distance"] = 3000
 
         intervals_plan = IntervalsPlan.make_from_string(
-            "8x 1000m+-11m@FAST 180s+-60s@REST"
+            "8x 1000m+-11m@FAST|PACE+TIME|HR_MAM 180s+-60s@REST"
         )
         extractor = GarminIntervalsExtractor(
             typed_splits_resp=typed_splits_resp,
@@ -386,7 +394,9 @@ class TestGarminIntervalsExtractor:
         typed_splits_resp = self._get_activity_typed_splits(
             activity["garmin_activity_id"]
         )
-        intervals_plan = IntervalsPlan.make_from_string("2x 1000m@FAST 300s+-240s@REST")
+        intervals_plan = IntervalsPlan.make_from_string(
+            "2x 1000m@FAST|PACE+TIME|HR_MAM 300s+-240s@REST"
+        )
         extractor = GarminIntervalsExtractor(
             typed_splits_resp=typed_splits_resp,
             interval_specs_sequence=intervals_plan.interval_specs_sequence,
@@ -402,7 +412,7 @@ class TestGarminIntervalsExtractor:
                 length_tolerance=0,
                 speed="FAST",
                 group_id=0,
-                original_text="1000m@FAST",
+                original_text="1000m@FAST|PACE+TIME|HR_MAM",
             )
         )
         assert (

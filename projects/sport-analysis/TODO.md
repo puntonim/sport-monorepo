@@ -3,13 +3,11 @@
   - AUTO 8x 1000m+-11m@FAST|PACE|HRMAM 180s+-60s@REST|TIME|HRDROP  (or AUTODETECTION)
   - DIST 2440-7425@FAST|PACE|HRMAM -8020@SLOW|PACE+DROP|HRDROP -9020@FAST|PACE|HRMAM -12000@SLOW|PACE+DROP|HRDROP  (or DISTANCE)
 
-- nuova classe IntervalsPlan
-  - .make_from_string()  # Factory method
-  - .get_interval_specs(0)
-  - assegna i gruppi
-  - .get_speed_bars_primary|secondary_unit_for_group(grp_id)
-  - .get_hr_bars_unit_for_group(grp_id)
+- riscrivere tutta la logica in (interval run) CMD usando
+   IntervalsPlan.charts_config_for_groups
+   poi cambiare tutte le stringhe tipo "3x 800m+-10m@FAST 60s+-30s@REST" introducendo |PACE+TIME|HR_MAM
 
+(ora sono pronto a lavorare su l caso "DIST 2440-7425@FAST|PACE|HRMAM ...")
 
 - rename `PlotIntervalRunApiCmd._collect_intervals_data_from_garmin_typed_splits()` and the other 2 methods to:
          `PlotIntervalRunApiCmd._collect_intervals_data_from_garmin_typed_splits_plan`
